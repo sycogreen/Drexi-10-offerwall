@@ -1,0 +1,14 @@
+import {db} from 'hatchable';
+export const access='admin'; export const methods=['GET','POST'];
+export default async function(req,res){
+ if(req.method==='GET'){const {rows}=await db.query("SELECT c.*,count(o.id)::int offer_count FROM campaigns c LEFT JOIN offers o ON o.campaign_id=c.id WHERE c.name NOT IN ('Drexi duplicate QA','Drexi cap QA') GROUP BY c.id ORDER BY c.created_at DESC");return res.json({campaigns:rows});}
+ const b=req.body||{},name=String(b.name||'').trim(),advertiser=String(b.advertiser_name||'').trim(),payout=Number(b.advertiser_payout_inr),margin=Number(b.platform_margin_pct??50),type=String(b.task_type||'direct_cpa'),url=String(b.tracking_url||''),partnerSecret=String(b.partner_secret||'');
+ if(!name||!advertiser||!Number.isFinite(payout)||payout<=0||!Number.isFinite(margin)||margin<50||margin>100)return res.status(400).json({error:'Name, advertiser, positive payout and margin of at least 50% are required'});
+ const allowed=['app_install','app_open','trial','signup','subscription','first_order','direct_cpa','partner_cpa'];if(!allowed.includes(type))return res.status(400).json({error:'Invalid task type'});
+ try{if(new URL(url).protocol!=='https:')throw 0;}catch{return res.status(400).json({error:'Tracking URL must be HTTPS'});}
+ if(partnerSecret.length<16)return res.status(400).json({error:'Set a partner postback secret of at least 16 characters'});
+ const gross=Math.round(payout*100)/100,marginInr=Math.round(gross*margin)/100,dev=Math.round(gross*(1-margin/100)*100)/100;
+ const {rows:camp}=await db.query("INSERT INTO campaigns(advertiser_name,name,daily_budget_inr,total_budget_inr,daily_cap,total_cap) VALUES($1,$2,$3,$4,$5,$6) RETURNING id",[advertiser,name,b.daily_budget_inr||null,b.total_budget_inr||null,b.daily_cap||null,b.total_cap||null]);
+ const {rows:offer}=await db.query("INSERT INTO offers(campaign_id,title,description,task_type,category,tracking_url,advertiser_payout_inr,platform_margin_pct,platform_margin_inr,developer_payout_inr,partner_secret,min_dwell_seconds,click_ttl_minutes,per_user_cap,daily_cap,total_cap) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) RETURNING id,title,advertiser_payout_inr,platform_margin_pct,platform_margin_inr,developer_payout_inr,status",[camp[0].id,String(b.title||name),String(b.description||''),type,String(b.category||'Other'),url,gross,margin,marginInr,dev,partnerSecret,Math.max(0,Number(b.min_dwell_seconds??10)),Math.max(1,Number(b.click_ttl_minutes??1440)),Math.max(1,Number(b.per_user_cap??1)),b.offer_daily_cap||null,b.offer_total_cap||null]);
+ res.status(201).json({campaign_id:camp[0].id,offer:offer[0],calculation:{advertiser_payout_inr:gross,platform_margin_pct:margin,platform_margin_inr:marginInr,developer_payout_inr:dev}});
+}
