@@ -1,0 +1,11 @@
+[auth]
+enabled = true
+signup = "open"
+
+[[secret]]
+name = "NETWORK_MASTER_SECRET"
+description = "Unique high-entropy network secret; configure before production."
+
+[[cron]]
+path = "/api/jobs/deliver-developer-webhooks"
+schedule = "0 * * * *"
