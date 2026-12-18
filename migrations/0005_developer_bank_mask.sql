@@ -1,0 +1,1 @@
+ALTER TABLE developers ADD COLUMN IF NOT EXISTS bank_account_last4 TEXT;
