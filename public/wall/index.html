@@ -285,7 +285,7 @@
       box-shadow: 0 3px 10px rgba(0, 210, 184, 0.25);
     }
 
-    /* Custom Filter & Sort Bottom Sheet (Matches light cream theme) */
+    /* Custom Filter & Sort Bottom Sheet */
     .sheet-backdrop {
       display: none;
       position: fixed;
@@ -318,15 +318,15 @@
       margin-bottom: 14px;
     }
     .sheet-head h3 { font-size: 16px; font-weight: 800; }
-    .sheet-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 8px; }
+    .sheet-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 8px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -621,7 +621,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Topbar (Fixed crisp ? icon, no coin/XP pill) -->
+    <!-- Clean Topbar (Crisp ? icon, NO coin/XP pill) -->
     <header class="topbar">
       <a class="brand" href="#offerwall" onclick="switchTab('offerwall');return false;">
         <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
@@ -735,17 +735,18 @@
 
       <div class="sheet-label">Sort by</div>
       <div class="chip-row" id="sortChips">
-        <button class="chip active" data-sort="featured" onclick="selectTempSort('featured', this)">Featured</button>
-        <button class="chip" data-sort="high" onclick="selectTempSort('high', this)">Highest ₹</button>
-        <button class="chip" data-sort="fast" onclick="selectTempSort('fast', this)">Quickest</button>
+        <button class="chip active" data-sort="reward_asc" onclick="selectTempSort('reward_asc', this)">Reward: Low to High</button>
+        <button class="chip" data-sort="reward_desc" onclick="selectTempSort('reward_desc', this)">Reward: High to Low</button>
+        <button class="chip" data-sort="time_asc" onclick="selectTempSort('time_asc', this)">Time: Low to High</button>
+        <button class="chip" data-sort="time_desc" onclick="selectTempSort('time_desc', this)">Time: High to Low</button>
       </div>
 
-      <div class="sheet-label">Minimum Reward</div>
-      <div class="chip-row" id="payoutChips">
-        <button class="chip active" data-min="0" onclick="selectTempMin(0, this)">Any</button>
-        <button class="chip" data-min="10" onclick="selectTempMin(10, this)">₹10+</button>
-        <button class="chip" data-min="20" onclick="selectTempMin(20, this)">₹20+</button>
-        <button class="chip" data-min="50" onclick="selectTempMin(50, this)">₹50+</button>
+      <div class="sheet-label">Filter by Task Type</div>
+      <div class="chip-row" id="stepChips">
+        <button class="chip active" data-step="all" onclick="selectTempStep('all', this)">All</button>
+        <button class="chip" data-step="single" onclick="selectTempStep('single', this)">Single Step</button>
+        <button class="chip" data-step="multi" onclick="selectTempStep('multi', this)">Multi Step</button>
+        <button class="chip" data-step="other" onclick="selectTempStep('other', this)">Others</button>
       </div>
 
       <div class="sheet-actions">
@@ -783,10 +784,10 @@
 
   <script>
     let currentCat = 'All';
-    let currentSort = 'featured';
-    let currentMin = 0;
-    let tempSort = 'featured';
-    let tempMin = 0;
+    let currentSort = 'reward_desc';
+    let currentStep = 'all';
+    let tempSort = 'reward_desc';
+    let tempStep = 'all';
     let progMode = 'active';
     let allOffers = [];
     let selectedOffer = null;
@@ -825,9 +826,9 @@
 
     function openFilterSheet() {
       tempSort = currentSort;
-      tempMin = currentMin;
+      tempStep = currentStep;
       document.querySelectorAll('#sortChips .chip').forEach(c => c.classList.toggle('active', c.dataset.sort === tempSort));
-      document.querySelectorAll('#payoutChips .chip').forEach(c => c.classList.toggle('active', Number(c.dataset.min) === tempMin));
+      document.querySelectorAll('#stepChips .chip').forEach(c => c.classList.toggle('active', c.dataset.step === tempStep));
       document.getElementById('filterSheet').classList.add('open');
     }
 
@@ -841,15 +842,15 @@
       el.classList.add('active');
     }
 
-    function selectTempMin(val, el) {
-      tempMin = val;
-      document.querySelectorAll('#payoutChips .chip').forEach(c => c.classList.remove('active'));
+    function selectTempStep(val, el) {
+      tempStep = val;
+      document.querySelectorAll('#stepChips .chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
     }
 
     function resetFilters() {
-      currentSort = 'featured';
-      currentMin = 0;
+      currentSort = 'reward_desc';
+      currentStep = 'all';
       document.getElementById('fsTriggerBtn').classList.remove('active');
       document.getElementById('fsLabel').textContent = 'Filter';
       closeFilterSheet();
@@ -858,8 +859,8 @@
 
     function applyFilters() {
       currentSort = tempSort;
-      currentMin = tempMin;
-      const isActive = currentSort !== 'featured' || currentMin > 0;
+      currentStep = tempStep;
+      const isActive = currentSort !== 'reward_desc' || currentStep !== 'all';
       document.getElementById('fsTriggerBtn').classList.toggle('active', isActive);
       document.getElementById('fsLabel').textContent = isActive ? 'Filtered' : 'Filter';
       closeFilterSheet();
@@ -881,16 +882,28 @@
       localStorage.setItem('drexi_tracked', JSON.stringify(list));
     }
 
+    function inferStepType(o) {
+      if (o.stepType) return o.stepType;
+      const text = ((o.title || '') + ' ' + (o.description || '')).toLowerCase();
+      if (text.includes('level') || text.includes('village') || text.includes('step') || text.includes('milestone')) return 'multi';
+      if (text.includes('install') || text.includes('signup') || text.includes('register') || text.includes('open')) return 'single';
+      return 'other';
+    }
+
     function renderOffers() {
       const q = (document.getElementById('offerSearch').value || '').toLowerCase();
       let list = allOffers.filter(o => {
         const matchCat = currentCat === 'All' || (o.category || '').toLowerCase().includes(currentCat.toLowerCase()) || (currentCat === 'Hot' && o.payout >= 15);
         const matchQ = !q || o.title.toLowerCase().includes(q) || (o.description || '').toLowerCase().includes(q);
-        const matchMin = Number(o.payout) >= currentMin;
-        return matchCat && matchQ && matchMin;
+        const sType = inferStepType(o);
+        const matchStep = currentStep === 'all' || sType === currentStep;
+        return matchCat && matchQ && matchStep;
       });
-      if (currentSort === 'high') list.sort((a, b) => b.payout - a.payout);
-      if (currentSort === 'fast') list.sort((a, b) => (a.estMinutes || 10) - (b.estMinutes || 10));
+
+      if (currentSort === 'reward_asc') list.sort((a, b) => Number(a.payout) - Number(b.payout));
+      else if (currentSort === 'reward_desc') list.sort((a, b) => Number(b.payout) - Number(a.payout));
+      else if (currentSort === 'time_asc') list.sort((a, b) => (a.estMinutes || 10) - (b.estMinutes || 10));
+      else if (currentSort === 'time_desc') list.sort((a, b) => (b.estMinutes || 10) - (a.estMinutes || 10));
 
       const box = document.getElementById('offerList');
       if (!list.length) {
@@ -906,6 +919,7 @@
             <div class="offer-sub">${o.description || 'Complete task steps to earn reward'}</div>
             <div class="offer-badges">
               <span class="badge">${o.category || 'Apps'}</span>
+              <span class="badge">${o.estMinutes ? o.estMinutes + ' min' : 'Quick'}</span>
               <span class="badge badge-reward">+₹${Number(o.payout).toFixed(0)}</span>
             </div>
           </div>
@@ -1044,6 +1058,8 @@
             description: r.description || 'Complete task steps to earn reward',
             category: r.category || 'Apps',
             payout: Number(r.developer_payout_inr ?? r.payout_inr ?? r.advertiser_value_inr ?? 15),
+            estMinutes: Number(r.est_minutes ?? r.estimated_minutes ?? 10),
+            stepType: r.step_type || '',
             tracking_url: r.tracking_url || ''
           }));
         }
@@ -1051,9 +1067,9 @@
 
       if (!allOffers.length) {
         allOffers = [
-          { id: 1, title: 'Install Partner Shopping App', description: 'Register and open app once', category: 'Apps', payout: 10 },
-          { id: 2, title: 'Complete Website Signup', description: 'Create a free account & verify email', category: 'Hot', payout: 15 },
-          { id: 3, title: 'Try a Partner Service', description: 'Install, sign up & explore for 5 mins', category: 'Games', payout: 25 }
+          { id: 1, title: 'Install Partner Shopping App', description: 'Register and open app once', category: 'Apps', payout: 10, estMinutes: 5, stepType: 'single' },
+          { id: 2, title: 'Complete Website Signup', description: 'Create a free account & verify email', category: 'Hot', payout: 15, estMinutes: 3, stepType: 'single' },
+          { id: 3, title: 'Try a Partner Service', description: 'Install, reach level 5 & explore for 15 mins', category: 'Games', payout: 25, estMinutes: 15, stepType: 'multi' }
         ];
       }
       renderOffers();
