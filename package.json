@@ -3,13 +3,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "postinstall": "node -e \"const fs=require('fs');fs.mkdirSync('node_modules/hatchable',{recursive:true});fs.writeFileSync('node_modules/hatchable/package.json',JSON.stringify({name:'hatchable',type:'module',main:'index.js'}));fs.copyFileSync('hatchable-shim.js','node_modules/hatchable/index.js');\"",
     "start": "node server.js"
   },
   "dependencies": {
     "express": "^4.19.2",
     "pg": "^8.13.1"
-  },
-  "imports": {
-    "hatchable": "./hatchable-shim.js"
   }
 }
