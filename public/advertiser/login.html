@@ -49,16 +49,10 @@
     .brand small { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; }
     .switch-link { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); text-decoration: none; }
 
-    .wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 16px 40px;
-    }
+    .wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px 40px; }
     .card {
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -88,9 +82,10 @@
     h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { margin-bottom: 13px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    input, select {
+    .fg { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .hint { font-weight: 600; color: var(--muted); font-size: 11px; margin-left: 4px; }
+    input {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -101,7 +96,30 @@
       outline: none;
       background: #fff;
     }
-    input:focus, select:focus { border-color: var(--accent); }
+    input:focus { border-color: var(--accent); }
+
+    /* Pill Selectors */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 210, 184, 0.22);
+    }
+
     .chk { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin: 6px 0 12px; }
     .chk input { width: auto; }
 
@@ -179,31 +197,38 @@
           <div class="fg"><label>Create Password</label><input id="aPass" type="password" minlength="6" required placeholder="Min. 6 characters" /></div>
           <div class="fg"><label>App / Website URL to Promote</label><input id="aUrl" type="url" required placeholder="https://play.google.com/store/..." /></div>
         </div>
+
+        <!-- Multi-select pills -->
         <div class="fg">
-          <label>Campaign Goal</label>
-          <select id="aGoal">
-            <option>App Installs (CPI)</option>
-            <option>Signups / KYC (CPA)</option>
-            <option>In-App Levels / Actions</option>
-          </select>
+          <label>Campaign Goal <span class="hint">(Select one or more)</span></label>
+          <div class="pill-row" id="aGoalGroup">
+            <button type="button" class="pill active" data-val="App Installs (CPI)" onclick="toggleMulti(this)">App Installs (CPI)</button>
+            <button type="button" class="pill" data-val="Signups / KYC (CPA)" onclick="toggleMulti(this)">Signups / KYC (CPA)</button>
+            <button type="button" class="pill" data-val="In-App Levels / Actions" onclick="toggleMulti(this)">In-App Levels / Actions</button>
+          </div>
         </div>
+
+        <!-- Single-select pills -->
         <div class="fg">
-          <label>Estimated Monthly Budget (₹)</label>
-          <select id="aBudget">
-            <option>₹25,000 – ₹1,00,000</option>
-            <option>₹1,00,000 – ₹5,00,000</option>
-            <option>₹5,00,000+</option>
-          </select>
+          <label>Estimated Monthly Budget (₹) <span class="hint">(Select one)</span></label>
+          <div class="pill-row" id="aBudgetGroup">
+            <button type="button" class="pill active" data-val="₹25,000 – ₹1,00,000" onclick="selectSingle('aBudgetGroup', this)">₹25,000 – ₹1,00,000</button>
+            <button type="button" class="pill" data-val="₹1,00,000 – ₹5,00,000" onclick="selectSingle('aBudgetGroup', this)">₹1,00,000 – ₹5,00,000</button>
+            <button type="button" class="pill" data-val="₹5,00,000+" onclick="selectSingle('aBudgetGroup', this)">₹5,00,000+</button>
+          </div>
         </div>
+
+        <!-- Multi-select pills -->
         <div class="fg">
-          <label>Target Audience / States</label>
-          <select id="aStates">
-            <option>Pan-India</option>
-            <option>Tier 1 Cities (Metro)</option>
-            <option>North / South India</option>
-            <option>State-Specific</option>
-          </select>
+          <label>Target Audience / States <span class="hint">(Select one or more)</span></label>
+          <div class="pill-row" id="aStateGroup">
+            <button type="button" class="pill active" data-val="Pan-India" onclick="toggleMulti(this)">Pan-India</button>
+            <button type="button" class="pill" data-val="Tier 1 Cities (Metro)" onclick="toggleMulti(this)">Tier 1 Cities (Metro)</button>
+            <button type="button" class="pill" data-val="North / South India" onclick="toggleMulti(this)">North / South India</button>
+            <button type="button" class="pill" data-val="State-Specific" onclick="toggleMulti(this)">State-Specific</button>
+          </div>
         </div>
+
         <div class="fg"><label>GSTIN / Billing Name (Optional)</label><input id="aGst" placeholder="e.g., 27AAAAA0000A1Z1" /></div>
         <label class="chk"><input type="checkbox" required /> I agree to the Advertiser Partner Terms & Conditions.</label>
 
@@ -226,6 +251,20 @@
   </main>
 
   <script>
+    function toggleMulti(btn) {
+      const group = btn.parentElement;
+      const actives = group.querySelectorAll('.pill.active');
+      if (btn.classList.contains('active') && actives.length === 1) return;
+      btn.classList.toggle('active');
+    }
+    function selectSingle(groupId, btn) {
+      document.querySelectorAll('#' + groupId + ' .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function getGroupValues(groupId) {
+      return Array.from(document.querySelectorAll('#' + groupId + ' .pill.active')).map(p => p.dataset.val);
+    }
+
     function showAlert(type, msg) {
       const box = document.getElementById('alertBox');
       box.className = 'alert ' + type;
@@ -255,9 +294,9 @@
         phone: document.getElementById('aPhone').value.trim(),
         password: document.getElementById('aPass').value,
         url: document.getElementById('aUrl').value.trim(),
-        goal: document.getElementById('aGoal').value,
-        budget: document.getElementById('aBudget').value,
-        states: document.getElementById('aStates').value,
+        goals: getGroupValues('aGoalGroup'),
+        budget: getGroupValues('aBudgetGroup')[0] || '₹25,000 – ₹1,00,000',
+        states: getGroupValues('aStateGroup'),
         gst: document.getElementById('aGst').value.trim(),
         status: 'pending',
         createdAt: new Date().toISOString()
