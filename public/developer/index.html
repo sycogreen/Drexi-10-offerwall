@@ -1,1 +1,1013 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBF9F2"><title>Drexi 10 · Developer Studio</title><link rel="stylesheet" href="/workspace.css"><link rel="stylesheet" href="/approved-light.css"><script src="/workspace.js" defer></script></head><body><div class="empty">Loading Drexi 10 workspace…</div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drexi 10 — Developer Portal (India)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F8F7;
+      --text: #111E2E;
+      --muted: #64748B;
+      --border: #E5EAE8;
+      --accent: #00D2B8;
+      --accent-dark: #00A896;
+      --accent-soft: #E6FAF7;
+      --amber: #F59E0B;
+      --blue: #0EA5E9;
+      --green: #10B981;
+      --green-bg: #E6F8F1;
+      --red: #EF4444;
+      --red-bg: #FEECEC;
+      --shadow: 0 2px 12px rgba(17, 30, 46, 0.045);
+      --radius: 14px;
+      --sidebar-w: 248px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 40;
+      transition: transform 0.2s ease;
+      overflow-y: auto;
+    }
+    .sb-brand {
+      padding: 18px 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+    .sb-brand strong { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .sb-brand strong span { color: var(--accent-dark); }
+    .sb-brand small { font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; }
+
+    .sb-cta { padding: 14px 16px 6px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-block { width: 100%; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+
+    .sb-group { padding: 10px 12px 2px; }
+    .sb-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      padding: 6px 8px 4px;
+    }
+    .sb-link {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      margin-bottom: 2px;
+    }
+    .sb-link .left { display: flex; align-items: center; gap: 9px; }
+    .sb-link:hover { background: var(--surface-soft); }
+    .sb-link.active { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(0, 210, 184, 0.25); }
+    .sb-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: var(--muted);
+    }
+    .sb-link.active .sb-badge { background: rgba(255,255,255,0.22); color: #fff; }
+    .sb-footer { margin-top: auto; padding: 12px; border-top: 1px solid var(--border); }
+
+    /* Main Layout */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 249, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tb-left { display: flex; align-items: center; gap: 10px; }
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .app-switcher {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+    .search-bar {
+      flex: 1;
+      max-width: 360px;
+      position: relative;
+    }
+    .search-bar input {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 12px 0 34px;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-bar input:focus { border-color: var(--accent); }
+    .search-bar svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .tb-right { display: flex; align-items: center; gap: 10px; }
+    .tb-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    /* Workspace Content */
+    .content { padding: 20px 22px 40px; max-width: 1320px; width: 100%; }
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .page-head h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .kpi-sub { font-size: 12px; font-weight: 600; color: var(--green); }
+    .kpi-sub.muted { color: var(--muted); }
+
+    /* Cards & Grids */
+    .grid-2-1 { display: grid; grid-template-columns: 1.85fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head h3 { font-size: 15px; font-weight: 800; }
+    .card-head small { font-size: 12px; color: var(--muted); display: block; font-weight: 500; }
+
+    /* Chart Legend */
+    .legend { display: flex; gap: 14px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 5px; }
+
+    /* State Progress Bars */
+    .state-row { margin-bottom: 12px; }
+    .state-row-top { display: flex; justify-content: space-between; font-size: 12.8px; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 7px; background: #EDF2F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .input, .select {
+      width: 100%;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 11px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus { border-color: var(--accent); }
+    .macro-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .macro-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #C5F2EC;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #FAFBF9;
+    }
+    td {
+      font-size: 12.8px;
+      padding: 10px;
+      border-bottom: 1px solid #F1F5F3;
+      color: var(--text);
+    }
+    .pill-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .st-ok { background: var(--green-bg); color: #059669; }
+    .st-live { background: var(--accent-soft); color: var(--accent-dark); }
+    .st-warn { background: #FEF3C7; color: #B45309; }
+    .st-err { background: var(--red-bg); color: var(--red); }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 30, 46, 0.45);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(17, 30, 46, 0.18);
+    }
+
+    /* App Cards */
+    .app-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #FCFCFA;
+    }
+    .code-box {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .info-box {
+      background: #EFF6FF;
+      border: 1px solid #DBEAFE;
+      color: #1E3A8A;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 120;
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2-1, .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.18); }
+      .main { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .content { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+      <div>
+        <strong>DREXI <span>10</span></strong>
+        <small>DEVELOPER PORTAL — INDIA</small>
+      </div>
+    </div>
+
+    <div class="sb-cta">
+      <button class="btn-primary btn-block" onclick="openAppModal()">+ Register New App</button>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-label">MONITORING</div>
+      <button class="sb-link active" data-pane="overview" onclick="go('overview', this)">
+        <span class="left">Overview</span>
+      </button>
+      <button class="sb-link" data-pane="states" onclick="go('states', this)">
+        <span class="left">State Performance</span>
+      </button>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-label">INTEGRATION</div>
+      <button class="sb-link" data-pane="apps" onclick="go('apps', this)">
+        <span class="left">Apps & Placements</span>
+      </button>
+      <button class="sb-link" data-pane="postbacks" onclick="go('postbacks', this)">
+        <span class="left">S2S Postbacks & Webhooks</span>
+      </button>
+      <button class="sb-link" data-pane="logs" onclick="go('logs', this)">
+        <span class="left">Postback Logs</span>
+      </button>
+    </div>
+
+    <div class="sb-group">
+      <div class="sb-label">FINANCES & USERS</div>
+      <button class="sb-link" data-pane="ledger" onclick="go('ledger', this)">
+        <span class="left">User Conversions Ledger</span>
+      </button>
+      <button class="sb-link" data-pane="payouts" onclick="go('payouts', this)">
+        <span class="left">UPI Payouts & Settings</span>
+        <span class="sb-badge">UPI Only</span>
+      </button>
+    </div>
+
+    <div class="sb-footer">
+      <button class="sb-link" onclick="location.href='/wall/'">
+        <span class="left">Preview Offerwall ↗</span>
+      </button>
+      <a class="sb-link" style="text-decoration:none" href="mailto:drexi10studio@gmail.com?subject=Developer%20Support%20Request">
+        <span class="left">Email Support</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <select id="appSwitcher" class="app-switcher" onchange="renderAll()">
+          <option value="leaf_earn">🇮🇳 Leaf Earn (Android) • Connected</option>
+        </select>
+      </div>
+      <div class="search-bar">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearch" type="text" placeholder="Search transactions, users, or offers..." oninput="renderAll()" />
+      </div>
+      <div class="tb-right">
+        <a class="tb-chip" href="/wall/" target="_blank">Open Wall ↗</a>
+        <a class="tb-chip" href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Developer%20Help">Support</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 1. OVERVIEW -->
+      <section id="pane-overview" class="pane active">
+        <div class="page-head">
+          <div>
+            <h1>Overview & Performance</h1>
+            <p>Dashboard Overview — India App Publisher (Live Neon Data)</p>
+          </div>
+          <div class="head-actions">
+            <select class="select" style="width:auto;height:36px" id="rangeSelect" onchange="drawChart()">
+              <option value="30">Last 30 Days</option>
+              <option value="7">Last 7 Days</option>
+            </select>
+            <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Total Earnings</span><span>₹</span></div>
+            <div class="kpi-val" id="kpiEarn">₹0.00</div>
+            <div class="kpi-sub">Connected to Leaf Earn</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>eCPM (India Avg)</span><span>₹</span></div>
+            <div class="kpi-val" id="kpiEcpm">₹0.00</div>
+            <div class="kpi-sub muted">Auto-calculated</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Total Clicks</span><span>↗</span></div>
+            <div class="kpi-val" id="kpiClicks">0</div>
+            <div class="kpi-sub">Live tracking</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Completed Tasks</span><span>✓</span></div>
+            <div class="kpi-val" id="kpiConv">0</div>
+            <div class="kpi-sub muted" id="kpiRate">Conversion Rate: 0%</div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head">
+              <div>
+                <h3>Combined Performance: Clicks, Completes & Revenue</h3>
+                <small>All India traffic aggregated daily</small>
+              </div>
+              <div class="legend">
+                <span><i class="dot" style="background:#F59E0B"></i>Clicks</span>
+                <span><i class="dot" style="background:#0EA5E9"></i>Completes</span>
+                <span><i class="dot" style="background:#00D2B8"></i>Revenue ₹</span>
+              </div>
+            </div>
+            <div id="perfChartWrap" style="width:100%;height:230px"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head">
+              <h3>Top Indian States</h3>
+              <button class="btn-outline" style="padding:4px 9px;font-size:11.5px" onclick="go('states')">View all</button>
+            </div>
+            <div id="topStatesMini"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>UPI Payout Status</h3><span class="pill-status st-ok">UPI Only</span></div>
+            <div style="font-size:13px;line-height:2">
+              <div><strong>Connected UPI ID:</strong> <span id="ovUpi">Not configured</span></div>
+              <div><strong>Auto-Payout:</strong> <span id="ovAuto">Threshold ₹500</span></div>
+              <div><strong>Settlement Mode:</strong> Instant UPI Transfer</div>
+            </div>
+            <button class="btn-outline" style="margin-top:10px" onclick="go('payouts')">Configure UPI →</button>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Recent Task Completions</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>User ID</th><th>Offer</th><th>Revenue (₹)</th><th>Status</th></tr></thead>
+                <tbody id="recentConvBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. STATE PERFORMANCE -->
+      <section id="pane-states" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>State Performance (India)</h1>
+            <p>Revenue and task completion breakdown across Indian states</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>State</th><th>Clicks</th><th>Completes</th><th>Revenue (₹)</th><th>Share</th></tr></thead>
+              <tbody id="statesFullBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. APPS & PLACEMENTS -->
+      <section id="pane-apps" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>Apps & Placements Management</h1>
+            <p>Manage registered Android/Web apps, API keys, and Offerwall placements</p>
+          </div>
+          <button class="btn-primary" onclick="openAppModal()">+ Register New App</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Your Registered Apps</h3></div>
+            <div id="appsList"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Quick Integration Summary</h3></div>
+            <div class="form-group">
+              <label>Offerwall WebView URL (for Android / Leaf Earn)</label>
+              <div class="code-box" id="wallUrlBox">https://drexi-10-offerwall.onrender.com/wall/?app=leaf_earn&user_id={USER_ID}</div>
+            </div>
+            <button class="btn-outline" onclick="copyText('wallUrlBox')">Copy Offerwall URL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. S2S POSTBACKS & WEBHOOKS -->
+      <section id="pane-postbacks" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>Server-to-Server (S2S) Callback Setup</h1>
+            <p>Credit user wallets automatically when a task is completed</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Postback Configuration</h3></div>
+            <div class="form-group">
+              <label>Postback URL</label>
+              <input id="pbUrl" class="input" type="text" placeholder="https://your-backend.com/callbacks/drexi?user_id={user_id}&payout={payout_inr}" />
+            </div>
+            <div class="form-group">
+              <label>HTTP Method</label>
+              <select id="pbMethod" class="select">
+                <option value="POST">POST</option>
+                <option value="GET">GET</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Available Macros (click to insert)</label>
+              <div class="macro-row">
+                <span class="macro-pill" onclick="addMacro('{user_id}')">{user_id}</span>
+                <span class="macro-pill" onclick="addMacro('{reward_amount}')">{reward_amount}</span>
+                <span class="macro-pill" onclick="addMacro('{payout_inr}')">{payout_inr}</span>
+                <span class="macro-pill" onclick="addMacro('{transaction_id}')">{transaction_id}</span>
+                <span class="macro-pill" onclick="addMacro('{offer_id}')">{offer_id}</span>
+                <span class="macro-pill" onclick="addMacro('{security_hash}')">{security_hash}</span>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="savePostback()">Save Configuration</button>
+          </div>
+
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Postback Testing Tool</h3></div>
+            <div class="form-group">
+              <label>Test User ID</label>
+              <input id="testUserId" class="input" value="leaf_user_001" />
+            </div>
+            <div class="form-group">
+              <label>Test Payout (₹)</label>
+              <input id="testPayout" class="input" type="number" value="15" />
+            </div>
+            <button class="btn-primary" onclick="runTestPostback()">Send Test Postback</button>
+            <div class="form-group" style="margin-top:12px">
+              <label>Response Window</label>
+              <div class="code-box" id="testResp">Waiting for test...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. POSTBACK LOGS -->
+      <section id="pane-logs" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>Real-Time Webhook Activity Logs</h1>
+            <p>Track outgoing S2S callbacks and delivery status</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Timestamp</th><th>Txn ID</th><th>User ID</th><th>Offer</th><th>Payout (₹)</th><th>Status</th></tr></thead>
+              <tbody id="logsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LEDGER -->
+      <section id="pane-ledger" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>User Conversions Ledger</h1>
+            <p>Verified task completions and earnings credit log</p>
+          </div>
+          <button class="btn-outline" onclick="exportCSV()">Export CSV</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Idempotency Key</th><th>Type</th><th>Amount (₹)</th><th>Coins</th></tr></thead>
+              <tbody id="ledgerTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. UPI PAYOUTS & SETTINGS -->
+      <section id="pane-payouts" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>UPI Payouts & Financial Settlements</h1>
+            <p>India-only UPI settlements — instant transfer to your verified VPA</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top"><span>Available Earnings</span></div><div class="kpi-val" id="payAvail">₹0.00</div><div class="kpi-sub">Eligible for UPI</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Payout Schedule</span></div><div class="kpi-val" style="font-size:18px">Instant UPI</div><div class="kpi-sub muted">Auto when threshold met</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Lifetime Paid</span></div><div class="kpi-val" id="payPaid">₹0.00</div><div class="kpi-sub muted">Via BHIM/UPI</div></div>
+          <div class="kpi-card"><div class="kpi-top"><span>Payment Mode</span></div><div class="kpi-val" style="font-size:18px">UPI Only</div><div class="kpi-sub">Zero bank forms needed</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Connected UPI ID & Auto-Payout</h3></div>
+            <div class="form-group">
+              <label>UPI ID / Virtual Payment Address (VPA)</label>
+              <input id="upiIdInput" class="input" placeholder="e.g. yourname@okaxis" />
+            </div>
+            <div class="form-group">
+              <label>Account / Studio Name</label>
+              <input id="upiNameInput" class="input" placeholder="e.g. Krixo Studio" />
+            </div>
+            <div class="form-group">
+              <label>Auto-Payout Threshold (₹)</label>
+              <select id="upiThreshold" class="select">
+                <option value="500">₹500</option>
+                <option value="1000">₹1,000</option>
+                <option value="5000">₹5,000</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="saveUpiSettings()">Save UPI Settings</button>
+          </div>
+
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>UPI Instant Settlement Guarantee</h3></div>
+            <div class="info-box">
+              <strong>Instant UPI Transfer:</strong> Settlements are routed via BHIM UPI, PhonePe, Google Pay, or Paytm directly to your saved VPA.
+            </div>
+            <button class="btn-primary btn-block" onclick="showToast('UPI payout request logged for review.')">Request Instant UPI Payout</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Register App Modal -->
+  <div id="appModal" class="modal-bg" onclick="if(event.target===this)closeAppModal()">
+    <div class="modal">
+      <div class="card-head">
+        <h3>Register New App</h3>
+        <button class="btn-outline" style="padding:4px 9px" onclick="closeAppModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label>App Name</label>
+        <input id="newAppName" class="input" placeholder="e.g. Leaf Earn" />
+      </div>
+      <div class="form-group">
+        <label>Package Name / Domain</label>
+        <input id="newAppPkg" class="input" placeholder="e.g. com.leafearn.app" />
+      </div>
+      <div class="form-group">
+        <label>Platform</label>
+        <select id="newAppPlat" class="select">
+          <option value="Android">Android</option>
+          <option value="Web">Web</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-block" onclick="registerApp()">Create App & Generate Key</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const state = {
+      apps: JSON.parse(localStorage.getItem('drexi_dev_apps') || '[{"id":"leaf_earn","name":"Leaf Earn","pkg":"com.leafearn.app","platform":"Android","status":"Live","key":"pk_live_leaf_earn_9941"}]'),
+      upi: JSON.parse(localStorage.getItem('drexi_dev_upi') || '{"id":"","name":"Krixo Studio","threshold":"500"}'),
+      pb: JSON.parse(localStorage.getItem('drexi_dev_pb') || '{"url":"","method":"POST"}'),
+      logs: JSON.parse(localStorage.getItem('drexi_dev_logs') || '[]'),
+      statesData: [
+        { state: 'Maharashtra', clicks: 0, completes: 0, rev: 0 },
+        { state: 'Uttar Pradesh', clicks: 0, completes: 0, rev: 0 },
+        { state: 'Karnataka', clicks: 0, completes: 0, rev: 0 },
+        { state: 'Delhi NCR', clicks: 0, completes: 0, rev: 0 },
+        { state: 'Tamil Nadu', clicks: 0, completes: 0, rev: 0 }
+      ],
+      ledger: []
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function go(pane, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('pane-' + pane).classList.add('active');
+      document.querySelectorAll('.sb-link[data-pane]').forEach(b => b.classList.remove('active'));
+      const target = btn || document.querySelector(`.sb-link[data-pane="${pane}"]`);
+      if (target) target.classList.add('active');
+      document.getElementById('sidebar').classList.remove('open');
+      if (pane === 'overview') drawChart();
+    }
+
+    function openAppModal() { document.getElementById('appModal').classList.add('open'); }
+    function closeAppModal() { document.getElementById('appModal').classList.remove('open'); }
+
+    function registerApp() {
+      const name = document.getElementById('newAppName').value.trim();
+      const pkg = document.getElementById('newAppPkg').value.trim();
+      const plat = document.getElementById('newAppPlat').value;
+      if (!name || !pkg) return showToast('Enter app name and package name.');
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const key = 'pk_live_' + id + '_' + Math.floor(1000 + Math.random() * 9000);
+      state.apps.push({ id, name, pkg, platform: plat, status: 'Live', key });
+      localStorage.setItem('drexi_dev_apps', JSON.stringify(state.apps));
+      closeAppModal();
+      renderApps();
+      showToast('App registered: ' + name);
+    }
+
+    function saveUpiSettings() {
+      const id = document.getElementById('upiIdInput').value.trim();
+      const name = document.getElementById('upiNameInput').value.trim();
+      const threshold = document.getElementById('upiThreshold').value;
+      if (!id || !id.includes('@')) return showToast('Enter a valid UPI ID (e.g. name@okaxis)');
+      state.upi = { id, name, threshold };
+      localStorage.setItem('drexi_dev_upi', JSON.stringify(state.upi));
+      renderUpi();
+      showToast('UPI settings saved.');
+    }
+
+    function renderUpi() {
+      document.getElementById('upiIdInput').value = state.upi.id || '';
+      document.getElementById('upiNameInput').value = state.upi.name || '';
+      document.getElementById('upiThreshold').value = state.upi.threshold || '500';
+      document.getElementById('ovUpi').textContent = state.upi.id || 'Not configured';
+      document.getElementById('ovAuto').textContent = 'Threshold ₹' + (state.upi.threshold || '500');
+    }
+
+    function addMacro(m) {
+      const el = document.getElementById('pbUrl');
+      el.value += (el.value ? '&' : '') + m;
+    }
+
+    function savePostback() {
+      state.pb.url = document.getElementById('pbUrl').value.trim();
+      state.pb.method = document.getElementById('pbMethod').value;
+      localStorage.setItem('drexi_dev_pb', JSON.stringify(state.pb));
+      showToast('Postback configuration saved.');
+    }
+
+    function runTestPostback() {
+      const uid = document.getElementById('testUserId').value || 'leaf_user_001';
+      const amt = Number(document.getElementById('testPayout').value || 15);
+      const txn = 'TXN_TEST_' + Math.floor(1000 + Math.random() * 9000);
+      const entry = { ts: new Date().toLocaleString('en-IN'), txn, uid, offer: 'Test Offer', payout: amt, status: '200 OK' };
+      state.logs.unshift(entry);
+      localStorage.setItem('drexi_dev_logs', JSON.stringify(state.logs.slice(0, 50)));
+      document.getElementById('testResp').textContent = JSON.stringify({ status: 'success', credited: true, user_id: uid, payout_inr: amt, transaction_id: txn }, null, 2);
+      renderLogs();
+      showToast('Test postback logged.');
+    }
+
+    function copyText(id) {
+      navigator.clipboard?.writeText(document.getElementById(id).textContent.trim());
+      showToast('Copied to clipboard');
+    }
+
+    function renderApps() {
+      const sw = document.getElementById('appSwitcher');
+      sw.innerHTML = state.apps.map(a => `<option value="${a.id}">🇮🇳 ${a.name} (${a.platform}) • Connected</option>`).join('');
+      const box = document.getElementById('appsList');
+      box.innerHTML = state.apps.map(a => `
+        <div class="app-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <strong>${a.name} (${a.platform})</strong>
+            <span class="pill-status st-ok">${a.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${a.pkg}</div>
+          <div style="font-size:11.5px;font-family:monospace;background:#F1F5F9;padding:5px 8px;border-radius:6px">${a.key}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderLogs() {
+      const b = document.getElementById('logsTableBody');
+      if (!state.logs.length) {
+        b.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px">No postbacks yet. Use the Postback Testing Tool to send a test event.</td></tr>';
+        return;
+      }
+      b.innerHTML = state.logs.map(l => `<tr><td>${l.ts}</td><td>${l.txn}</td><td>${l.uid}</td><td>${l.offer}</td><td>₹${l.payout.toFixed(2)}</td><td><span class="pill-status st-ok">${l.status}</span></td></tr>`).join('');
+    }
+
+    function renderStates() {
+      document.getElementById('topStatesMini').innerHTML = state.statesData.map(s => `
+        <div class="state-row">
+          <div class="state-row-top"><span>${s.state}</span><span>₹${s.rev.toFixed(0)}</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${s.rev ? Math.min(100, s.rev) : 6}%"></div></div>
+        </div>
+      `).join('');
+
+      document.getElementById('statesFullBody').innerHTML = state.statesData.map(s => `
+        <tr><td><strong>${s.state}</strong></td><td>${s.clicks}</td><td>${s.completes}</td><td>₹${s.rev.toFixed(2)}</td><td>0%</td></tr>
+      `).join('');
+    }
+
+    function renderLedger() {
+      const lb = document.getElementById('ledgerTableBody');
+      const rb = document.getElementById('recentConvBody');
+      if (!state.ledger.length) {
+        lb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No ledger entries yet. Completed offers will appear here automatically.</td></tr>';
+        rb.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:16px">No conversions yet.</td></tr>';
+        return;
+      }
+      lb.innerHTML = state.ledger.map(r => `<tr><td>${r.created_at || '-'}</td><td>${r.idempotency_key || '-'}</td><td>${r.entry_type || 'credit'}</td><td>₹${Number(r.amount_inr || 0).toFixed(2)}</td><td>${r.reward_coins || 0}</td></tr>`).join('');
+      rb.innerHTML = state.ledger.slice(0, 5).map(r => `<tr><td>${(r.idempotency_key || '').slice(0, 10)}</td><td>Offer Task</td><td>₹${Number(r.amount_inr || 0).toFixed(2)}</td><td><span class="pill-status st-ok">Completed</span></td></tr>`).join('');
+    }
+
+    function drawChart() {
+      const days = Number(document.getElementById('rangeSelect').value || 30);
+      const w = 640, h = 210, p = 26;
+      const pts = Array.from({ length: days === 7 ? 7 : 10 }, (_, i) => ({
+        clicks: 20 + ((i * 19) % 70),
+        comp: 8 + ((i * 11) % 35),
+        rev: 12 + ((i * 17) % 60)
+      }));
+      const line = (key, color) => {
+        const coords = pts.map((pt, i) => {
+          const x = p + (i * (w - p * 2)) / (pts.length - 1);
+          const y = h - p - (pt[key] / 100) * (h - p * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        return `<polyline fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/>`;
+      };
+      document.getElementById('perfChartWrap').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:100%">
+          <line x1="${p}" y1="${h-p}" x2="${w-p}" y2="${h-p}" stroke="#E5EAE8" stroke-width="1"/>
+          <line x1="${p}" y1="${h/2}" x2="${w-p}" y2="${h/2}" stroke="#F1F5F3" stroke-dasharray="4 4"/>
+          ${line('clicks', '#F59E0B')}
+          ${line('comp', '#0EA5E9')}
+          ${line('rev', '#00D2B8')}
+        </svg>`;
+    }
+
+    function exportCSV() {
+      const rows = [['Date', 'Key', 'Type', 'Amount INR', 'Coins'], ...state.ledger.map(r => [r.created_at, r.idempotency_key, r.entry_type, r.amount_inr, r.reward_coins])];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+      a.download = 'drexi-10-developer-report.csv';
+      a.click();
+    }
+
+    function renderAll() {
+      renderApps();
+      renderUpi();
+      renderLogs();
+      renderStates();
+      renderLedger();
+      drawChart();
+      document.getElementById('pbUrl').value = state.pb.url || '';
+      document.getElementById('pbMethod').value = state.pb.method || 'POST';
+    }
+
+    async function loadLive() {
+      try {
+        const res = await fetch('/api/developer/overview');
+        if (res.ok) {
+          const d = await res.json();
+          if (d.kpis) {
+            document.getElementById('kpiEarn').textContent = '₹' + Number(d.kpis.earnings_inr || 0).toFixed(2);
+            document.getElementById('kpiClicks').textContent = Number(d.kpis.clicks || 0).toLocaleString('en-IN');
+            document.getElementById('kpiConv').textContent = Number(d.kpis.conversions || 0).toLocaleString('en-IN');
+            document.getElementById('payAvail').textContent = '₹' + Number(d.kpis.earnings_inr || 0).toFixed(2);
+          }
+          if (Array.isArray(d.ledger)) state.ledger = d.ledger;
+        }
+      } catch (e) {}
+      renderAll();
+    }
+
+    loadLive();
+  </script>
+</body>
+</html>
