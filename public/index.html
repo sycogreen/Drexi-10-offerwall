@@ -1,12 +1,392 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FBF9F2"><title>Drexi 10 · India's Rewarded Offerwall</title><link rel="stylesheet" href="/theme.css"><link rel="stylesheet" href="/approved-light.css"></head>
-<body class="home-page">
-<header class="home-nav"><a class="home-brand" href="/"><img src="/assets/drexi-10-logo.webp" alt="Drexi 10"><span>DREXI <b>10</b><small>INDIA REWARDS NETWORK</small></span></a><nav class="home-links"><a href="#publishers">For Publishers</a><a href="mailto:drexi10studio@gmail.com?subject=Advertiser%20Enquiry">For Advertisers</a><a href="/wall/">Our Offerwall</a><a href="/developer/help/">API &amp; SDK</a><a href="mailto:drexi10studio@gmail.com?subject=Pricing%20Enquiry">Pricing</a></nav><div class="home-auth"><a class="outline-btn" href="/login.html">Login</a><a class="solid-btn" href="/developer/">Get Started (Free)</a></div></header>
-<main>
-<section class="home-hero"><div class="home-copy"><span class="india-pill">🇮🇳 INDIA'S REWARDED OFFERWALL</span><h1>MONETIZE YOUR INDIAN APP WITH THE <em>HIGHEST PAYING</em> TASK OFFERWALL</h1><p>Give your users more ways to earn. Get UPI-ready payout details, automated server-to-server tracking and a lightweight integration built for Indian apps.</p><div class="home-ctas"><a class="solid-btn" href="/developer/">Integrate Offerwall Now <span>→</span></a><a class="outline-btn" href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Live%20Demo">Book Live Demo</a></div><div class="home-proof"><span>✓ India-first campaigns</span><span>✓ Automated conversion tracking</span><span>✓ Clear revenue sharing</span></div></div><div class="phone-stage"><div class="phone-glow"></div><div class="phone-shell"><div class="phone-notch"></div><div class="phone-top"><img src="/assets/drexi-10-logo.webp" alt=""><b>Drexi 10</b><span>2,450 XP</span></div><img class="phone-banner" src="/assets/instant-rewards-await.webp" alt="Instant rewards await"><div class="phone-tabs"><b>All Tasks</b><span>Games</span><span>Apps</span></div><div class="phone-offer"><i>🎮</i><span><b>Play &amp; complete a level</b><small>Quick game task</small></span><strong>+500</strong></div><div class="phone-offer"><i>🛍️</i><span><b>Explore a shopping app</b><small>New user reward</small></span><strong>+350</strong></div><div class="phone-offer"><i>📚</i><span><b>Try a learning app</b><small>Complete a lesson</small></span><strong>+250</strong></div><div class="phone-bottom">OFFERWALL　　 ACTIVITY　　 SUPPORT</div></div><div class="float-chip chip-a">₹ UPI-ready payouts</div><div class="float-chip chip-b">Live S2S tracking</div></div></section>
-<section class="home-stats"><article><b>₹</b><strong>INR-FIRST</strong><small>Built around Indian rewards</small></article><article><b>↗</b><strong>UPI READY</strong><small>India-focused payout details</small></article><article><b>⚡</b><strong>FAST SETUP</strong><small>Lightweight app integration</small></article><article><b>◎</b><strong>AUTOMATED</strong><small>Verified S2S conversion tracking</small></article></section>
-<section class="home-section" id="publishers"><div class="section-kicker">GET STARTED IN THREE STEPS</div><h2>How Drexi 10 works for developers</h2><p class="section-lead">Connect your app once. We handle the offer flow and conversion updates.</p><div class="steps-grid"><article><span>01</span><div class="step-icon">⌘</div><h3>Connect your app</h3><p>Register your app and add the offerwall to your Android, iOS or web experience.</p></article><article><span>02</span><div class="step-icon">↗</div><h3>Track every task</h3><p>Signed user sessions and server-to-server callbacks keep activity linked to the right user.</p></article><article><span>03</span><div class="step-icon">₹</div><h3>Reward your users</h3><p>Review verified conversions, manage your coin exchange rate and follow your earnings.</p></article></div></section>
-<section class="home-section choose-section" id="advertisers"><div class="section-kicker">MADE FOR INDIA</div><h2>Why Indian publishers choose Drexi 10</h2><p class="section-lead">A straightforward offerwall experience, with the controls publishers need.</p><div class="choose-grid"><article><b>₹</b><h3>UPI payout support</h3><p>India-focused payout workflows and clear settlement records.</p></article><article><b>▦</b><h3>Relevant Indian offers</h3><p>Campaign inventory designed for an India-first audience.</p></article><article><b>◈</b><h3>Fraud-aware tracking</h3><p>Signed identity, duplicate protection and conversion verification.</p></article><article><b>✦</b><h3>Your brand, your feel</h3><p>Customizable offerwall settings to fit your app experience.</p></article></div></section>
-<section class="home-bottom" id="pricing"><div><div class="section-kicker">READY WHEN YOU ARE</div><h2>Give your app a better way to reward users.</h2><p>Set up your developer workspace and connect your first app.</p></div><a class="solid-btn" href="/developer/">Create your free workspace →</a></section>
-</main><footer class="home-footer"><a class="home-brand" href="/"><img src="/assets/drexi-10-logo.webp" alt=""><span>DREXI <b>10</b><small>INDIA REWARDS NETWORK</small></span></a><div><a href="/wall/">Offerwall</a><a href="/developer/">Developer Studio</a><a href="mailto:drexi10studio@gmail.com">drexi10studio@gmail.com</a></div><small>© Drexi 10 · Built for India's app ecosystem</small></footer>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drexi 10 — India's Rewarded Task Offerwall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F2;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #526071;
+      --border: #E5EAE8;
+      --accent: #00D2B8;
+      --accent-dark: #00A896;
+      --accent-soft: #E6FAF7;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 249, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; }
+    .brand-text strong { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+    .brand-text strong span { color: var(--accent-dark); }
+    .brand-text small { font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.07em; }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; color: #334155; }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0, 210, 184, 0.28); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(circle at 80% 30%, rgba(0, 210, 184, 0.14), transparent 55%), var(--bg);
+      padding: 56px 20px 36px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--accent-dark); }
+    .hero p { font-size: 15.5px; color: var(--muted); max-width: 520px; margin-bottom: 24px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-checks { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .hero-checks span { display: inline-flex; align-items: center; gap: 5px; }
+    .hero-checks i { color: var(--accent-dark); font-style: normal; font-weight: 800; }
+
+    /* Phone Preview Mockup */
+    .phone-card {
+      background: var(--surface);
+      border: 8px solid #1E293B;
+      border-radius: 32px;
+      max-width: 300px;
+      margin: 0 auto;
+      padding: 14px;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.14);
+    }
+    .phone-banner {
+      background: linear-gradient(125deg, #00A896, #00D2B8);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      margin: 10px 0 12px;
+    }
+    .phone-banner small { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.9; margin-top: 3px; }
+    .phone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .phone-row span { color: var(--accent-dark); }
+
+    /* Feature Strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 28px auto 0;
+    }
+    .strip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .strip-card strong { display: block; font-size: 12.5px; font-weight: 800; }
+    .strip-card small { font-size: 11.5px; color: var(--muted); }
+
+    /* Sections */
+    .section { padding: 54px 20px; }
+    .sec-eyebrow { font-size: 11.5px; font-weight: 800; color: var(--accent-dark); letter-spacing: 0.06em; margin-bottom: 6px; }
+    .sec-title { font-size: clamp(24px, 3.5vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .sec-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 24px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .step-num { font-size: 12px; font-weight: 800; color: var(--accent-dark); margin-bottom: 10px; }
+    .card h3 { font-size: 16px; font-weight: 800; margin: 10px 0 6px; }
+    .card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Bottom CTA */
+    .cta-box {
+      background: linear-gradient(125deg, #E6FAF7 0%, #D9F7F2 100%);
+      border: 1px solid #C5F2EC;
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-box h2 { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+    .cta-box p { font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      background: var(--surface);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; gap: 18px; font-weight: 600; color: #334155; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .nav-links { display: none; }
+      .strip, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .strip, .grid-4 { grid-template-columns: 1fr; }
+      .nav-actions .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <strong>DREXI <span>10</span></strong>
+          <small>INDIA REWARDS NETWORK</small>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#how">For Publishers</a>
+        <a href="/advertiser/login.html">For Advertisers</a>
+        <a href="/wall/">Our Offerwall</a>
+        <a href="#why">Why Drexi 10</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="/advertiser/login.html">Login as Advertiser</a>
+        <a class="btn btn-primary" href="/developer/login.html">Monetize Your App</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-wrap">
+    <div class="container">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">🇮🇳 INDIA'S REWARDED OFFERWALL</div>
+          <h1>MONETIZE YOUR INDIAN APP WITH THE <span>HIGHEST PAYING</span> TASK OFFERWALL</h1>
+          <p>Give your users more ways to earn. Get UPI-ready payout details, automated server-to-server tracking, and a lightweight integration built for Indian apps.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="/developer/login.html">Monetize Your App →</a>
+            <a class="btn btn-outline" href="/advertiser/login.html">Advertise With Us</a>
+          </div>
+          <div class="hero-checks">
+            <span><i>✓</i> India-first campaigns</span>
+            <span><i>✓</i> Automated conversion tracking</span>
+            <span><i>✓</i> Clear revenue sharing</span>
+          </div>
+        </div>
+        <div>
+          <div class="phone-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px">
+              <span>DREXI <span style="color:var(--accent-dark)">10</span></span>
+              <span style="font-size:10px;background:var(--accent-soft);color:var(--accent-dark);padding:3px 7px;border-radius:999px">Live Preview</span>
+            </div>
+            <div class="phone-banner">
+              INSTANT REWARDS AWAIT
+              <small>COMPLETE TASKS • EARN NOW</small>
+            </div>
+            <div class="phone-row">Install Partner App <span>+₹10</span></div>
+            <div class="phone-row">Complete Free Signup <span>+₹15</span></div>
+            <div class="phone-row">Try Partner Game <span>+₹25</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="strip">
+        <div class="strip-card"><div class="ico">₹</div><div><strong>INR-FIRST</strong><small>Built around Indian rewards</small></div></div>
+        <div class="strip-card"><div class="ico">↗</div><div><strong>UPI READY</strong><small>India-focused payout details</small></div></div>
+        <div class="strip-card"><div class="ico">⚡</div><div><strong>FAST SETUP</strong><small>Lightweight app integration</small></div></div>
+        <div class="strip-card"><div class="ico">✓</div><div><strong>AUTOMATED</strong><small>Verified S2S conversion tracking</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="container">
+      <div class="sec-eyebrow">GET STARTED IN THREE STEPS</div>
+      <h2 class="sec-title">How Drexi 10 works for developers</h2>
+      <p class="sec-sub">Connect your app once. We handle the offer flow and conversion updates.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">01</div>
+          <div class="ico">⌘</div>
+          <h3>Connect your app</h3>
+          <p>Apply for publisher access, get approved, and add the offerwall to your Android or web app.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">02</div>
+          <div class="ico">↗</div>
+          <h3>Track every task</h3>
+          <p>Signed user sessions and server-to-server callbacks keep activity linked to the right user.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">03</div>
+          <div class="ico">₹</div>
+          <h3>Reward your users</h3>
+          <p>Review verified conversions, manage your payout rate, and receive INR settlements via UPI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="sec-eyebrow">MADE FOR INDIA</div>
+      <h2 class="sec-title">Why Indian publishers choose Drexi 10</h2>
+      <p class="sec-sub">A straightforward offerwall experience, with the controls publishers need.</p>
+      <div class="grid-4">
+        <div class="card"><div class="ico">₹</div><h3>UPI payout support</h3><p>India-focused payout workflows and clear settlement records.</p></div>
+        <div class="card"><div class="ico">⊞</div><h3>Relevant Indian offers</h3><p>Campaign inventory designed for an India-first audience.</p></div>
+        <div class="card"><div class="ico">🛡</div><h3>Fraud-aware tracking</h3><p>Duplicate protection, VPN checks, and conversion verification.</p></div>
+        <div class="card"><div class="ico">✨</div><h3>Clean light UI</h3><p>Modern mobile-first offerwall designed to fit right into your app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Give your app a better way to reward users.</h2>
+          <p>Submit your publisher application and connect your first app after approval.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="/developer/login.html">Monetize Your App →</a>
+          <a class="btn btn-outline" href="/advertiser/login.html">Become an Advertiser</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <strong>DREXI <span>10</span></strong>
+          <small>INDIA REWARDS NETWORK</small>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/wall/">Offerwall</a>
+        <a href="/developer/login.html">Developer Portal</a>
+        <a href="/advertiser/login.html">Advertiser Portal</a>
+        <a href="mailto:drexi10studio@gmail.com">drexi10studio@gmail.com</a>
+      </div>
+      <div>© Drexi 10 · Built for India's app ecosystem</div>
+    </div>
+  </footer>
+</body>
+</html>
