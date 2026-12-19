@@ -19,9 +19,6 @@
       --accent-bright: #00FFD9;
       --accent-dark: #00A896;
       --accent-soft: #E6FAF7;
-      --danger: #EF4444;
-      --warn-bg: #FEF7E0;
-      --warn-text: #B45309;
       --shadow: 0 4px 16px rgba(17, 30, 46, 0.05);
       --radius: 16px;
     }
@@ -90,9 +87,9 @@
     .brand-text small { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -100,6 +97,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(17, 30, 46, 0.03);
     }
 
     /* Hero Banner */
@@ -124,7 +122,7 @@
       display: block;
     }
 
-    /* Search, Filter & Sort */
+    /* Search, Custom Filter & Sort */
     .controls {
       display: flex;
       gap: 8px;
@@ -157,16 +155,26 @@
       color: var(--muted);
     }
 
-    .sort-select {
+    .fs-btn {
       height: 42px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 0 10px;
+      padding: 0 12px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
-      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .fs-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
     }
 
     /* Category Pills (No Surveys) */
@@ -275,6 +283,84 @@
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 3px 10px rgba(0, 210, 184, 0.25);
+    }
+
+    /* Custom Filter & Sort Bottom Sheet (Matches light cream theme) */
+    .sheet-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 30, 46, 0.42);
+      z-index: 80;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px 24px;
+      box-shadow: 0 -10px 30px rgba(17, 30, 46, 0.14);
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sheet-head h3 { font-size: 16px; font-weight: 800; }
+    .sheet-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin: 12px 0 8px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-ghost {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     /* Summary Strip (In Progress tab only) */
@@ -535,7 +621,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Clean Topbar (No coin/XP pill) -->
+    <!-- Clean Topbar (Fixed crisp ? icon, no coin/XP pill) -->
     <header class="topbar">
       <a class="brand" href="#offerwall" onclick="switchTab('offerwall');return false;">
         <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
@@ -544,8 +630,12 @@
           <small>OFFERWALL</small>
         </div>
       </a>
-      <button class="icon-btn" title="Help & Support" onclick="switchTab('support')">
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <button class="icon-btn" title="Help & Support" onclick="switchTab('support')" aria-label="Help and Support">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <path d="M9.5 9.2a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2.2-2.5 3.7"></path>
+          <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+        </svg>
       </button>
     </header>
 
@@ -560,11 +650,12 @@
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input id="offerSearch" type="text" placeholder="Search apps or tasks..." oninput="renderOffers()" />
         </div>
-        <select id="offerSort" class="sort-select" onchange="renderOffers()">
-          <option value="featured">Featured</option>
-          <option value="high">Highest ₹</option>
-          <option value="fast">Quickest</option>
-        </select>
+        <button id="fsTriggerBtn" class="fs-btn" onclick="openFilterSheet()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>
+          </svg>
+          <span id="fsLabel">Filter</span>
+        </button>
       </div>
 
       <div class="pills" id="categoryPills">
@@ -577,7 +668,7 @@
       <div id="offerList" class="offer-list"></div>
     </section>
 
-    <!-- TAB 2: IN PROGRESS (User can view Active / Pending / Earned here) -->
+    <!-- TAB 2: IN PROGRESS -->
     <section id="tab-progress" class="tab-pane content">
       <div class="summary-grid">
         <div class="stat-card"><small>Active</small><strong id="statActive">0 Tasks</strong></div>
@@ -593,7 +684,7 @@
       <div id="progressList"></div>
     </section>
 
-    <!-- TAB 3: HELP & SUPPORT (Direct email redirect + 12 English FAQs) -->
+    <!-- TAB 3: HELP & SUPPORT -->
     <section id="tab-support" class="tab-pane content">
       <div class="support-banner">
         <h2>Need help with a missing reward?</h2>
@@ -633,6 +724,37 @@
     </nav>
   </div>
 
+  <!-- Custom Filter & Sort Bottom Sheet -->
+  <div id="filterSheet" class="sheet-backdrop" onclick="if(event.target===this)closeFilterSheet()">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Filter & Sort</h3>
+        <button class="icon-btn" style="width:32px;height:32px" onclick="closeFilterSheet()">✕</button>
+      </div>
+
+      <div class="sheet-label">Sort by</div>
+      <div class="chip-row" id="sortChips">
+        <button class="chip active" data-sort="featured" onclick="selectTempSort('featured', this)">Featured</button>
+        <button class="chip" data-sort="high" onclick="selectTempSort('high', this)">Highest ₹</button>
+        <button class="chip" data-sort="fast" onclick="selectTempSort('fast', this)">Quickest</button>
+      </div>
+
+      <div class="sheet-label">Minimum Reward</div>
+      <div class="chip-row" id="payoutChips">
+        <button class="chip active" data-min="0" onclick="selectTempMin(0, this)">Any</button>
+        <button class="chip" data-min="10" onclick="selectTempMin(10, this)">₹10+</button>
+        <button class="chip" data-min="20" onclick="selectTempMin(20, this)">₹20+</button>
+        <button class="chip" data-min="50" onclick="selectTempMin(50, this)">₹50+</button>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="btn-ghost" onclick="resetFilters()">Reset</button>
+        <button class="btn-primary" onclick="applyFilters()">Apply</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Offer Detail Drawer -->
   <div id="detailView" class="detail-view">
     <div class="detail-inner">
@@ -645,7 +767,11 @@
           <small>LIVE TRACKING</small>
         </div>
         <a class="icon-btn" href="mailto:drexi10studio@gmail.com?subject=Task%20Tracking%20Help" title="Email Support">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.5 9.2a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2.2-2.5 3.7"></path>
+            <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+          </svg>
         </a>
       </header>
       <div id="detailContent" class="content"></div>
@@ -657,6 +783,10 @@
 
   <script>
     let currentCat = 'All';
+    let currentSort = 'featured';
+    let currentMin = 0;
+    let tempSort = 'featured';
+    let tempMin = 0;
     let progMode = 'active';
     let allOffers = [];
     let selectedOffer = null;
@@ -693,6 +823,49 @@
       renderOffers();
     }
 
+    function openFilterSheet() {
+      tempSort = currentSort;
+      tempMin = currentMin;
+      document.querySelectorAll('#sortChips .chip').forEach(c => c.classList.toggle('active', c.dataset.sort === tempSort));
+      document.querySelectorAll('#payoutChips .chip').forEach(c => c.classList.toggle('active', Number(c.dataset.min) === tempMin));
+      document.getElementById('filterSheet').classList.add('open');
+    }
+
+    function closeFilterSheet() {
+      document.getElementById('filterSheet').classList.remove('open');
+    }
+
+    function selectTempSort(val, el) {
+      tempSort = val;
+      document.querySelectorAll('#sortChips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectTempMin(val, el) {
+      tempMin = val;
+      document.querySelectorAll('#payoutChips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function resetFilters() {
+      currentSort = 'featured';
+      currentMin = 0;
+      document.getElementById('fsTriggerBtn').classList.remove('active');
+      document.getElementById('fsLabel').textContent = 'Filter';
+      closeFilterSheet();
+      renderOffers();
+    }
+
+    function applyFilters() {
+      currentSort = tempSort;
+      currentMin = tempMin;
+      const isActive = currentSort !== 'featured' || currentMin > 0;
+      document.getElementById('fsTriggerBtn').classList.toggle('active', isActive);
+      document.getElementById('fsLabel').textContent = isActive ? 'Filtered' : 'Filter';
+      closeFilterSheet();
+      renderOffers();
+    }
+
     function setProgMode(mode) {
       progMode = mode;
       document.getElementById('segActiveBtn').classList.toggle('active', mode === 'active');
@@ -710,18 +883,18 @@
 
     function renderOffers() {
       const q = (document.getElementById('offerSearch').value || '').toLowerCase();
-      const sort = document.getElementById('offerSort').value;
       let list = allOffers.filter(o => {
-        const matchCat = currentCat === 'All' || (o.category || '').toLowerCase().includes(currentCat.toLowerCase()) || (currentCat === 'Hot' && o.payout >= 25);
+        const matchCat = currentCat === 'All' || (o.category || '').toLowerCase().includes(currentCat.toLowerCase()) || (currentCat === 'Hot' && o.payout >= 15);
         const matchQ = !q || o.title.toLowerCase().includes(q) || (o.description || '').toLowerCase().includes(q);
-        return matchCat && matchQ;
+        const matchMin = Number(o.payout) >= currentMin;
+        return matchCat && matchQ && matchMin;
       });
-      if (sort === 'high') list.sort((a, b) => b.payout - a.payout);
-      if (sort === 'fast') list.sort((a, b) => (a.estMinutes || 10) - (b.estMinutes || 10));
+      if (currentSort === 'high') list.sort((a, b) => b.payout - a.payout);
+      if (currentSort === 'fast') list.sort((a, b) => (a.estMinutes || 10) - (b.estMinutes || 10));
 
       const box = document.getElementById('offerList');
       if (!list.length) {
-        box.innerHTML = '<div class="empty">No matching offers found. Try clearing your search or switching category.</div>';
+        box.innerHTML = '<div class="empty">No matching offers found. Try clearing your filters or search.</div>';
         return;
       }
 
