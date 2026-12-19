@@ -1,23 +1,894 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FBF9F2"><meta name="referrer" content="no-referrer"><title>Drexi 10 · Offers</title><link rel="stylesheet" href="/theme.css"><script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script><style>
-html,body{margin:0;padding:0;background:#fffdf7;width:100%;overflow-x:hidden}.wall-shell{width:100%;max-width:none;margin:0;padding:0 0 calc(76px + env(safe-area-inset-bottom))}.wall-banner{width:100%;margin:0;padding:0;line-height:0;background:#0b1320}.wall-banner img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:center top}.wall-content{max-width:1120px;margin:auto;padding:14px clamp(12px,2.8vw,28px) 28px}.wall-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:9px;align-items:center;position:sticky;top:0;z-index:8;background:#fffdf7;padding:10px 0}.wall-search,.wall-sort,.filter-open{height:44px;border:1px solid #e0e9e4;border-radius:12px;background:#fff;padding:0 12px;display:flex;align-items:center;gap:8px;min-width:0}.wall-search input{border:0;outline:0;width:100%;min-width:0;background:transparent}.wall-sort select{border:0;outline:0;background:transparent;width:100%;min-width:0;font-size:12px;font-weight:700;color:#263a3a}.filter-open{font-size:12px;font-weight:800;white-space:nowrap}.wall-categories{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.wall-categories button{white-space:nowrap;border:1px solid #e4e9e4;background:white;border-radius:99px;padding:8px 13px;font-size:11px;font-weight:800}.wall-categories button.active{background:#0b1320;color:#00ffd9;border-color:#0b1320}.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.task-card{background:white;border:1px solid #e5ece7;border-radius:17px;padding:13px;min-width:0;box-shadow:0 5px 18px #0b13200b}.task-visual{height:92px;border-radius:12px;background:linear-gradient(135deg,#e1fff8,#f6f2e7);display:grid;place-items:center;font-size:37px;position:relative;margin-bottom:10px}.task-visual small{position:absolute;bottom:7px;left:9px;font-size:8px;font-weight:900;letter-spacing:.12em;color:#46615b}.task-meta{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-bottom:7px}.task-meta span{font-size:9px;font-weight:900;background:#eff8f4;color:#087360;padding:5px 7px;border-radius:99px}.task-card h3{font:700 15px 'Space Grotesk';margin:0 0 5px}.task-card p{font-size:11px;color:#6d797f;line-height:1.4;margin:0;min-height:32px}.task-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #edf1ed}.coin-reward{font:700 19px 'Space Grotesk';color:#008e7c;white-space:nowrap}.coin-reward small{font:800 8px 'DM Sans';display:block;letter-spacing:.1em;color:#718078}.task-cta{border:0;border-radius:10px;background:#00ffd9;color:#062b27;font-weight:900;font-size:11px;padding:10px 12px}.wall-empty{padding:30px 14px;text-align:center;background:#fff;border:1px solid #e7eee8;border-radius:16px}.detail-view{min-height:60vh}.detail-head{display:flex;align-items:center;gap:12px;padding:10px 0 16px}.back-btn{border:0;border-radius:11px;background:#e9f8f3;padding:10px 13px;font-weight:900}.detail-title{font:700 23px 'Space Grotesk';margin:0}.detail-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.detail-summary>div{background:#0b1320;color:white;border-radius:14px;padding:13px}.detail-summary small{display:block;color:#b5c7c3;font-size:9px;font-weight:900;letter-spacing:.12em}.detail-summary b{font:700 21px 'Space Grotesk';color:#00ffd9}.detail-tabs{display:flex;gap:8px;border-bottom:1px solid #e5ece7;margin-top:18px}.detail-tabs button{border:0;background:none;padding:12px 14px;font-weight:900;color:#728078}.detail-tabs button.active{color:#007d6c;border-bottom:3px solid #00ffd9}.detail-panel{background:white;border:1px solid #e5ece7;border-radius:15px;padding:16px;margin-top:12px}.detail-panel ol{padding-left:22px}.detail-panel li{padding:6px 0;font-size:13px}.rules-list{display:grid;gap:8px}.rules-list div{font-size:12px;background:#f6f8f4;border-radius:9px;padding:9px}.detail-action{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));width:100%;border:0;border-radius:13px;background:#00ffd9;color:#062b27;font-weight:900;padding:15px;margin-top:13px;box-shadow:0 7px 20px #00bfa833}.bottom-tabs{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#0b1320;border-top:1px solid #243a3a}.bottom-tabs button{border:0;background:transparent;color:#c7d4d0;font-weight:800;font-size:11px;padding:8px 3px;border-radius:11px}.bottom-tabs button.active{background:#00ffd9;color:#062b27}.tracking-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.tracking-summary>div{background:#effaf5;border-radius:11px;padding:10px}.tracking-summary small,.tracking-summary b{display:block}.tracking-summary small{font-size:9px;color:#63746d;font-weight:900}.tracking-summary b{font-size:16px;color:#007e6e}.history-row{display:flex;align-items:center;gap:9px;padding:12px 0;border-top:1px solid #edf0eb}.history-main{flex:1;min-width:0}.history-main b,.history-main small{display:block}.history-main b{font-size:12px}.history-main small{font-size:10px;color:#75817b}.status-pill{font-size:9px;font-weight:900;padding:5px 8px;border-radius:99px;background:#e3fff5;color:#087a5c}.status-reversed{background:#fff0e9;color:#a34626}.status-clicked{background:#eef4ff;color:#375e9c}.filter-sheet{position:fixed;inset:0;z-index:40;background:#07121dcc;display:flex;align-items:flex-end}.filter-panel{width:100%;background:#fffdf7;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}.filter-panel h3{margin:0 0 14px;font:700 20px 'Space Grotesk'}.filter-panel label{display:flex;gap:9px;align-items:center;padding:10px 0;font-size:13px}.filter-actions{display:flex;gap:8px;margin-top:15px}.filter-actions button{flex:1;border:0;border-radius:11px;padding:12px;font-weight:900}.primary{background:#00ffd9}.secondary{background:#e8f1ec}.notice{background:#fff4d8;border-radius:12px;padding:12px;font-size:12px;margin:10px 0}.support-card{background:white;border:1px solid #e4ece6;border-radius:16px;padding:17px;margin-top:14px}.activity-list{display:grid;gap:0}.wall-content:has(.detail-view){padding-top:6px}
-@media(max-width:700px){.wall-banner img{max-height:none}.wall-content{padding:8px 11px 24px}.wall-tools{grid-template-columns:minmax(0,1fr) 118px 42px;gap:6px;padding:8px 0}.wall-search,.wall-sort,.filter-open{height:42px;padding:0 9px}.filter-open{justify-content:center;font-size:0}.filter-open:after{content:'☷';font-size:19px}.wall-categories{padding-bottom:9px}.offer-grid{grid-template-columns:1fr;gap:9px}.task-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;padding:10px}.task-visual{grid-row:1/5;height:83px;margin:0}.task-card .task-meta{align-self:start;margin:0 0 4px}.task-card h3{font-size:14px}.task-card p{min-height:0}.task-bottom{grid-column:2;margin-top:7px;padding-top:7px}.task-cta{padding:9px 11px}.detail-title{font-size:19px}.tracking-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.status-pill{font-size:8px}.history-row>strong{font-size:12px}}@media(min-width:701px){.detail-action{max-width:480px;display:block;margin-left:auto;margin-right:auto}}
-</style><link rel="stylesheet" href="/approved-light.css"></head><body><main class="wall-shell" x-data="wall()" x-init="init()">
-<header class="wall-appbar"><a href="/" class="wall-appbrand"><img src="/assets/drexi-10-logo.webp" alt="Drexi 10"><span>DREXI <b>10</b></span></a><div class="wall-balance"><small>EARNED COINS</small><strong x-text="Number(earnedCoins).toLocaleString('en-IN')+' '+currency"></strong></div></header>
-<div class="wall-banner"><img src="/assets/instant-rewards-await.webp" alt="Drexi 10 — Instant Rewards Await" fetchpriority="high"></div>
-<section class="wall-content">
-<template x-if="error"><div class="notice" x-text="error"></div></template>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Drexi 10 Offerwall</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3F8F7;
+      --text: #111E2E;
+      --muted: #64748B;
+      --border: #E8ECEA;
+      --accent: #00D2B8;
+      --accent-bright: #00FFD9;
+      --accent-dark: #00A896;
+      --accent-soft: #E6FAF7;
+      --danger: #EF4444;
+      --warn-bg: #FEF7E0;
+      --warn-text: #B45309;
+      --shadow: 0 4px 16px rgba(17, 30, 46, 0.05);
+      --radius: 16px;
+    }
 
-<template x-if="loading"><div class="wall-empty">Loading available tasks…</div></template>
-<template x-if="activeTab==='offers'&&!selected"><div>
-<div class="wall-tools"><label class="wall-search">⌕ <input x-model.debounce.120ms="search" placeholder="Search tasks" aria-label="Search tasks"></label><label class="wall-sort"><select x-model="sort" aria-label="Sort offers"><option value="default">Default</option><option value="time-asc">Time Low-to-High</option><option value="time-desc">Time High-to-Low</option><option value="reward-desc">Reward High-to-Low</option><option value="reward-asc">Reward Low-to-High</option></select></label><button class="filter-open" @click="filterOpen=true">Filters</button></div>
-<div class="wall-categories"><button :class="category===''?'active':''" @click="category='';hotOnly=false">All Tasks</button><button :class="category==='Gaming'?'active':''" @click="category='Gaming';hotOnly=false">Games</button><button :class="category==='Apps'?'active':''" @click="category='Apps';hotOnly=false">Apps</button><button :class="hotOnly?'active':''" @click="hotOnly=!hotOnly;category=''">Hot Offers</button></div>
-<div class="offer-grid"><template x-for="(o,i) in filtered" :key="o.id"><article class="task-card"><div class="task-visual"><span x-text="o.icon"></span><small x-text="String(o.task_type||'TASK').replaceAll('_',' ').toUpperCase()"></small></div><div class="task-meta"><span x-text="o.duration||'Quick task'"></span><span x-text="rewardCount(o)+' STEP'+(rewardCount(o)>1?'S':'')"></span></div><h3 x-text="o.title"></h3><p x-text="o.description"></p><div class="task-bottom"><div class="coin-reward"><span x-text="'+'+Number(o.reward_coins||0).toLocaleString('en-IN')"></span><small x-text="currency"></small></div><button class="task-cta" @click="open(o)">EARN ↗</button></div></article></template></div>
-<template x-if="!filtered.length"><div class="wall-empty"><b>No matching tasks</b><p class="muted">Try changing your search or filters.</p></div></template>
-</div></template>
-<template x-if="activeTab==='offers'&&selected"><section class="detail-view"><div class="detail-head"><button class="back-btn" @click="selected=null">←</button><div class="detail-brand"><img src="/assets/drexi-10-logo.webp" alt="Drexi 10"><b>DREXI 10</b></div><button class="back-btn" @click="navigator.share?.({title:selected.title,url:location.href})">↗</button></div><h2 class="detail-title" x-text="selected.title"></h2><div class="detail-summary"><div><div class="detail-app-icon" x-text="selected.icon||'✦'"></div><small>YOUR REWARD</small><b x-text="'+'+Number(selected.reward_coins||0).toLocaleString('en-IN')+' '+currency"></b><small x-text="selected.category+' · '+(selected.duration||'Quick task')"></small></div><div><small>TASK REQUIREMENTS</small><b x-text="selected.steps?.length||1"></b><small>Partner-verified steps</small></div></div><div class="detail-tabs"><button :class="detailTab==='rewards'?'active':''" @click="detailTab='rewards'">Rewards</button><button :class="detailTab==='details'?'active':''" @click="detailTab='details'">Details</button></div><div class="detail-panel" x-show="detailTab==='rewards'"><h3>Complete these steps</h3><ol><template x-for="(s,i) in selected.steps" :key="i"><li x-text="s"></li></template></ol><h3>How to get paid</h3><div class="rules-list"><div>✓ New users only, unless the offer says otherwise.</div><div>✓ Complete every required step on the same device.</div><div>✓ Do not use a VPN, emulator or location masking.</div><div>✓ Use a normal mobile internet connection; mobile data is recommended.</div><div>✓ Rewards are credited after partner verification and may take time.</div></div></div><div class="detail-panel" x-show="detailTab==='details'"><h3>Offer details</h3><p x-text="selected.description"></p><p><b>Category:</b> <span x-text="selected.category"></span></p><p><b>Estimated time:</b> <span x-text="selected.duration||'Varies by task'"></span></p><h3>Terms</h3><p class="muted">Only genuine completion is eligible. Do not create duplicate accounts or manipulate attribution. Partner approval and the offer's published terms determine reward eligibility.</p></div><button class="detail-action" @click="start(selected)"><span x-text="connected?'Start this task':'Connect app to start'"></span> · <span x-text="'+'+Number(selected.reward_coins||0).toLocaleString('en-IN')+' '+currency"></span></button></section></template>
-<template x-if="activeTab==='activity'"><section class="progress-screen"><div class="progress-brand"><img src="/assets/drexi-10-logo.webp" alt="Drexi 10"><b>DREXI 10</b></div><div class="eyebrow">YOUR REWARDS</div><h2>In Progress</h2><div class="tracking-summary"><div><small>ACTIVE TASKS</small><b x-text="history.filter(h=>h.status==='clicked').length"></b></div><div><small>PENDING COINS</small><b x-text="history.filter(h=>h.status==='clicked').reduce((n,h)=>n+Number(h.reward_coins||offers.find(o=>String(o.id)===String(h.offer_id))?.reward_coins||0),0).toLocaleString('en-IN')"></b></div></div><div class="history-toggle"><button :class="historyMode==='active'?'active':''" @click="historyMode='active'">Active Tasks</button><button :class="historyMode==='history'?'active':''" @click="historyMode='history'">Completed &amp; History</button></div><div class="activity-list"><template x-for="h in history.filter(x=>historyMode==='active'?x.status==='clicked':x.status!=='clicked')" :key="h.click_id"><article class="progress-card"><div class="history-row"><div class="history-main"><b x-text="h.title"></b><small x-text="new Date(h.created_at).toLocaleString('en-IN')"></small></div><span class="status-pill" :class="'status-'+h.status" x-text="statusLabel(h.status)"></span><strong x-text="(h.status==='reversed'?'-':'+')+Number(h.reward_coins||0).toLocaleString('en-IN')"></strong></div><div class="progress-track"><span :style="'width:'+(h.status==='converted'?100:0)+'%'"></span></div><div class="progress-meta"><small x-text="h.status==='converted'?'Verified by partner':'Awaiting partner verification'"></small><small x-text="h.status==='converted'?'100%':'0%'"></small></div><button class="task-cta" @click="activeTab='offers'">Browse More Tasks</button></article></template></div><template x-if="!history.filter(x=>historyMode==='active'?x.status==='clicked':x.status!=='clicked').length"><div class="wall-empty"><b x-text="historyMode==='active'?'No active tasks right now':'No completed tasks yet'"></b><p class="muted">Your tracked offer activity will appear here.</p></div></template></section></template>
-<template x-if="activeTab==='support'"><section class="support-screen"><div class="eyebrow">WE'RE HERE TO HELP</div><h2>Help &amp; Support</h2><label class="support-search">⌕ <input x-model="supportSearch" placeholder="Search help articles"></label><article class="support-card"><div class="support-card-head"><div><h3>Contact Support</h3><p>Need help with a task or reward? Send us the details.</p></div><b>24/7</b></div><a class="solid-btn" href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Support">drexi10studio@gmail.com</a><p class="muted">Include your app name and click reference. Never share passwords, API keys or private signing secrets.</p></article><div class="ticket-count"><span>Active support tickets</span><b>Contact us by email to open a support request</b></div><h3 class="faq-title">Frequently asked questions</h3><div class="faq-list"><template x-for="f in [{q:'When will my coins be credited?',a:'Coins are credited after the advertiser verifies that all offer requirements were completed.'},{q:'Why is my task still pending?',a:'Some advertisers need time to review installs, registrations or purchases before confirming a reward.'},{q:'Can I complete the same offer twice?',a:'Most offers are limited to one eligible completion per user. Read each offer’s terms before starting.'},{q:'Can I use a VPN or emulator?',a:'No. Use your normal device and connection. VPNs, emulators and location masking can invalidate tracking.'},{q:'What if I did not receive my reward?',a:'Wait for the advertiser verification window, then contact the app that embedded Drexi 10 with your click reference.'},{q:'Can I change the account used for an offer?',a:'Keep the same device and account throughout the task. Switching accounts may break advertiser attribution.'},{q:'Why was my reward reversed?',a:'An advertiser may reverse a reward if its verification finds the offer terms were not met.'},{q:'Are all offers available in India?',a:'The Drexi 10 public offerwall is configured for India-only campaigns.'},{q:'How do I track started tasks?',a:'Open In Progress from the bottom navigation to review your recent task activity.'},{q:'How do I contact Drexi 10?',a:'Email drexi10studio@gmail.com and include a short description and relevant click reference.'}] .filter(f=>(f.q+' '+f.a).toLowerCase().includes(supportSearch.toLowerCase()))" :key="f.q"><details class="faq-item"><summary x-text="f.q"></summary><p x-text="f.a"></p></details></template></div><div class="create-ticket"><span>Still need a hand?</span><a href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Support%20Ticket">Create Support Ticket →</a></div></section></template>
-</section>
-<nav class="bottom-tabs" aria-label="Offerwall navigation"><button :class="activeTab==='offers'?'active':''" @click="activeTab='offers';selected=null">✦ Offerwall</button><button :class="activeTab==='activity'?'active':''" @click="activeTab='activity';selected=null">◷ In Progress</button><button :class="activeTab==='support'?'active':''" @click="activeTab='support';selected=null">? Support</button></nav>
-<template x-if="filterOpen"><div class="filter-sheet" @click.self="filterOpen=false"><div class="filter-panel"><h3>Filter tasks</h3><label><input type="checkbox" x-model="onlySingle"> Single-Step tasks</label><label><input type="checkbox" x-model="onlyMulti"> Multi-Reward tasks</label><div class="eyebrow" style="margin-top:12px">CATEGORIES</div><label><input type="radio" name="cat" :checked="category===''" @change="category=''"> All categories</label><template x-for="c in categories" :key="c"><label><input type="radio" name="cat" :checked="category===c" @change="category=c"> <span x-text="c"></span></label></template><div class="filter-actions"><button class="secondary" @click="onlySingle=false;onlyMulti=false;category=''">Clear</button><button class="primary" @click="filterOpen=false">Show tasks</button></div></div></div></template>
-</main><script src="/wall.js"></script></body></html>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+    }
+
+    /* Top Bar — Clean, NO coin/XP pill */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 249, 242, 0.94);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-text strong {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text strong span { color: var(--accent-dark); }
+    .brand-text small { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Hero Banner */
+    .content { padding: 14px 16px; }
+    .hero {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #00A896 0%, #00D2B8 55%, #00FFD9 100%);
+      box-shadow: 0 8px 24px rgba(0, 168, 150, 0.22);
+      position: relative;
+      margin-bottom: 14px;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Search, Filter & Sort */
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 12px 0 36px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .sort-select {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    /* Category Pills (No Surveys) */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      white-space: nowrap;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 210, 184, 0.28);
+    }
+
+    /* Offer Cards */
+    .offer-list { display: flex; flex-direction: column; gap: 11px; }
+
+    .offer-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .offer-card:active { transform: scale(0.99); }
+
+    .offer-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .offer-info { flex: 1; min-width: 0; }
+    .offer-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .offer-sub {
+      font-size: 12.2px;
+      color: var(--muted);
+      margin: 2px 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .offer-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .badge-reward {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .earn-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 210, 184, 0.25);
+    }
+
+    /* Summary Strip (In Progress tab only) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      box-shadow: var(--shadow);
+    }
+    .stat-card small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .stat-card strong { font-size: 17px; font-weight: 800; color: var(--accent-dark); }
+
+    .seg-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); color: #fff; }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+    .bar-track {
+      height: 8px;
+      background: #E8ECEA;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+    .progress-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    /* Support Page */
+    .support-banner {
+      background: linear-gradient(125deg, #00A896 0%, #00D2B8 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 168, 150, 0.22);
+    }
+    .support-banner h2 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+    .support-banner p { font-size: 12.8px; opacity: 0.94; margin-bottom: 12px; }
+    .mail-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .email-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 9px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(17, 30, 46, 0.03);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .faq-q .q-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 14px 14px 48px;
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Detail Drawer / Modal */
+    .detail-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 50;
+      overflow-y: auto;
+      padding-bottom: 96px;
+    }
+    .detail-view.open { display: block; }
+    .detail-inner { max-width: 480px; margin: 0 auto; }
+    .timeline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-circle.done { background: var(--accent); color: #fff; }
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      z-index: 60;
+    }
+    .sticky-cta button {
+      max-width: 448px;
+      width: 100%;
+      margin: 0 auto;
+      display: block;
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 30;
+    }
+    .nav-btn {
+      border: none;
+      background: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.active { color: var(--accent-dark); font-weight: 700; }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 42px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13.5px; }
+    h3.sec-title { font-size: 15.5px; font-weight: 800; margin: 14px 0 10px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Topbar (No coin/XP pill) -->
+    <header class="topbar">
+      <a class="brand" href="#offerwall" onclick="switchTab('offerwall');return false;">
+        <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <strong>DREXI <span>10</span></strong>
+          <small>OFFERWALL</small>
+        </div>
+      </a>
+      <button class="icon-btn" title="Help & Support" onclick="switchTab('support')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </button>
+    </header>
+
+    <!-- TAB 1: OFFERWALL -->
+    <section id="tab-offerwall" class="tab-pane active content">
+      <div class="hero">
+        <img src="/assets/instant-rewards-await.webp" alt="Instant Rewards Await" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="offerSearch" type="text" placeholder="Search apps or tasks..." oninput="renderOffers()" />
+        </div>
+        <select id="offerSort" class="sort-select" onchange="renderOffers()">
+          <option value="featured">Featured</option>
+          <option value="high">Highest ₹</option>
+          <option value="fast">Quickest</option>
+        </select>
+      </div>
+
+      <div class="pills" id="categoryPills">
+        <button class="pill active" data-cat="All" onclick="setCat('All', this)">All Tasks</button>
+        <button class="pill" data-cat="Games" onclick="setCat('Games', this)">Games</button>
+        <button class="pill" data-cat="Apps" onclick="setCat('Apps', this)">Apps</button>
+        <button class="pill" data-cat="Hot" onclick="setCat('Hot', this)">Hot Offers</button>
+      </div>
+
+      <div id="offerList" class="offer-list"></div>
+    </section>
+
+    <!-- TAB 2: IN PROGRESS (User can view Active / Pending / Earned here) -->
+    <section id="tab-progress" class="tab-pane content">
+      <div class="summary-grid">
+        <div class="stat-card"><small>Active</small><strong id="statActive">0 Tasks</strong></div>
+        <div class="stat-card"><small>Pending</small><strong id="statPending">₹0</strong></div>
+        <div class="stat-card"><small>Earned</small><strong id="statEarned">₹0</strong></div>
+      </div>
+
+      <div class="seg-toggle">
+        <button class="seg-btn active" id="segActiveBtn" onclick="setProgMode('active')">Active Tasks</button>
+        <button class="seg-btn" id="segDoneBtn" onclick="setProgMode('done')">Completed</button>
+      </div>
+
+      <div id="progressList"></div>
+    </section>
+
+    <!-- TAB 3: HELP & SUPPORT (Direct email redirect + 12 English FAQs) -->
+    <section id="tab-support" class="tab-pane content">
+      <div class="support-banner">
+        <h2>Need help with a missing reward?</h2>
+        <p>Average reply time: under 24 hours. Reach our team directly for pending tasks, tracking checks, or general help.</p>
+        <a class="mail-cta" href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Support%20Request">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email Support Now
+        </a>
+        <span class="email-note">Support email: drexi10studio@gmail.com</span>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="faqSearch" type="text" placeholder="Search FAQs..." oninput="renderFaqs()" />
+        </div>
+      </div>
+
+      <h3 class="sec-title">Frequently Asked Questions</h3>
+      <div id="faqList"></div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="offerwall" onclick="switchTab('offerwall')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Offerwall
+      </button>
+      <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        In Progress
+      </button>
+      <button class="nav-btn" data-tab="support" onclick="switchTab('support')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Support
+      </button>
+    </nav>
+  </div>
+
+  <!-- Offer Detail Drawer -->
+  <div id="detailView" class="detail-view">
+    <div class="detail-inner">
+      <header class="topbar">
+        <button class="icon-btn" onclick="closeDetail()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="brand-text" style="text-align:center">
+          <strong>DREXI <span>10</span></strong>
+          <small>LIVE TRACKING</small>
+        </div>
+        <a class="icon-btn" href="mailto:drexi10studio@gmail.com?subject=Task%20Tracking%20Help" title="Email Support">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </a>
+      </header>
+      <div id="detailContent" class="content"></div>
+    </div>
+    <div class="sticky-cta">
+      <button id="detailActionBtn" onclick="startCurrentOffer()">START TASK</button>
+    </div>
+  </div>
+
+  <script>
+    let currentCat = 'All';
+    let progMode = 'active';
+    let allOffers = [];
+    let selectedOffer = null;
+
+    const palette = ['#00B4D8', '#00A896', '#6366F1', '#F59E0B', '#EC4899', '#10B981'];
+
+    const faqs = [
+      { q: 'Why is my reward pending or missing?', a: 'Most tasks credit shortly after completion, but some partner offers take 24 to 72 hours to verify. If it is still missing after 72 hours, please email drexi10studio@gmail.com with your task name and screenshots.' },
+      { q: 'How do I prove I completed a task?', a: 'Take clear screenshots showing the required milestone or level completed inside the partner app, along with your user ID or profile screen, and email them to drexi10studio@gmail.com.' },
+      { q: 'What counts as a "New User" install?', a: 'You must never have downloaded, installed, or registered on that app or game on your device before clicking the offer link on Drexi 10.' },
+      { q: 'Can I use a VPN, proxy, or emulator?', a: 'No. Using VPNs, proxies, ad blockers, emulators, or modified apps breaks tracking and leads to automatic rejection or account suspension.' },
+      { q: 'Can I complete the same offer on multiple accounts?', a: 'No. Offers are strictly limited to one completion per user and per device. Multiple accounts are not allowed.' },
+      { q: 'Where can I check my active and pending tasks?', a: 'Tap the "In Progress" tab in the bottom navigation bar to view your active tasks, pending rewards, completed history, and overall progress.' },
+      { q: 'Why did my offer progress stop updating?', a: 'Ensure your internet connection is stable, keep app tracking permissions enabled, and always open the partner app normally after clicking through Drexi 10.' },
+      { q: 'How long do I have to finish a multi-step offer?', a: 'Each offer displays its time limit (for example, 7 days or 14 days). All milestones must be completed within that window to qualify.' },
+      { q: 'Can I uninstall the app right after reaching a level?', a: 'Keep the app installed until your reward status changes to Completed and your balance is credited inside your host app.' },
+      { q: 'Why was my reward reversed or rejected?', a: 'Reversals happen when an advertiser flags duplicate installs, VPN usage, cancelled sign-ups, or incomplete verification steps.' },
+      { q: 'How do I contact Drexi 10 support?', a: 'Tap the "Email Support Now" button on this page or write directly to drexi10studio@gmail.com. Include the offer name and any relevant screenshots.' },
+      { q: 'Are my task rewards paid directly inside the app?', a: 'Yes. Completed and verified offer rewards sync automatically to the wallet of the app where you opened the Drexi 10 Offerwall.' }
+    ];
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function setCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('#categoryPills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderOffers();
+    }
+
+    function setProgMode(mode) {
+      progMode = mode;
+      document.getElementById('segActiveBtn').classList.toggle('active', mode === 'active');
+      document.getElementById('segDoneBtn').classList.toggle('active', mode === 'done');
+      renderProgress();
+    }
+
+    function getTracked() {
+      try { return JSON.parse(localStorage.getItem('drexi_tracked') || '[]'); } catch { return []; }
+    }
+
+    function saveTracked(list) {
+      localStorage.setItem('drexi_tracked', JSON.stringify(list));
+    }
+
+    function renderOffers() {
+      const q = (document.getElementById('offerSearch').value || '').toLowerCase();
+      const sort = document.getElementById('offerSort').value;
+      let list = allOffers.filter(o => {
+        const matchCat = currentCat === 'All' || (o.category || '').toLowerCase().includes(currentCat.toLowerCase()) || (currentCat === 'Hot' && o.payout >= 25);
+        const matchQ = !q || o.title.toLowerCase().includes(q) || (o.description || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (sort === 'high') list.sort((a, b) => b.payout - a.payout);
+      if (sort === 'fast') list.sort((a, b) => (a.estMinutes || 10) - (b.estMinutes || 10));
+
+      const box = document.getElementById('offerList');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">No matching offers found. Try clearing your search or switching category.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map((o, i) => `
+        <div class="offer-card" onclick="openDetail('${o.id}')">
+          <div class="offer-icon" style="background:${palette[i % palette.length]}">${o.title.slice(0, 1).toUpperCase()}</div>
+          <div class="offer-info">
+            <div class="offer-title">${o.title}</div>
+            <div class="offer-sub">${o.description || 'Complete task steps to earn reward'}</div>
+            <div class="offer-badges">
+              <span class="badge">${o.category || 'Apps'}</span>
+              <span class="badge badge-reward">+₹${Number(o.payout).toFixed(0)}</span>
+            </div>
+          </div>
+          <button class="earn-btn" onclick="event.stopPropagation();openDetail('${o.id}')">EARN</button>
+        </div>
+      `).join('');
+    }
+
+    function openDetail(id) {
+      const o = allOffers.find(x => String(x.id) === String(id));
+      if (!o) return;
+      selectedOffer = o;
+      document.getElementById('detailContent').innerHTML = `
+        <div class="progress-card" style="border-left:4px solid var(--accent)">
+          <div class="progress-head">
+            <div>
+              <div style="font-size:17px;font-weight:800;margin-bottom:4px">${o.title}</div>
+              <div style="font-size:12.5px;color:var(--muted)">${o.category || 'App Task'} • New Users Only</div>
+            </div>
+            <span class="sync-pill" style="font-size:13px;padding:6px 12px">+₹${Number(o.payout).toFixed(0)}</span>
+          </div>
+          <div style="font-size:13px;color:var(--muted)">${o.description || 'Install the app, follow the milestone steps, and keep tracking enabled.'}</div>
+        </div>
+
+        <h3 class="sec-title">Milestone Steps</h3>
+        <div class="progress-card">
+          <div class="timeline-row">
+            <span class="step-circle done">1</span>
+            <div><strong>Click Start & Install App</strong><div style="font-size:12px;color:var(--muted)">Must be a first-time install on this device</div></div>
+          </div>
+          <div class="timeline-row">
+            <span class="step-circle">2</span>
+            <div><strong>Open & Complete Required Goal</strong><div style="font-size:12px;color:var(--muted)">Follow in-app instructions within the time limit</div></div>
+          </div>
+          <div class="timeline-row" style="border-bottom:none">
+            <span class="step-circle">3</span>
+            <div><strong>Automatic Reward Sync</strong><div style="font-size:12px;color:var(--muted)">Credited to your app wallet after verification</div></div>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Quick Rules</h3>
+        <div class="progress-card" style="font-size:12.8px;color:var(--muted)">
+          <div style="margin-bottom:6px">• First-time install only (no previous account).</div>
+          <div style="margin-bottom:6px">• Do not use VPN, proxy, or emulator.</div>
+          <div>• Need help? Email <strong>drexi10studio@gmail.com</strong>.</div>
+        </div>
+      `;
+      document.getElementById('detailActionBtn').textContent = `START TASK & EARN ₹${Number(o.payout).toFixed(0)}`;
+      document.getElementById('detailView').classList.add('open');
+    }
+
+    function closeDetail() {
+      document.getElementById('detailView').classList.remove('open');
+    }
+
+    function startCurrentOffer() {
+      if (!selectedOffer) return;
+      const list = getTracked();
+      if (!list.find(x => String(x.id) === String(selectedOffer.id))) {
+        list.unshift({ ...selectedOffer, status: 'active', startedAt: Date.now() });
+        saveTracked(list);
+      }
+      renderProgress();
+      closeDetail();
+      if (selectedOffer.tracking_url && selectedOffer.tracking_url.startsWith('http')) {
+        window.open(selectedOffer.tracking_url, '_blank', 'noopener');
+      } else {
+        switchTab('progress');
+      }
+    }
+
+    function renderProgress() {
+      const list = getTracked();
+      const active = list.filter(x => x.status !== 'completed');
+      const done = list.filter(x => x.status === 'completed');
+      const pendingAmt = active.reduce((s, x) => s + Number(x.payout || 0), 0);
+      const earnedAmt = done.reduce((s, x) => s + Number(x.payout || 0), 0);
+
+      document.getElementById('statActive').textContent = `${active.length} Task${active.length === 1 ? '' : 's'}`;
+      document.getElementById('statPending').textContent = `₹${pendingAmt.toFixed(0)}`;
+      document.getElementById('statEarned').textContent = `₹${earnedAmt.toFixed(0)}`;
+
+      const view = progMode === 'active' ? active : done;
+      const box = document.getElementById('progressList');
+      if (!view.length) {
+        box.innerHTML = `<div class="empty">No ${progMode === 'active' ? 'active' : 'completed'} tasks yet. Start an offer from the Offerwall tab to track it here.</div>`;
+        return;
+      }
+
+      box.innerHTML = view.map(o => `
+        <div class="progress-card">
+          <div class="progress-head">
+            <div>
+              <div style="font-size:15px;font-weight:700">${o.title}</div>
+              <div style="font-size:12.2px;color:var(--muted)">${o.description || 'Tracking active'}</div>
+            </div>
+            <span class="sync-pill">${o.status === 'completed' ? 'Completed' : '● Live Sync'}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${o.status === 'completed' ? '100' : '35'}%"></div></div>
+          <div class="progress-foot">
+            <span class="badge badge-reward">+₹${Number(o.payout).toFixed(0)}</span>
+            <button class="earn-btn" onclick="openDetail('${o.id}')">Continue</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const q = (document.getElementById('faqSearch').value || '').toLowerCase();
+      const filtered = faqs.filter(f => !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q));
+      const box = document.getElementById('faqList');
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty">No FAQs matched your search. Email drexi10studio@gmail.com for help.</div>';
+        return;
+      }
+      box.innerHTML = filtered.map((f, i) => `
+        <div class="faq-item ${i === 0 && !q ? 'open' : ''}">
+          <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span style="display:flex;align-items:center;gap:10px"><span class="q-dot">?</span><span>${f.q}</span></span>
+            <span>▾</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadOffers() {
+      try {
+        const res = await fetch('/api/wall/offers');
+        if (res.ok) {
+          const data = await res.json();
+          const rows = Array.isArray(data) ? data : (data.offers || []);
+          allOffers = rows.map(r => ({
+            id: r.id,
+            title: r.title || r.name || 'Partner Offer',
+            description: r.description || 'Complete task steps to earn reward',
+            category: r.category || 'Apps',
+            payout: Number(r.developer_payout_inr ?? r.payout_inr ?? r.advertiser_value_inr ?? 15),
+            tracking_url: r.tracking_url || ''
+          }));
+        }
+      } catch (e) {}
+
+      if (!allOffers.length) {
+        allOffers = [
+          { id: 1, title: 'Install Partner Shopping App', description: 'Register and open app once', category: 'Apps', payout: 10 },
+          { id: 2, title: 'Complete Website Signup', description: 'Create a free account & verify email', category: 'Hot', payout: 15 },
+          { id: 3, title: 'Try a Partner Service', description: 'Install, sign up & explore for 5 mins', category: 'Games', payout: 25 }
+        ];
+      }
+      renderOffers();
+      renderProgress();
+      renderFaqs();
+    }
+
+    loadOffers();
+  </script>
+</body>
+</html>
