@@ -50,16 +50,10 @@
     .brand small { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; }
     .switch-link { font-size: 12.5px; font-weight: 700; color: var(--accent-dark); text-decoration: none; }
 
-    .wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 28px 16px 40px;
-    }
+    .wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px 40px; }
     .card {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -89,9 +83,10 @@
     h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
     .sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { margin-bottom: 13px; }
-    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    input, select, textarea {
+    .fg { margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .hint { font-weight: 600; color: var(--muted); font-size: 11px; margin-left: 4px; }
+    input, textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -102,8 +97,30 @@
       outline: none;
       background: #fff;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 78px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 76px; resize: vertical; }
+
+    /* Pill Selectors (NO native dropdowns) */
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 210, 184, 0.22);
+    }
 
     .submit-btn {
       width: 100%;
@@ -115,7 +132,7 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 6px;
       box-shadow: 0 4px 14px rgba(0, 210, 184, 0.26);
     }
     .submit-btn:hover { background: var(--accent-dark); }
@@ -177,26 +194,40 @@
           <div class="fg"><label>Create Password</label><input id="pPass" type="password" minlength="6" required placeholder="Min. 6 characters" /></div>
         </div>
         <div class="fg"><label>App / Website Link (Play Store / URL)</label><input id="pUrl" type="url" required placeholder="https://play.google.com/store/apps/details?id=..." /></div>
-        <div class="row-2">
-          <div class="fg">
-            <label>Platform</label>
-            <select id="pPlat">
-              <option>Android</option><option>Web</option><option>iOS</option><option>Unity</option>
-            </select>
-          </div>
-          <div class="fg">
-            <label>Monthly Active Users (MAU)</label>
-            <select id="pMau">
-              <option>Under 10K</option><option>10K - 50K</option><option>50K - 200K</option><option>200K+</option>
-            </select>
-          </div>
-        </div>
+
+        <!-- Multi-select pills -->
         <div class="fg">
-          <label>Primary Traffic Source</label>
-          <select id="pTraffic">
-            <option>In-App Traffic</option><option>Organic</option><option>Social Media</option><option>Telegram / YouTube</option>
-          </select>
+          <label>Platform <span class="hint">(Select one or more)</span></label>
+          <div class="pill-row" id="pPlatGroup">
+            <button type="button" class="pill active" data-val="Android" onclick="toggleMulti(this)">Android</button>
+            <button type="button" class="pill" data-val="Web" onclick="toggleMulti(this)">Web</button>
+            <button type="button" class="pill" data-val="iOS" onclick="toggleMulti(this)">iOS</button>
+            <button type="button" class="pill" data-val="Unity" onclick="toggleMulti(this)">Unity</button>
+          </div>
         </div>
+
+        <!-- Single-select pills -->
+        <div class="fg">
+          <label>Monthly Active Users (MAU) <span class="hint">(Select one)</span></label>
+          <div class="pill-row" id="pMauGroup">
+            <button type="button" class="pill active" data-val="Under 10K" onclick="selectSingle('pMauGroup', this)">Under 10K</button>
+            <button type="button" class="pill" data-val="10K - 50K" onclick="selectSingle('pMauGroup', this)">10K - 50K</button>
+            <button type="button" class="pill" data-val="50K - 200K" onclick="selectSingle('pMauGroup', this)">50K - 200K</button>
+            <button type="button" class="pill" data-val="200K+" onclick="selectSingle('pMauGroup', this)">200K+</button>
+          </div>
+        </div>
+
+        <!-- Multi-select pills -->
+        <div class="fg">
+          <label>Primary Traffic Source <span class="hint">(Select one or more)</span></label>
+          <div class="pill-row" id="pTrafficGroup">
+            <button type="button" class="pill active" data-val="In-App Traffic" onclick="toggleMulti(this)">In-App Traffic</button>
+            <button type="button" class="pill" data-val="Organic" onclick="toggleMulti(this)">Organic</button>
+            <button type="button" class="pill" data-val="Social Media" onclick="toggleMulti(this)">Social Media</button>
+            <button type="button" class="pill" data-val="Telegram / YouTube" onclick="toggleMulti(this)">Telegram / YouTube</button>
+          </div>
+        </div>
+
         <div class="fg"><label>Brief App Description / Monetization Plan</label><textarea id="pDesc" required placeholder="Tell us about your app, user base, and how you plan to integrate our offerwall..."></textarea></div>
 
         <button class="submit-btn" type="submit">Submit Monetization Application →</button>
@@ -218,6 +249,20 @@
   </main>
 
   <script>
+    function toggleMulti(btn) {
+      const group = btn.parentElement;
+      const actives = group.querySelectorAll('.pill.active');
+      if (btn.classList.contains('active') && actives.length === 1) return;
+      btn.classList.toggle('active');
+    }
+    function selectSingle(groupId, btn) {
+      document.querySelectorAll('#' + groupId + ' .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function getGroupValues(groupId) {
+      return Array.from(document.querySelectorAll('#' + groupId + ' .pill.active')).map(p => p.dataset.val);
+    }
+
     function showAlert(type, msg) {
       const box = document.getElementById('alertBox');
       box.className = 'alert ' + type;
@@ -246,9 +291,9 @@
         email,
         password: document.getElementById('pPass').value,
         appUrl: document.getElementById('pUrl').value.trim(),
-        platform: document.getElementById('pPlat').value,
-        mau: document.getElementById('pMau').value,
-        traffic: document.getElementById('pTraffic').value,
+        platforms: getGroupValues('pPlatGroup'),
+        mau: getGroupValues('pMauGroup')[0] || 'Under 10K',
+        trafficSources: getGroupValues('pTrafficGroup'),
         description: document.getElementById('pDesc').value.trim(),
         status: 'pending',
         createdAt: new Date().toISOString()
@@ -294,7 +339,6 @@
         }
       } catch (err) {}
 
-      // Fallback check against local application store
       const found = getApps().find(x => x.email === email && x.password === password);
       if (!found) {
         return showAlert('err', 'Invalid email or password. If you are new, please submit a monetization application first.');
