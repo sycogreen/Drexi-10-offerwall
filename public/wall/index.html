@@ -19,6 +19,8 @@
       --accent-bright: #00FFD9;
       --accent-dark: #00A896;
       --accent-soft: #E6FAF7;
+      --green: #16A34A;
+      --green-bg: #E7F7EE;
       --shadow: 0 4px 16px rgba(17, 30, 46, 0.05);
       --radius: 16px;
     }
@@ -52,22 +54,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text);
     }
 
     .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       object-fit: cover;
     }
 
@@ -84,12 +86,12 @@
     }
 
     .brand-text strong span { color: var(--accent-dark); }
-    .brand-text small { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
+    .brand-text small { font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -98,6 +100,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(17, 30, 46, 0.03);
+      text-decoration: none;
     }
 
     /* Hero Banner */
@@ -129,11 +132,7 @@
       margin-bottom: 12px;
     }
 
-    .search-box {
-      flex: 1;
-      position: relative;
-    }
-
+    .search-box { flex: 1; position: relative; }
     .search-box input {
       width: 100%;
       height: 42px;
@@ -145,7 +144,6 @@
       color: var(--text);
       outline: none;
     }
-
     .search-box input:focus { border-color: var(--accent); }
     .search-box svg {
       position: absolute;
@@ -200,7 +198,6 @@
       cursor: pointer;
       transition: 0.15s ease;
     }
-
     .pill.active {
       background: var(--accent);
       border-color: var(--accent);
@@ -235,7 +232,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 19px;
       color: #fff;
     }
 
@@ -363,7 +360,7 @@
       cursor: pointer;
     }
 
-    /* Summary Strip (In Progress tab only) */
+    /* Summary Strip (In Progress tab) */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -419,12 +416,16 @@
     .sync-pill {
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent-dark);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
+    .sync-pill.live { background: var(--green-bg); color: var(--green); }
     .bar-track {
       height: 8px;
       background: #E8ECEA;
@@ -463,13 +464,7 @@
       padding: 10px 16px;
       border-radius: 10px;
     }
-    .email-note {
-      display: block;
-      margin-top: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0.95;
-    }
+    .email-note { display: block; margin-top: 10px; font-size: 12px; font-weight: 600; opacity: 0.95; }
 
     .faq-item {
       background: var(--surface);
@@ -516,7 +511,7 @@
     }
     .faq-item.open .faq-a { display: block; }
 
-    /* Detail Drawer / Modal */
+    /* Detail Drawer (Pixel-matched to Live Tracking mockup) */
     .detail-view {
       display: none;
       position: fixed;
@@ -524,42 +519,152 @@
       background: var(--bg);
       z-index: 50;
       overflow-y: auto;
-      padding-bottom: 96px;
+      padding-bottom: 136px;
     }
     .detail-view.open { display: block; }
     .detail-inner { max-width: 480px; margin: 0 auto; }
-    .timeline-row {
+
+    .detail-top-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px;
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px dashed var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
     }
-    .step-circle {
-      width: 26px;
-      height: 26px;
+    .detail-reward-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-shrink: 0;
+      gap: 4px;
+    }
+    .detail-reward-pill {
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .tracking-box {
+      background: linear-gradient(135deg, #F0FDFA 0%, #E6FAF7 100%);
+      border: 1px solid #C5F2EC;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(0, 168, 150, 0.08);
+    }
+    .tracking-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tracking-head strong { font-size: 14px; font-weight: 800; color: var(--text); }
+    .tracking-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      font-weight: 600;
+    }
+    .tracking-money {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding-top: 6px;
+      border-top: 1px solid rgba(0, 168, 150, 0.14);
+    }
+    .tracking-money .earned { color: var(--accent-dark); }
+    .tracking-money .rem { color: var(--text); }
+
+    /* Connected Milestone Timeline */
+    .milestone-list {
+      position: relative;
+      padding-left: 38px;
+    }
+    .milestone-list::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: #CBD5E1;
+      border-radius: 2px;
+    }
+    .ms-item {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 14px;
+    }
+    .ms-node {
+      position: absolute;
+      left: -38px;
+      top: 10px;
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
       background: #E2E8F0;
-      color: var(--text);
+      color: #475569;
       font-size: 12px;
       font-weight: 800;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      z-index: 2;
+      border: 3px solid var(--bg);
     }
-    .step-circle.done { background: var(--accent); color: #fff; }
-    .sticky-cta {
+    .ms-node.done { background: var(--green); color: #fff; }
+    .ms-node.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(0, 210, 184, 0.22);
+    }
+    .ms-body { flex: 1; min-width: 0; }
+    .ms-title { font-size: 13.8px; font-weight: 700; color: var(--text); }
+    .ms-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ms-sub.done-txt { color: var(--green); font-weight: 600; }
+    .ms-right { text-align: right; flex-shrink: 0; font-size: 12px; }
+    .ms-status-done { color: var(--green); font-weight: 700; }
+    .ms-status-prog { color: var(--accent-dark); font-weight: 700; }
+    .ms-status-lock { color: #94A3B8; font-weight: 600; }
+
+    .rule-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: #334155;
+      padding: 6px 0;
+    }
+    .rule-row svg { color: var(--accent-dark); flex-shrink: 0; }
+
+    .detail-sticky-cta {
       position: fixed;
-      bottom: 0;
+      bottom: 64px;
       left: 0;
       right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
+      background: rgba(251, 249, 242, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
       z-index: 60;
+      border-top: 1px solid var(--border);
     }
-    .sticky-cta button {
+    .detail-sticky-cta button {
       max-width: 448px;
       width: 100%;
       margin: 0 auto;
@@ -572,6 +677,7 @@
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 210, 184, 0.3);
     }
 
     /* Bottom Navigation */
@@ -587,7 +693,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       padding: 8px 6px 10px;
-      z-index: 30;
+      z-index: 70;
     }
     .nav-btn {
       border: none;
@@ -616,7 +722,7 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
     .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 13.5px; }
-    h3.sec-title { font-size: 15.5px; font-weight: 800; margin: 14px 0 10px; }
+    h3.sec-title { font-size: 15.5px; font-weight: 800; margin: 14px 0 8px; }
   </style>
 </head>
 <body>
@@ -706,23 +812,60 @@
       <h3 class="sec-title">Frequently Asked Questions</h3>
       <div id="faqList"></div>
     </section>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="offerwall" onclick="switchTab('offerwall')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        Offerwall
-      </button>
-      <button class="nav-btn" data-tab="progress" onclick="switchTab('progress')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
-        In Progress
-      </button>
-      <button class="nav-btn" data-tab="support" onclick="switchTab('support')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Support
-      </button>
-    </nav>
   </div>
+
+  <!-- Offer Detail Drawer (Live Tracking UI) -->
+  <div id="detailView" class="detail-view">
+    <div class="detail-inner">
+      <header class="topbar">
+        <button class="icon-btn" onclick="closeDetail()" aria-label="Back">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="brand">
+          <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+          <div class="brand-text">
+            <strong>DREXI <span>10</span></strong>
+            <small>LIVE TRACKING</small>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" title="Share Offer" onclick="shareCurrentOffer()" aria-label="Share">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+          </button>
+          <a class="icon-btn" href="mailto:drexi10studio@gmail.com?subject=Task%20Tracking%20Help" title="Help & Support" aria-label="Help">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5"></circle>
+              <path d="M9.5 9.2a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2.2-2.5 3.7"></path>
+              <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
+            </svg>
+          </a>
+        </div>
+      </header>
+      <div id="detailContent" class="content"></div>
+    </div>
+    <div class="detail-sticky-cta">
+      <button id="detailActionBtn" onclick="startCurrentOffer()">START TASK</button>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="offerwall" onclick="closeDetail();switchTab('offerwall')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Offerwall
+    </button>
+    <button class="nav-btn" data-tab="progress" onclick="closeDetail();switchTab('progress')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+      In Progress
+    </button>
+    <button class="nav-btn" data-tab="support" onclick="closeDetail();switchTab('support')">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Support
+    </button>
+  </nav>
 
   <!-- Custom Filter & Sort Bottom Sheet -->
   <div id="filterSheet" class="sheet-backdrop" onclick="if(event.target===this)closeFilterSheet()">
@@ -753,32 +896,6 @@
         <button class="btn-ghost" onclick="resetFilters()">Reset</button>
         <button class="btn-primary" onclick="applyFilters()">Apply</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Offer Detail Drawer -->
-  <div id="detailView" class="detail-view">
-    <div class="detail-inner">
-      <header class="topbar">
-        <button class="icon-btn" onclick="closeDetail()">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="brand-text" style="text-align:center">
-          <strong>DREXI <span>10</span></strong>
-          <small>LIVE TRACKING</small>
-        </div>
-        <a class="icon-btn" href="mailto:drexi10studio@gmail.com?subject=Task%20Tracking%20Help" title="Email Support">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9.5"></circle>
-            <path d="M9.5 9.2a2.5 2.5 0 0 1 5 .3c0 1.7-2.5 2.2-2.5 3.7"></path>
-            <circle cx="12" cy="17.2" r="0.6" fill="currentColor"></circle>
-          </svg>
-        </a>
-      </header>
-      <div id="detailContent" class="content"></div>
-    </div>
-    <div class="sticky-cta">
-      <button id="detailActionBtn" onclick="startCurrentOffer()">START TASK</button>
     </div>
   </div>
 
@@ -832,22 +949,17 @@
       document.getElementById('filterSheet').classList.add('open');
     }
 
-    function closeFilterSheet() {
-      document.getElementById('filterSheet').classList.remove('open');
-    }
-
+    function closeFilterSheet() { document.getElementById('filterSheet').classList.remove('open'); }
     function selectTempSort(val, el) {
       tempSort = val;
       document.querySelectorAll('#sortChips .chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
     }
-
     function selectTempStep(val, el) {
       tempStep = val;
       document.querySelectorAll('#stepChips .chip').forEach(c => c.classList.remove('active'));
       el.classList.add('active');
     }
-
     function resetFilters() {
       currentSort = 'reward_desc';
       currentStep = 'all';
@@ -856,7 +968,6 @@
       closeFilterSheet();
       renderOffers();
     }
-
     function applyFilters() {
       currentSort = tempSort;
       currentStep = tempStep;
@@ -877,10 +988,7 @@
     function getTracked() {
       try { return JSON.parse(localStorage.getItem('drexi_tracked') || '[]'); } catch { return []; }
     }
-
-    function saveTracked(list) {
-      localStorage.setItem('drexi_tracked', JSON.stringify(list));
-    }
+    function saveTracked(list) { localStorage.setItem('drexi_tracked', JSON.stringify(list)); }
 
     function inferStepType(o) {
       if (o.stepType) return o.stepType;
@@ -890,13 +998,33 @@
       return 'other';
     }
 
+    function buildMilestones(o) {
+      const p = Number(o.payout || 25);
+      const isMulti = inferStepType(o) === 'multi';
+      if (!isMulti) {
+        return [
+          { title: 'Install & Open App', reward: Math.round(p * 0.4), status: 'active' },
+          { title: 'Complete Required Action', reward: Math.round(p * 0.6), status: 'locked' }
+        ];
+      }
+      const r1 = Math.max(1, Math.round(p * 0.15));
+      const r2 = Math.max(1, Math.round(p * 0.25));
+      const r3 = Math.max(1, Math.round(p * 0.3));
+      const r4 = Math.max(1, p - r1 - r2 - r3);
+      return [
+        { title: 'Install & Open App', reward: r1, status: 'done' },
+        { title: 'Complete Initial Registration', reward: r2, status: 'active' },
+        { title: 'Reach Required Milestone', reward: r3, status: 'locked' },
+        { title: 'Final Target & Verification', reward: r4, status: 'locked' }
+      ];
+    }
+
     function renderOffers() {
       const q = (document.getElementById('offerSearch').value || '').toLowerCase();
       let list = allOffers.filter(o => {
         const matchCat = currentCat === 'All' || (o.category || '').toLowerCase().includes(currentCat.toLowerCase()) || (currentCat === 'Hot' && o.payout >= 15);
         const matchQ = !q || o.title.toLowerCase().includes(q) || (o.description || '').toLowerCase().includes(q);
-        const sType = inferStepType(o);
-        const matchStep = currentStep === 'all' || sType === currentStep;
+        const matchStep = currentStep === 'all' || inferStepType(o) === currentStep;
         return matchCat && matchQ && matchStep;
       });
 
@@ -929,50 +1057,108 @@
     }
 
     function openDetail(id) {
-      const o = allOffers.find(x => String(x.id) === String(id));
-      if (!o) return;
+      const idx = allOffers.findIndex(x => String(x.id) === String(id));
+      if (idx === -1) return;
+      const o = allOffers[idx];
       selectedOffer = o;
+
+      const tracked = getTracked().find(x => String(x.id) === String(o.id));
+      const ms = buildMilestones(o);
+      const doneCount = tracked ? ms.filter(m => m.status === 'done').length : 0;
+      const pct = Math.round((doneCount / ms.length) * 100);
+      const earned = tracked ? ms.filter(m => m.status === 'done').reduce((s, m) => s + m.reward, 0) : 0;
+      const remaining = Math.max(0, Number(o.payout) - earned);
+
       document.getElementById('detailContent').innerHTML = `
-        <div class="progress-card" style="border-left:4px solid var(--accent)">
-          <div class="progress-head">
-            <div>
-              <div style="font-size:17px;font-weight:800;margin-bottom:4px">${o.title}</div>
-              <div style="font-size:12.5px;color:var(--muted)">${o.category || 'App Task'} • New Users Only</div>
-            </div>
-            <span class="sync-pill" style="font-size:13px;padding:6px 12px">+₹${Number(o.payout).toFixed(0)}</span>
+        <div class="detail-top-card">
+          <div class="offer-icon" style="background:${palette[idx % palette.length]}">${o.title.slice(0, 1).toUpperCase()}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15.5px;font-weight:800;line-height:1.25;margin-bottom:4px">${o.title}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${o.category || 'App Task'} • New Users Only</div>
+            <span class="badge">${o.estMinutes ? o.estMinutes + ' mins est.' : '7 Days Limit'}</span>
           </div>
-          <div style="font-size:13px;color:var(--muted)">${o.description || 'Install the app, follow the milestone steps, and keep tracking enabled.'}</div>
+          <div class="detail-reward-col">
+            <span class="detail-reward-pill">+₹${Number(o.payout).toFixed(0)}</span>
+            <span style="font-size:11.5px;font-weight:700;color:var(--accent-dark)">₹${Number(o.payout).toFixed(2)}</span>
+          </div>
         </div>
 
-        <h3 class="sec-title">Milestone Steps</h3>
+        <div class="tracking-box">
+          <div class="tracking-head">
+            <strong>Live Tracking Status</strong>
+            <span class="sync-pill ${tracked ? 'live' : ''}">${tracked ? '● Tracking Active • Live' : 'Ready to Start'}</span>
+          </div>
+          <div class="bar-track" style="background:rgba(0,168,150,0.14)">
+            <div class="bar-fill" style="width:${tracked ? Math.max(12, pct) : 0}%"></div>
+          </div>
+          <div class="tracking-stats">
+            <span>${doneCount} of ${ms.length} Milestones Completed</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="tracking-money">
+            <span class="earned">₹${earned.toFixed(2)} Earned</span>
+            <span class="rem">₹${remaining.toFixed(2)} Remaining</span>
+          </div>
+        </div>
+
+        <h3 class="sec-title">Milestone Tracker & Rewards</h3>
         <div class="progress-card">
-          <div class="timeline-row">
-            <span class="step-circle done">1</span>
-            <div><strong>Click Start & Install App</strong><div style="font-size:12px;color:var(--muted)">Must be a first-time install on this device</div></div>
-          </div>
-          <div class="timeline-row">
-            <span class="step-circle">2</span>
-            <div><strong>Open & Complete Required Goal</strong><div style="font-size:12px;color:var(--muted)">Follow in-app instructions within the time limit</div></div>
-          </div>
-          <div class="timeline-row" style="border-bottom:none">
-            <span class="step-circle">3</span>
-            <div><strong>Automatic Reward Sync</strong><div style="font-size:12px;color:var(--muted)">Credited to your app wallet after verification</div></div>
+          <div class="milestone-list">
+            ${ms.map((m, i) => {
+              const st = tracked ? m.status : (i === 0 ? 'active' : 'locked');
+              return `
+                <div class="ms-item">
+                  <span class="ms-node ${st === 'done' ? 'done' : st === 'active' ? 'active' : ''}">
+                    ${st === 'done' ? '✓' : st === 'active' ? '●' : (i + 1)}
+                  </span>
+                  <div class="ms-body">
+                    <div class="ms-title">${m.title}</div>
+                    <div class="ms-sub ${st === 'done' ? 'done-txt' : ''}">+₹${m.reward} ${st === 'done' ? '• Credited' : ''}</div>
+                    ${st === 'active' ? '<div class="bar-track" style="width:120px;margin-top:6px"><div class="bar-fill" style="width:45%"></div></div>' : ''}
+                  </div>
+                  <div class="ms-right">
+                    <div class="${st === 'done' ? 'ms-status-done' : st === 'active' ? 'ms-status-prog' : 'ms-status-lock'}">
+                      ${st === 'done' ? 'Completed' : st === 'active' ? 'In Progress' : 'Locked'}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
 
         <h3 class="sec-title">Quick Rules</h3>
-        <div class="progress-card" style="font-size:12.8px;color:var(--muted)">
-          <div style="margin-bottom:6px">• First-time install only (no previous account).</div>
-          <div style="margin-bottom:6px">• Do not use VPN, proxy, or emulator.</div>
-          <div>• Need help? Email <strong>drexi10studio@gmail.com</strong>.</div>
+        <div class="progress-card">
+          <div class="rule-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span>First-time install only (no previous account).</span>
+          </div>
+          <div class="rule-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Complete all milestones within the time limit.</span>
+          </div>
+          <div class="rule-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Keep app tracking enabled & do not use VPN.</span>
+          </div>
         </div>
       `;
-      document.getElementById('detailActionBtn').textContent = `START TASK & EARN ₹${Number(o.payout).toFixed(0)}`;
+
+      document.getElementById('detailActionBtn').textContent = tracked
+        ? `CONTINUE TASK & EARN ₹${remaining.toFixed(0)} →`
+        : `START TASK & EARN ₹${Number(o.payout).toFixed(0)} →`;
+
       document.getElementById('detailView').classList.add('open');
+      document.getElementById('detailView').scrollTop = 0;
     }
 
-    function closeDetail() {
-      document.getElementById('detailView').classList.remove('open');
+    function closeDetail() { document.getElementById('detailView').classList.remove('open'); }
+
+    function shareCurrentOffer() {
+      if (!selectedOffer) return;
+      const text = `Check out "${selectedOffer.title}" and earn ₹${Number(selectedOffer.payout).toFixed(0)} on Drexi 10 Offerwall!`;
+      if (navigator.share) navigator.share({ title: selectedOffer.title, text, url: location.href }).catch(() => {});
+      else navigator.clipboard?.writeText(text);
     }
 
     function startCurrentOffer() {
@@ -983,11 +1169,9 @@
         saveTracked(list);
       }
       renderProgress();
-      closeDetail();
+      openDetail(selectedOffer.id);
       if (selectedOffer.tracking_url && selectedOffer.tracking_url.startsWith('http')) {
         window.open(selectedOffer.tracking_url, '_blank', 'noopener');
-      } else {
-        switchTab('progress');
       }
     }
 
@@ -1016,7 +1200,7 @@
               <div style="font-size:15px;font-weight:700">${o.title}</div>
               <div style="font-size:12.2px;color:var(--muted)">${o.description || 'Tracking active'}</div>
             </div>
-            <span class="sync-pill">${o.status === 'completed' ? 'Completed' : '● Live Sync'}</span>
+            <span class="sync-pill ${o.status === 'completed' ? '' : 'live'}">${o.status === 'completed' ? 'Completed' : '● Live Sync'}</span>
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${o.status === 'completed' ? '100' : '35'}%"></div></div>
           <div class="progress-foot">
