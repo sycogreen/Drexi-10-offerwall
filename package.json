@@ -1,13 +1,17 @@
 {
+  {
   "name": "drexi-10-offerwall",
   "version": "1.0.0",
   "type": "module",
+  "main": "server.js",
   "scripts": {
-    "postinstall": "node -e \"const fs=require('fs');fs.mkdirSync('node_modules/hatchable',{recursive:true});fs.writeFileSync('node_modules/hatchable/package.json',JSON.stringify({name:'hatchable',type:'module',main:'index.js'}));fs.copyFileSync('hatchable-shim.js','node_modules/hatchable/index.js');\"",
     "start": "node server.js"
   },
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "express": "^4.19.2",
-    "pg": "^8.13.1"
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.11.5"
   }
 }
