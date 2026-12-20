@@ -905,19 +905,33 @@
       }).join('');
     }
 
-    let liveApps = [];
+    let liveApplications = [];
 
     async function fetchApplications() {
       try {
         const res = await fetch('/api/admin/applications');
         if (res.ok) {
           const data = await res.json();
-          liveApps = Array.isArray(data.applications) ? data.applications : [];
+          liveApplications = Array.isArray(data.applications) ? data.applications : [];
         }
-      } catch (err) {
-        console.error('Failed to load applications', err);
-      }
-      fetchApplications();
+      } catch {}
+      await fetchApplications();
+    }
+
+    function getCombinedApps() {
+      return liveApplications.map(x => ({
+        id: x.id,
+        role: x.role || 'publisher',
+        name: x.name || '',
+        studio: x.studio_or_brand || '',
+        brand: x.studio_or_brand || '',
+        email: x.email || '',
+        appUrl: x.app_or_site_url || '',
+        platforms: x.platforms || '',
+        mau: x.mau || '',
+        status: x.status || 'pending',
+        createdAt: x.created_at || ''
+      }));
     }
 
     function filterApps(f, btn) {
@@ -928,48 +942,34 @@
     }
 
     async function deleteApp(role, id) {
-      if (!confirm(`Permanently delete this ${role} account from database? This cannot be undone.`)) return;
+      if (!confirm(`Permanently delete this ${role} application from database? This cannot be undone.`)) return;
       try {
-        const res = await fetch(`/api/admin/application/${role}/${id}`, { method: 'DELETE' });
-        if (res.ok) {
-          liveApps = liveApps.filter(x => !(x.role === role && String(x.id) === String(id)));
-          renderApplications();
-          showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} permanently deleted from DB`);
-        } else {
-          showToast('Delete failed. Check server logs.');
-        }
+        const res = await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} permanently deleted`);
+        await fetchApplications();
       } catch {
-        showToast('Network error while deleting.');
+        showToast('Error deleting application');
       }
     }
 
     async function updateAppStatus(role, id, newStatus) {
-      let reason = '';
-      if (newStatus === 'rejected') {
-        reason = prompt('Rejection reason (will be sent in email, optional):') || '';
-      }
       try {
-        const res = await fetch('/api/admin/application-status', {
+        const res = await fetch(`/api/admin/applications/${id}/status`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ role, id, status: newStatus, reason })
+          body: JSON.stringify({ status: newStatus })
         });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          const idx = liveApps.findIndex(x => x.role === role && String(x.id) === String(id));
-          if (idx !== -1) liveApps[idx].status = newStatus;
-          renderApplications();
-          showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} ${newStatus}${data.mailSent ? ' & email sent!' : ' (mail skipped)'}`);
-        } else {
-          showToast(data.error || 'Status update failed.');
-        }
+        if (!res.ok) throw new Error('Update failed');
+        showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} marked as ${newStatus}`);
+        await fetchApplications();
       } catch {
-        showToast('Network error while updating status.');
+        showToast('Error updating status');
       }
     }
 
     function renderApplications() {
-      const all = liveApps;
+      const all = getCombinedApps();
       const pending = all.filter(x => x.status === 'pending');
       document.getElementById('sbPendingCount').textContent = pending.length;
       const pPub = pending.filter(x => x.role === 'publisher').length;
@@ -996,7 +996,7 @@
             <strong>${a.name} • ${a.studio || a.brand || 'Partner'}</strong>
             <span class="badge ${a.role === 'publisher' ? 'b-live' : 'b-warn'}" style="margin-left:6px">${a.role}</span>
             <span class="badge ${a.status === 'approved' ? 'b-ok' : a.status === 'rejected' ? 'b-err' : 'b-warn'}" style="margin-left:4px">${a.status}</span>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.app_url || a.url || ''} ${a.platform ? '• ' + a.platform : ''}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.appUrl || a.url || ''}</div>
           </div>
           <div style="display:flex;gap:6px">
             ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','approved')">Approve</button>` : ''}
