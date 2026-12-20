@@ -685,12 +685,17 @@
 
         <div class="card edit-tab-pane" id="etab-rewards" style="display:none">
           <div class="grid-2">
-            <div class="fg"><label>Currency Name (Singular)</label><input id="eaCurSingle" type="text" value="Gold Leaf Coin" /></div>
-            <div class="fg"><label>Currency Name (Plural)</label><input id="eaCurPlural" type="text" value="Gold Leaf Coins" /></div>
+            <div class="fg"><label>Currency Name (Singular)</label><input id="eaCurSingle" type="text" value="Gold Leaf Coin" oninput="updateRewardSim()" /></div>
+            <div class="fg"><label>Currency Name (Plural)</label><input id="eaCurPlural" type="text" value="Gold Leaf Coins" oninput="updateRewardSim()" /></div>
           </div>
-          <div class="grid-2">
-            <div class="fg"><label>Exchange Rate (₹1 = How many Coins?)</label><input id="eaFactor" type="number" min="1" value="100" /></div>
-            <div class="fg"><label>Bonus / Screen-out Factor (per ₹1)</label><input id="eaBonusFactor" type="number" min="0" value="100" /></div>
+          <div class="fg">
+            <label>Exchange Rate (₹1 Publisher Payout = How many Coins for User?)</label>
+            <input id="eaFactor" type="number" min="1" step="1" value="100" oninput="updateRewardSim()" />
+            <div style="font-size:11.8px;color:var(--muted);margin-top:4px">Example: Agar aapke app mein ₹1 = 100 Coins hain aur aapko 30% margin chahiye, to yahan <strong>70</strong> daalein.</div>
+          </div>
+          <div style="background:var(--accent-soft);border:1px solid #C5F2EC;border-radius:12px;padding:13px 15px;margin-top:10px">
+            <div style="font-size:11.5px;font-weight:800;color:var(--accent-dark);letter-spacing:0.04em;margin-bottom:4px">LIVE CONVERSION SIMULATOR</div>
+            <div id="eaRewardSimTxt" style="font-size:13.2px;font-weight:700;color:var(--text)">₹10.00 Publisher Payout → User gets <strong>1,000 Gold Leaf Coins</strong> (Pending / Earned & Postback <code>{reward_amount}</code> = <strong>1000</strong>)</div>
           </div>
         </div>
 
@@ -706,15 +711,28 @@
         </div>
 
         <div class="card edit-tab-pane" id="etab-design" style="display:none">
-          <div class="grid-2">
-            <div class="fg">
-              <label>Main Theme Color</label>
-              <input id="eaColor" type="color" value="#00D2B8" style="height:42px;padding:4px;cursor:pointer" />
+          <div class="fg">
+            <label>Main Theme Color (Offerwall Accent)</label>
+            <div id="colorSwatches" style="display:flex;flex-wrap:wrap;gap:9px;margin-bottom:10px">
+              <button type="button" class="c-swatch" data-c="#00D2B8" style="width:32px;height:32px;border-radius:10px;border:2px solid #0F172A;background:#00D2B8;cursor:pointer" title="Drexi Turquoise" onclick="pickThemeColor('#00D2B8', this)"></button>
+              <button type="button" class="c-swatch" data-c="#10B981" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#10B981;cursor:pointer" title="Leaf Green" onclick="pickThemeColor('#10B981', this)"></button>
+              <button type="button" class="c-swatch" data-c="#0EA5E9" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#0EA5E9;cursor:pointer" title="Sky Blue" onclick="pickThemeColor('#0EA5E9', this)"></button>
+              <button type="button" class="c-swatch" data-c="#6366F1" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#6366F1;cursor:pointer" title="Indigo" onclick="pickThemeColor('#6366F1', this)"></button>
+              <button type="button" class="c-swatch" data-c="#8B5CF6" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#8B5CF6;cursor:pointer" title="Violet" onclick="pickThemeColor('#8B5CF6', this)"></button>
+              <button type="button" class="c-swatch" data-c="#F59E0B" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#F59E0B;cursor:pointer" title="Amber" onclick="pickThemeColor('#F59E0B', this)"></button>
+              <button type="button" class="c-swatch" data-c="#F43F5E" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#F43F5E;cursor:pointer" title="Rose" onclick="pickThemeColor('#F43F5E', this)"></button>
+              <button type="button" class="c-swatch" data-c="#0F172A" style="width:32px;height:32px;border-radius:10px;border:2px solid transparent;background:#0F172A;cursor:pointer" title="Slate" onclick="pickThemeColor('#0F172A', this)"></button>
             </div>
-            <div class="fg">
-              <label>Redirect URL (After task finish, optional)</label>
-              <input id="eaRedirect" type="url" placeholder="https://yourapp.com/completed" />
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div id="eaColorPreviewBox" style="width:38px;height:38px;border-radius:10px;background:#00D2B8;border:1px solid var(--border);flex-shrink:0"></div>
+              <input id="eaColorHex" type="text" value="#00D2B8" maxlength="7" placeholder="#00D2B8" style="max-width:140px;font-family:ui-monospace,monospace;font-weight:700" oninput="onHexColorInput(this.value)" />
+              <div id="eaBtnPreview" style="padding:7px 14px;border-radius:999px;background:#00D2B8;color:#fff;font-size:12px;font-weight:700">Live Button Preview</div>
             </div>
+            <input id="eaColor" type="hidden" value="#00D2B8" />
+          </div>
+          <div class="fg" style="margin-top:14px">
+            <label>Redirect URL (After task finish, optional)</label>
+            <input id="eaRedirect" type="url" placeholder="https://yourapp.com/completed" />
           </div>
         </div>
       </section>
@@ -801,10 +819,32 @@
       document.getElementById('eaCurSingle').value = activeApp.curSingle || 'Gold Leaf Coin';
       document.getElementById('eaCurPlural').value = activeApp.curPlural || 'Gold Leaf Coins';
       document.getElementById('eaFactor').value = activeApp.factor || 100;
-      document.getElementById('eaBonusFactor').value = activeApp.bonusFactor || 100;
       document.getElementById('eaPbUrl').value = activeApp.pbUrl || '';
-      document.getElementById('eaColor').value = activeApp.color || '#00D2B8';
+      const clr = activeApp.color || '#00D2B8';
+      pickThemeColor(clr, null);
       document.getElementById('eaRedirect').value = activeApp.redirect || '';
+      updateRewardSim();
+    }
+    function updateRewardSim() {
+      const rate = Math.max(1, Number(document.getElementById('eaFactor').value || 100));
+      const plural = (document.getElementById('eaCurPlural').value || 'Coins').trim();
+      const sampleCoins = Math.round(10 * rate);
+      document.getElementById('eaRewardSimTxt').innerHTML =
+        `₹10.00 Publisher Payout → User gets <strong>${sampleCoins.toLocaleString('en-IN')} ${plural}</strong> (Pending / Earned & Postback <code>{reward_amount}</code> = <strong>${sampleCoins}</strong>)`;
+    }
+    function pickThemeColor(hex, btn) {
+      if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+      document.getElementById('eaColor').value = hex;
+      document.getElementById('eaColorHex').value = hex.toUpperCase();
+      document.getElementById('eaColorPreviewBox').style.background = hex;
+      document.getElementById('eaBtnPreview').style.background = hex;
+      document.querySelectorAll('#colorSwatches .c-swatch').forEach(s => {
+        s.style.borderColor = (s.dataset.c.toUpperCase() === hex.toUpperCase()) ? '#0F172A' : 'transparent';
+      });
+    }
+    function onHexColorInput(val) {
+      const v = val.trim();
+      if (/^#[0-9A-Fa-f]{6}$/.test(v)) pickThemeColor(v, null);
     }
     function saveEditApp() {
       if (!activeApp) return;
@@ -816,7 +856,6 @@
       activeApp.curSingle = document.getElementById('eaCurSingle').value.trim();
       activeApp.curPlural = document.getElementById('eaCurPlural').value.trim();
       activeApp.factor = Number(document.getElementById('eaFactor').value || 100);
-      activeApp.bonusFactor = Number(document.getElementById('eaBonusFactor').value || 100);
       activeApp.pbUrl = document.getElementById('eaPbUrl').value.trim();
       activeApp.color = document.getElementById('eaColor').value;
       activeApp.redirect = document.getElementById('eaRedirect').value.trim();
@@ -922,12 +961,15 @@ webView.loadUrl("${url}");`,
 
     function sendTestCallback() {
       const uid = document.getElementById('testUid').value || 'leaf_user_001';
-      const amt = Number(document.getElementById('testAmt').value || 15);
+      const amt = Number(document.getElementById('testAmt').value || 10);
+      const rate = Math.max(1, Number((activeApp && activeApp.factor) || 100));
+      const rewardCoins = Math.round(amt * rate);
+      const curName = (activeApp && activeApp.curPlural) || 'Coins';
       const txn = 'TXN_TEST_' + Math.floor(1000 + Math.random() * 9000);
-      const entry = { ts: new Date().toLocaleString('en-IN'), txn, uid, offer: 'Test Offer', payout: amt, status: '200 OK' };
+      const entry = { ts: new Date().toLocaleString('en-IN'), txn, uid, offer: `Test Offer (${rewardCoins} ${curName})`, payout: amt, status: '200 OK' };
       devLogs.unshift(entry);
       localStorage.setItem('drexi_dev_logs', JSON.stringify(devLogs.slice(0, 50)));
-      document.getElementById('testRespBox').textContent = JSON.stringify({ status: 'success', credited: true, user_id: uid, payout_inr: amt, transaction_id: txn }, null, 2);
+      document.getElementById('testRespBox').textContent = JSON.stringify({ status: 'success', credited: true, user_id: uid, payout_inr: amt, reward_amount: rewardCoins, currency: curName, transaction_id: txn }, null, 2);
       renderLogs();
       showToast('Test callback sent.');
     }
