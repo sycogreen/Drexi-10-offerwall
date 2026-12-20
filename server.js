@@ -1,7 +1,12 @@
-const express = require('express');
-const path = require('path');
-const { Pool } = require('pg');
-const crypto = require('crypto');
+import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import pg from 'pg';
+import crypto from 'crypto';
+
+const { Pool } = pg;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
