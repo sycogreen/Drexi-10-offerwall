@@ -351,6 +351,7 @@
       <div class="sb-group-label">OVERVIEW</div>
       <button class="sb-link active" data-pane="dashboard" onclick="go('dashboard', this)">Dashboard</button>
       <button class="sb-link" data-pane="apps" onclick="go('apps', this)">Apps & Placements</button>
+      <button class="sb-link" data-pane="edit-app" onclick="go('edit-app', this)">Edit App Settings</button>
       <button class="sb-link" data-pane="sdk" onclick="go('sdk', this)">SDK & API Credentials</button>
 
       <div class="sb-group-label">TRACKING</div>
@@ -369,6 +370,7 @@
       <button class="sb-link" data-pane="fraud" onclick="go('fraud', this)">Fraud Protection</button>
       <button class="sb-link" data-pane="support" onclick="go('support', this)">Support Tickets</button>
       <button class="sb-link" data-pane="docs" onclick="go('docs', this)">Documentation & FAQs</button>
+      <button class="sb-link" data-pane="profile" onclick="go('profile', this)">Profile</button>
       <button class="sb-link" data-pane="settings" onclick="go('settings', this)">Studio Settings</button>
     </nav>
   </aside>
@@ -449,7 +451,10 @@
       <section id="pane-apps" class="pane">
         <div class="page-head">
           <div><h1>Apps & Placement Management</h1><p>Register apps, create offerwalls, and manage reward units</p></div>
-          <button class="btn btn-primary" onclick="openAppModal()">+ Add New App</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline" onclick="go('edit-app')">Edit Active App</button>
+            <button class="btn btn-primary" onclick="openAppModal()">+ Add New App</button>
+          </div>
         </div>
         <div class="pill-row" id="appSelectionPills"></div>
         <div class="card">
@@ -496,6 +501,13 @@
               <div><strong>Integration Status:</strong> <span class="badge b-ok">Ready for Leaf Earn</span></div>
               <div><strong>Live Offerwall URL:</strong> <a href="/wall/" target="_blank" style="color:var(--accent-dark);font-weight:700">/wall/</a></div>
               <div><strong>Support Email:</strong> drexi10studio@gmail.com</div>
+            </div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+              <div style="font-size:12.5px;font-weight:800;margin-bottom:8px">Our Logo: Download</div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <img src="/assets/drexi-10-logo.webp" alt="Drexi 10 Logo" style="height:44px;border-radius:10px;border:1px solid var(--border);background:#fff;padding:4px" />
+                <a class="btn btn-primary btn-sm" href="/assets/drexi-10-logo.webp" download="drexi-10-logo.webp">Download Logo</a>
+              </div>
             </div>
           </div>
         </div>
@@ -612,6 +624,122 @@
         </div>
       </section>
 
+
+      <!-- EDIT APP SETTINGS (Simple CPX-style) -->
+      <section id="pane-edit-app" class="pane">
+        <div class="page-head">
+          <div>
+            <h1 id="editAppHeading">Edit App • Leaf Earn</h1>
+            <p>Simple settings for your app integration, coins, postback, and theme</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveEditApp()">Save Changes</button>
+        </div>
+
+        <div class="pill-row" id="editAppTabs">
+          <button class="pill active" onclick="switchEditTab('info', this)">Info</button>
+          <button class="pill" onclick="switchEditTab('general', this)">General</button>
+          <button class="pill" onclick="switchEditTab('rewards', this)">Reward Settings</button>
+          <button class="pill" onclick="switchEditTab('postback', this)">Postback</button>
+          <button class="pill" onclick="switchEditTab('design', this)">Design</button>
+        </div>
+
+        <div class="card edit-tab-pane" id="etab-info">
+          <div class="card-head"><h3>Integrate Drexi 10 Offerwall</h3><span class="badge b-live" id="editAppIdPill">App ID: drx_leaf_earn</span></div>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Copy this iframe or WebView URL into your app. Make sure you also set your Postback URL in the Postback tab.</p>
+          <div class="fg">
+            <label>Your Offerwall Code (Iframe)</label>
+            <div class="code-box" id="editIframeCode"></div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:800;margin-bottom:8px">Our Logo: Download</div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <img src="/assets/drexi-10-logo.webp" alt="Drexi 10 Logo" style="height:48px;border-radius:10px;border:1px solid var(--border);background:#fff;padding:4px" />
+              <a class="btn btn-primary btn-sm" href="/assets/drexi-10-logo.webp" download="drexi-10-logo.webp">Download Drexi 10 Logo</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card edit-tab-pane" id="etab-general" style="display:none">
+          <div class="grid-2">
+            <div class="fg"><label>App Name</label><input id="eaName" type="text" /></div>
+            <div class="fg"><label>Package Name / URL</label><input id="eaPkg" type="text" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg">
+              <label>Main Platform</label>
+              <select id="eaPlat"><option>Android</option><option>Web</option><option>iOS</option><option>Unity</option></select>
+            </div>
+            <div class="fg">
+              <label>Test Mode</label>
+              <select id="eaTestMode"><option value="inactive">Inactive</option><option value="active">Active (Testing)</option></select>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Security Hash</label>
+            <div class="key-row">
+              <input id="eaHash" type="text" readonly />
+              <button type="button" class="btn btn-outline btn-sm" onclick="regenHash()">New Hash</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card edit-tab-pane" id="etab-rewards" style="display:none">
+          <div class="grid-2">
+            <div class="fg"><label>Currency Name (Singular)</label><input id="eaCurSingle" type="text" value="Gold Leaf Coin" /></div>
+            <div class="fg"><label>Currency Name (Plural)</label><input id="eaCurPlural" type="text" value="Gold Leaf Coins" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg"><label>Exchange Rate (₹1 = How many Coins?)</label><input id="eaFactor" type="number" min="1" value="100" /></div>
+            <div class="fg"><label>Bonus / Screen-out Factor (per ₹1)</label><input id="eaBonusFactor" type="number" min="0" value="100" /></div>
+          </div>
+        </div>
+
+        <div class="card edit-tab-pane" id="etab-postback" style="display:none">
+          <div class="fg"><label>Main Postback URL</label><input id="eaPbUrl" type="url" placeholder="https://leaf-earn-app.vercel.app/api/postback?user_id={user_id}&payout={payout_inr}&txn={transaction_id}&hash={security_hash}" /></div>
+          <div class="pill-row">
+            <span class="macro-pill" onclick="appendEaMacro('{user_id}')">{user_id}</span>
+            <span class="macro-pill" onclick="appendEaMacro('{payout_inr}')">{payout_inr}</span>
+            <span class="macro-pill" onclick="appendEaMacro('{reward_amount}')">{reward_amount}</span>
+            <span class="macro-pill" onclick="appendEaMacro('{transaction_id}')">{transaction_id}</span>
+            <span class="macro-pill" onclick="appendEaMacro('{security_hash}')">{security_hash}</span>
+          </div>
+        </div>
+
+        <div class="card edit-tab-pane" id="etab-design" style="display:none">
+          <div class="grid-2">
+            <div class="fg">
+              <label>Main Theme Color</label>
+              <input id="eaColor" type="color" value="#00D2B8" style="height:42px;padding:4px;cursor:pointer" />
+            </div>
+            <div class="fg">
+              <label>Redirect URL (After task finish, optional)</label>
+              <input id="eaRedirect" type="url" placeholder="https://yourapp.com/completed" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="pane-profile" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>Developer Profile</h1>
+            <p>Manage your studio details and payout contact</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+        </div>
+        <div class="card">
+          <div class="grid-2">
+            <div class="fg"><label>Full Name</label><input id="pfName" type="text" value="Deepak" /></div>
+            <div class="fg"><label>Studio / Brand Name</label><input id="pfStudio" type="text" value="Krixo Studio" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="fg"><label>Account Email</label><input id="pfEmail" type="email" value="drexi10studio@gmail.com" /></div>
+            <div class="fg"><label>Default UPI ID (For Payouts)</label><input id="pfUpi" type="text" placeholder="e.g., yourname@okaxis" /></div>
+          </div>
+        </div>
+      </section>
+
       <!-- 12. STUDIO SETTINGS -->
       <section id="pane-settings" class="pane">
         <div class="page-head"><div><h1>Studio Settings</h1></div></div>
@@ -644,6 +772,80 @@
     let apps = JSON.parse(localStorage.getItem('drexi_dev_apps') || '[{"id":"drx_leaf_earn","name":"Leaf Earn","plat":"Android","pkg":"com.leafearn.app","key":"pk_live_leaf_earn_9941"}]');
     let devLogs = JSON.parse(localStorage.getItem('drexi_dev_logs') || '[]');
     let activeApp = apps[0];
+
+
+    function switchEditTab(tab, btn) {
+      document.querySelectorAll('#editAppTabs .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.edit-tab-pane').forEach(el => el.style.display = 'none');
+      document.getElementById('etab-' + tab).style.display = 'block';
+    }
+    function appendEaMacro(m) {
+      const el = document.getElementById('eaPbUrl');
+      el.value += (el.value ? '&' : '') + m;
+    }
+    function regenHash() {
+      document.getElementById('eaHash').value = 'sec_' + Math.random().toString(36).slice(2, 14);
+      showToast('New security hash generated (click Save Changes)');
+    }
+    function populateEditApp() {
+      if (!activeApp) return;
+      document.getElementById('editAppHeading').textContent = 'Edit App • ' + activeApp.name;
+      document.getElementById('editAppIdPill').textContent = 'App ID: ' + activeApp.id;
+      document.getElementById('editIframeCode').textContent = `<iframe src="https://drexi-10-offerwall.onrender.com/wall/?app=${activeApp.id}&user_id={USER_ID}" style="width:100%;height:700px;border:none;"></iframe>`;
+      document.getElementById('eaName').value = activeApp.name || '';
+      document.getElementById('eaPkg').value = activeApp.pkg || '';
+      document.getElementById('eaPlat').value = activeApp.plat || 'Android';
+      document.getElementById('eaTestMode').value = activeApp.testMode || 'inactive';
+      document.getElementById('eaHash').value = activeApp.secHash || ('sec_' + activeApp.id);
+      document.getElementById('eaCurSingle').value = activeApp.curSingle || 'Gold Leaf Coin';
+      document.getElementById('eaCurPlural').value = activeApp.curPlural || 'Gold Leaf Coins';
+      document.getElementById('eaFactor').value = activeApp.factor || 100;
+      document.getElementById('eaBonusFactor').value = activeApp.bonusFactor || 100;
+      document.getElementById('eaPbUrl').value = activeApp.pbUrl || '';
+      document.getElementById('eaColor').value = activeApp.color || '#00D2B8';
+      document.getElementById('eaRedirect').value = activeApp.redirect || '';
+    }
+    function saveEditApp() {
+      if (!activeApp) return;
+      activeApp.name = document.getElementById('eaName').value.trim() || activeApp.name;
+      activeApp.pkg = document.getElementById('eaPkg').value.trim();
+      activeApp.plat = document.getElementById('eaPlat').value;
+      activeApp.testMode = document.getElementById('eaTestMode').value;
+      activeApp.secHash = document.getElementById('eaHash').value;
+      activeApp.curSingle = document.getElementById('eaCurSingle').value.trim();
+      activeApp.curPlural = document.getElementById('eaCurPlural').value.trim();
+      activeApp.factor = Number(document.getElementById('eaFactor').value || 100);
+      activeApp.bonusFactor = Number(document.getElementById('eaBonusFactor').value || 100);
+      activeApp.pbUrl = document.getElementById('eaPbUrl').value.trim();
+      activeApp.color = document.getElementById('eaColor').value;
+      activeApp.redirect = document.getElementById('eaRedirect').value.trim();
+      localStorage.setItem('drexi_dev_apps', JSON.stringify(apps));
+      loadProfile();
+      renderApps();
+      showToast('App settings saved!');
+    }
+    function saveProfile() {
+      const prof = {
+        name: document.getElementById('pfName').value.trim(),
+        studio: document.getElementById('pfStudio').value.trim(),
+        email: document.getElementById('pfEmail').value.trim(),
+        upi: document.getElementById('pfUpi').value.trim()
+      };
+      localStorage.setItem('drexi_dev_profile', JSON.stringify(prof));
+      showToast('Profile saved!');
+    }
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem('drexi_dev_profile') || 'null');
+        if (p) {
+          document.getElementById('pfName').value = p.name || '';
+          document.getElementById('pfStudio').value = p.studio || '';
+          document.getElementById('pfEmail').value = p.email || '';
+          document.getElementById('pfUpi').value = p.upi || '';
+        }
+      } catch {}
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -691,6 +893,7 @@
       document.getElementById('sdkAppId').value = activeApp.id;
       document.getElementById('sdkKey').value = activeApp.key;
       setSdkSnippet('android');
+      populateEditApp();
     }
     function selectApp(id) { activeApp = apps.find(a => a.id === id) || apps[0]; renderApps(); }
     function switchActiveApp() { selectApp(document.getElementById('appSwitcher').value); }
