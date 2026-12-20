@@ -919,6 +919,18 @@
       renderApplications();
     }
 
+    function deleteApp(role, id) {
+      if (!confirm(`Permanently delete this ${role} application? This cannot be undone.`)) return;
+      const key = role === 'publisher' ? 'drexi_publisher_applications' : 'drexi_advertiser_applications';
+      try {
+        const list = JSON.parse(localStorage.getItem(key) || '[]');
+        const next = list.filter(x => x.id !== id);
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch {}
+      renderApplications();
+      showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} permanently deleted`);
+    }
+
     function updateAppStatus(role, id, newStatus) {
       const key = role === 'publisher' ? 'drexi_publisher_applications' : 'drexi_advertiser_applications';
       try {
@@ -966,6 +978,7 @@
           <div style="display:flex;gap:6px">
             ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','approved')">Approve</button>` : ''}
             ${a.status !== 'rejected' ? `<button class="btn btn-danger btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','rejected')">Reject</button>` : ''}
+            <button class="btn btn-outline btn-sm" style="border-color:#FCA5A5;color:#DC2626;" onclick="deleteApp('${a.role}','${a.id}')">Delete</button>
           </div>
         </div>
       `).join('');
