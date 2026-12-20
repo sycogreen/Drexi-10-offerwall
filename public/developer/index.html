@@ -350,7 +350,6 @@
     <nav class="sb-nav">
       <div class="sb-group-label">OVERVIEW</div>
       <button class="sb-link active" data-pane="dashboard" onclick="go('dashboard', this)">Dashboard</button>
-      <button class="sb-link" data-pane="apps" onclick="go('apps', this)">Apps & Placements</button>
       <button class="sb-link" data-pane="edit-app" onclick="go('edit-app', this)">Edit App Settings</button>
       <button class="sb-link" data-pane="sdk" onclick="go('sdk', this)">SDK & API Credentials</button>
 
@@ -443,30 +442,6 @@
           <div class="card" style="margin-bottom:0">
             <div class="card-head"><h3>Live Activity</h3><span class="badge b-ok">Synced</span></div>
             <p style="font-size:13px;color:var(--muted)" id="liveActivityTxt">0 conversions recorded in the selected period. Completed tasks sync here automatically.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02. APPS & PLACEMENTS -->
-      <section id="pane-apps" class="pane">
-        <div class="page-head">
-          <div><h1>Apps & Placement Management</h1><p>Register apps, create offerwalls, and manage reward units</p></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn btn-outline" onclick="go('edit-app')">Edit Active App</button>
-            <button class="btn btn-primary" onclick="openAppModal()">+ Add New App</button>
-          </div>
-        </div>
-        <div class="pill-row" id="appSelectionPills"></div>
-        <div class="card">
-          <div class="card-head"><h3>Offerwall Placement Setup</h3></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Placement</th><th>Placement ID</th><th>Type</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Main Offerwall (In-App)</strong></td><td><code>9091_1iod</code></td><td>Full-Screen Offerwall</td><td><span class="badge b-ok">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="go('sdk')">Configure</button></td></tr>
-                <tr><td><strong>Reward Center Tab</strong></td><td><code>1066_1iod</code></td><td>Earn Tab / Missions</td><td><span class="badge b-ok">Active</span></td><td><button class="btn btn-outline btn-sm" onclick="go('sdk')">Configure</button></td></tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -667,11 +642,19 @@
           <div class="grid-2">
             <div class="fg">
               <label>Main Platform</label>
-              <select id="eaPlat"><option>Android</option><option>Web</option><option>iOS</option><option>Unity</option></select>
+              <div class="pill-row" id="eaPlatPills">
+                <button type="button" class="pill active" data-v="Android" onclick="pickPill('eaPlatPills', this)">Android</button>
+                <button type="button" class="pill" data-v="Web" onclick="pickPill('eaPlatPills', this)">Web</button>
+                <button type="button" class="pill" data-v="iOS" onclick="pickPill('eaPlatPills', this)">iOS</button>
+                <button type="button" class="pill" data-v="Unity" onclick="pickPill('eaPlatPills', this)">Unity</button>
+              </div>
             </div>
             <div class="fg">
               <label>Test Mode</label>
-              <select id="eaTestMode"><option value="inactive">Inactive</option><option value="active">Active (Testing)</option></select>
+              <div class="pill-row" id="eaTestModePills">
+                <button type="button" class="pill active" data-v="inactive" onclick="pickPill('eaTestModePills', this)">Inactive</button>
+                <button type="button" class="pill" data-v="active" onclick="pickPill('eaTestModePills', this)">Active (Testing)</button>
+              </div>
             </div>
           </div>
           <div class="fg">
@@ -776,7 +759,15 @@
       <div class="card-head"><h3>Register New App</h3><button class="btn btn-outline btn-sm" onclick="closeAppModal()">✕</button></div>
       <div class="fg"><label>App Name</label><input id="newAppName" type="text" placeholder="e.g., Leaf Earn" /></div>
       <div class="fg"><label>Package Name / URL</label><input id="newAppPkg" type="text" placeholder="e.g., com.leafearn.app" /></div>
-      <div class="fg"><label>Platform</label><select id="newAppPlat"><option>Android</option><option>Web</option><option>iOS</option></select></div>
+      <div class="fg">
+        <label>Platform</label>
+        <div class="pill-row" id="newAppPlatPills">
+          <button type="button" class="pill active" data-v="Android" onclick="pickPill('newAppPlatPills', this)">Android</button>
+          <button type="button" class="pill" data-v="Web" onclick="pickPill('newAppPlatPills', this)">Web</button>
+          <button type="button" class="pill" data-v="iOS" onclick="pickPill('newAppPlatPills', this)">iOS</button>
+          <button type="button" class="pill" data-v="Unity" onclick="pickPill('newAppPlatPills', this)">Unity</button>
+        </div>
+      </div>
       <button class="btn btn-primary btn-block" onclick="registerApp()">Create App & Generate Key</button>
     </div>
   </div>
@@ -787,9 +778,9 @@
     let chartRange = '7d';
     let customStartStr = '', customEndStr = '';
     let liveLedger = [], livePostbacks = [], liveStates = [];
-    let apps = JSON.parse(localStorage.getItem('drexi_dev_apps') || '[{"id":"drx_leaf_earn","name":"Leaf Earn","plat":"Android","pkg":"com.leafearn.app","key":"pk_live_leaf_earn_9941"}]');
+    let apps = JSON.parse(localStorage.getItem('drexi_dev_apps') || '[]');
     let devLogs = JSON.parse(localStorage.getItem('drexi_dev_logs') || '[]');
-    let activeApp = apps[0];
+    let activeApp = apps[0] || null;
 
 
     function switchEditTab(tab, btn) {
@@ -813,8 +804,8 @@
       document.getElementById('editIframeCode').textContent = `<iframe src="https://drexi-10-offerwall.onrender.com/wall/?app=${activeApp.id}&user_id={USER_ID}" style="width:100%;height:700px;border:none;"></iframe>`;
       document.getElementById('eaName').value = activeApp.name || '';
       document.getElementById('eaPkg').value = activeApp.pkg || '';
-      document.getElementById('eaPlat').value = activeApp.plat || 'Android';
-      document.getElementById('eaTestMode').value = activeApp.testMode || 'inactive';
+      setPillValue('eaPlatPills', activeApp.plat || 'Android');
+      setPillValue('eaTestModePills', activeApp.testMode || 'inactive');
       document.getElementById('eaHash').value = activeApp.secHash || ('sec_' + activeApp.id);
       document.getElementById('eaCurSingle').value = activeApp.curSingle || 'Gold Leaf Coin';
       document.getElementById('eaCurPlural').value = activeApp.curPlural || 'Gold Leaf Coins';
@@ -850,8 +841,8 @@
       if (!activeApp) return;
       activeApp.name = document.getElementById('eaName').value.trim() || activeApp.name;
       activeApp.pkg = document.getElementById('eaPkg').value.trim();
-      activeApp.plat = document.getElementById('eaPlat').value;
-      activeApp.testMode = document.getElementById('eaTestMode').value;
+      activeApp.plat = (document.querySelector('#eaPlatPills .pill.active') || {}).dataset?.v || 'Android';
+      activeApp.testMode = (document.querySelector('#eaTestModePills .pill.active') || {}).dataset?.v || 'inactive';
       activeApp.secHash = document.getElementById('eaHash').value;
       activeApp.curSingle = document.getElementById('eaCurSingle').value.trim();
       activeApp.curPlural = document.getElementById('eaCurPlural').value.trim();
@@ -902,6 +893,11 @@
       if (pane === 'dashboard') { drawChart(); renderStateBars(); }
     }
 
+    function setPillValue(groupId, val) {
+      document.querySelectorAll('#' + groupId + ' .pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.v === val);
+      });
+    }
     function pickPill(groupId, btn) {
       document.querySelectorAll('#' + groupId + ' .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
@@ -912,7 +908,7 @@
     function registerApp() {
       const name = document.getElementById('newAppName').value.trim();
       const pkg = document.getElementById('newAppPkg').value.trim();
-      const plat = document.getElementById('newAppPlat').value;
+      const plat = (document.querySelector('#newAppPlatPills .pill.active') || {}).dataset?.v || 'Android';
       if (!name || !pkg) return showToast('Enter app name and package.');
       const id = 'drx_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
       const key = 'pk_live_' + id + '_' + Math.floor(1000 + Math.random() * 9000);
@@ -925,8 +921,13 @@
     }
 
     function renderApps() {
+      if (!apps.length || !activeApp) {
+        document.getElementById('appSwitcher').innerHTML = '<option value="">No App Registered</option>';
+        document.getElementById('tbAppId').textContent = 'No App Connected';
+        document.getElementById('ovHeading').textContent = 'Publisher Dashboard Overview • Register Your First App';
+        return;
+      }
       document.getElementById('appSwitcher').innerHTML = apps.map(a => `<option value="${a.id}" ${a.id === activeApp.id ? 'selected' : ''}>${a.name} (${a.plat})</option>`).join('');
-      document.getElementById('appSelectionPills').innerHTML = apps.map(a => `<button class="pill ${a.id === activeApp.id ? 'active' : ''}" onclick="selectApp('${a.id}')">${a.name} (${a.plat})</button>`).join('');
       document.getElementById('tbAppId').textContent = 'App ID: ' + activeApp.id;
       document.getElementById('ovHeading').textContent = `Publisher Dashboard Overview • ${activeApp.name} (${activeApp.plat})`;
       document.getElementById('sdkAppId').value = activeApp.id;
