@@ -283,43 +283,61 @@
       try { return JSON.parse(localStorage.getItem('drexi_advertiser_applications') || '[]'); } catch { return []; }
     }
 
-    function submitAdvertiser(e) {
+    async function submitAdvertiser(e) {
       e.preventDefault();
       const email = document.getElementById('aEmail').value.trim().toLowerCase();
-      const adv = {
-        id: 'ADV_' + Date.now(),
+      const phone = document.getElementById('aPhone').value.trim();
+      const gst = document.getElementById('aGst').value.trim();
+      const payload = {
+        role: 'advertiser',
         name: document.getElementById('aName').value.trim(),
-        brand: document.getElementById('aBrand').value.trim(),
+        studio_or_brand: document.getElementById('aBrand').value.trim(),
         email,
-        phone: document.getElementById('aPhone').value.trim(),
         password: document.getElementById('aPass').value,
-        url: document.getElementById('aUrl').value.trim(),
-        goals: getGroupValues('aGoalGroup'),
-        budget: getGroupValues('aBudgetGroup')[0] || '₹25,000 – ₹1,00,000',
-        states: getGroupValues('aStateGroup'),
-        gst: document.getElementById('aGst').value.trim(),
-        status: 'pending',
-        createdAt: new Date().toISOString()
+        app_or_site_url: document.getElementById('aUrl').value.trim(),
+        platforms: getGroupValues('aGoalGroup').join(', '),
+        mau: getGroupValues('aBudgetGroup')[0] || '₹25,000 – ₹1,00,000',
+        traffic_sources: getGroupValues('aStateGroup').join(', '),
+        description: `Phone: ${phone}${gst ? ' | GSTIN: ' + gst : ''}`
       };
-      const list = getAdvs().filter(x => x.email !== email);
-      list.unshift(adv);
-      localStorage.setItem('drexi_advertiser_applications', JSON.stringify(list));
-      e.target.reset();
-      showAlert('ok', 'Advertiser application submitted! Our team will review it within 24–48 hours and notify you once approved.');
+
+      try {
+        const res = await fetch('/api/applications/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          return showAlert('err', data.error || 'Could not submit application. Please try again.');
+        }
+        e.target.reset();
+        showAlert('ok', 'Advertiser application submitted! Our team will review it within 24–48 hours and notify you once approved.');
+      } catch (err) {
+        showAlert('err', 'Network error. Please check your connection and try again.');
+      }
     }
 
-    function loginAdvertiser(e) {
+    async function loginAdvertiser(e) {
       e.preventDefault();
       const email = document.getElementById('alEmail').value.trim().toLowerCase();
-      const pass = document.getElementById('alPass').value;
-      const found = getAdvs().find(x => x.email === email && x.password === pass);
-      if (!found) {
-        return showAlert('err', 'Invalid email or password. Please submit an advertiser application first.');
+      const password = document.getElementById('alPass').value;
+
+      try {
+        const res = await fetch('/api/applications/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role: 'advertiser', email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          return showAlert(res.status === 403 ? 'warn' : 'err', data.error || 'Invalid email or password.');
+        }
+        localStorage.setItem('drexi_adv_session', JSON.stringify(data.user));
+        showAlert('ok', 'Approved! Advertiser workspace access is ready.');
+      } catch (err) {
+        showAlert('err', 'Network error. Please try again.');
       }
-      if (found.status !== 'approved') {
-        return showAlert('warn', 'Your advertiser application is still pending admin approval.');
-      }
-      showAlert('ok', 'Approved! Advertiser workspace access is ready.');
     }
   </script>
 </body>
