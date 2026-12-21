@@ -284,35 +284,34 @@
     async function submitApplication(e) {
       e.preventDefault();
       const email = document.getElementById('pEmail').value.trim().toLowerCase();
-      const appData = {
-        id: 'PUB_' + Date.now(),
+      const payload = {
+        role: 'publisher',
         name: document.getElementById('pName').value.trim(),
-        studio: document.getElementById('pStudio').value.trim(),
+        studio_or_brand: document.getElementById('pStudio').value.trim(),
         email,
         password: document.getElementById('pPass').value,
-        appUrl: document.getElementById('pUrl').value.trim(),
-        platforms: getGroupValues('pPlatGroup'),
+        app_or_site_url: document.getElementById('pUrl').value.trim(),
+        platforms: getGroupValues('pPlatGroup').join(', '),
         mau: getGroupValues('pMauGroup')[0] || 'Under 10K',
-        trafficSources: getGroupValues('pTrafficGroup'),
-        description: document.getElementById('pDesc').value.trim(),
-        status: 'pending',
-        createdAt: new Date().toISOString()
+        traffic_sources: getGroupValues('pTrafficGroup').join(', '),
+        description: document.getElementById('pDesc').value.trim()
       };
 
       try {
-        await fetch('/api/auth/publisher-apply', {
+        const res = await fetch('/api/applications/apply', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(appData)
+          body: JSON.stringify(payload)
         });
-      } catch (err) {}
-
-      const list = getApps().filter(x => x.email !== email);
-      list.unshift(appData);
-      localStorage.setItem('drexi_publisher_applications', JSON.stringify(list));
-
-      e.target.reset();
-      showAlert('ok', 'Application submitted! Our team will review your app within 24–48 hours. Once approved, you can log in and access the Developer Dashboard.');
+        const data = await res.json();
+        if (!res.ok) {
+          return showAlert('err', data.error || 'Could not submit application. Please try again.');
+        }
+        e.target.reset();
+        showAlert('ok', 'Application submitted! Our team will review your app within 24–48 hours. Once approved, you can log in and access the Developer Dashboard.');
+      } catch (err) {
+        showAlert('err', 'Network error. Please check your connection and try again.');
+      }
     }
 
     async function loginPublisher(e) {
@@ -321,33 +320,20 @@
       const password = document.getElementById('lPass').value;
 
       try {
-        const res = await fetch('/api/auth/publisher-login', {
+        const res = await fetch('/api/applications/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify({ role: 'publisher', email, password })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.status === 'approved') {
-            localStorage.setItem('drexi_dev_session', JSON.stringify({ email, name: data.name, token: data.token || 'ok' }));
-            location.href = '/developer/';
-            return;
-          }
-          if (data.status === 'pending') {
-            return showAlert('warn', 'Your application is still under review (pending approval). Once our admin approves it, you will be able to log in.');
-          }
+        const data = await res.json();
+        if (!res.ok) {
+          return showAlert(res.status === 403 ? 'warn' : 'err', data.error || 'Invalid email or password.');
         }
-      } catch (err) {}
-
-      const found = getApps().find(x => x.email === email && x.password === password);
-      if (!found) {
-        return showAlert('err', 'Invalid email or password. If you are new, please submit a monetization application first.');
+        localStorage.setItem('drexi_dev_session', JSON.stringify(data.user));
+        location.href = '/developer/';
+      } catch (err) {
+        showAlert('err', 'Network error. Please try again.');
       }
-      if (found.status !== 'approved') {
-        return showAlert('warn', 'Your application is pending admin approval. You can access the Developer Dashboard only after approval.');
-      }
-      localStorage.setItem('drexi_dev_session', JSON.stringify({ email: found.email, name: found.name, studio: found.studio }));
-      location.href = '/developer/';
     }
   </script>
 </body>
