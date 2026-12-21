@@ -907,38 +907,11 @@
 
     let liveApplications = [];
 
-    async function fetchApplications() {
-      try {
-        const res = await fetch('/api/admin/applications');
-        if (res.ok) {
-          const data = await res.json();
-          liveApplications = Array.isArray(data.applications) ? data.applications : [];
-        }
-      } catch {}
-      await fetchApplications();
-    }
-
-    function getCombinedApps() {
-      return liveApplications.map(x => ({
-        id: x.id,
-        role: x.role || 'publisher',
-        name: x.name || '',
-        studio: x.studio_or_brand || '',
-        brand: x.studio_or_brand || '',
-        email: x.email || '',
-        appUrl: x.app_or_site_url || '',
-        platforms: x.platforms || '',
-        mau: x.mau || '',
-        status: x.status || 'pending',
-        createdAt: x.created_at || ''
-      }));
-    }
-
     function filterApps(f, btn) {
       appFilter = f;
       document.querySelectorAll('#appFilterPills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      renderApplications();
+      renderApplications(false);
     }
 
     async function deleteApp(role, id) {
@@ -946,10 +919,11 @@
       try {
         const res = await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
         if (!res.ok) throw new Error('Delete failed');
+        liveApplications = liveApplications.filter(x => String(x.id) !== String(id));
+        renderApplications(false);
         showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} permanently deleted`);
-        await fetchApplications();
-      } catch {
-        showToast('Error deleting application');
+      } catch (e) {
+        showToast('Failed to delete application.');
       }
     }
 
@@ -961,15 +935,27 @@
           body: JSON.stringify({ status: newStatus })
         });
         if (!res.ok) throw new Error('Update failed');
+        const idx = liveApplications.findIndex(x => String(x.id) === String(id));
+        if (idx !== -1) liveApplications[idx].status = newStatus;
+        renderApplications(false);
         showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} marked as ${newStatus}`);
-        await fetchApplications();
-      } catch {
-        showToast('Error updating status');
+      } catch (e) {
+        showToast('Failed to update status.');
       }
     }
 
-    function renderApplications() {
-      const all = getCombinedApps();
+    async function renderApplications(refetch = true) {
+      if (refetch) {
+        try {
+          const res = await fetch('/api/admin/applications');
+          if (res.ok) {
+            const d = await res.json();
+            liveApplications = Array.isArray(d.applications) ? d.applications : [];
+          }
+        } catch (e) {}
+      }
+
+      const all = liveApplications;
       const pending = all.filter(x => x.status === 'pending');
       document.getElementById('sbPendingCount').textContent = pending.length;
       const pPub = pending.filter(x => x.role === 'publisher').length;
@@ -993,10 +979,11 @@
       box.innerHTML = filtered.map(a => `
         <div class="app-item">
           <div>
-            <strong>${a.name} • ${a.studio || a.brand || 'Partner'}</strong>
+            <strong>${a.name} • ${a.studio_or_brand || 'Partner'}</strong>
             <span class="badge ${a.role === 'publisher' ? 'b-live' : 'b-warn'}" style="margin-left:6px">${a.role}</span>
             <span class="badge ${a.status === 'approved' ? 'b-ok' : a.status === 'rejected' ? 'b-err' : 'b-warn'}" style="margin-left:4px">${a.status}</span>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.appUrl || a.url || ''}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.app_or_site_url || ''}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${a.platforms || ''} ${a.mau ? '• ' + a.mau : ''} ${a.traffic_sources ? '• ' + a.traffic_sources : ''}</div>
           </div>
           <div style="display:flex;gap:6px">
             ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','approved')">Approve</button>` : ''}
