@@ -1250,11 +1250,11 @@
       } catch (e) {}
 
       if (!allOffers.length) {
-        allOffers = [
-          { id: 1, title: 'Install Partner Shopping App', description: 'Register and open app once', category: 'Apps', payout: 10, estMinutes: 5, stepType: 'single' },
-          { id: 2, title: 'Complete Website Signup', description: 'Create a free account & verify email', category: 'Hot', payout: 15, estMinutes: 3, stepType: 'single' },
-          { id: 3, title: 'Try a Partner Service', description: 'Install, reach level 5 & explore for 15 mins', category: 'Games', payout: 25, estMinutes: 15, stepType: 'multi' }
-        ];
+        document.getElementById('offerList').innerHTML =
+          '<div class="empty">No live tasks available right now. Check back soon!</div>';
+        renderProgress();
+        renderFaqs();
+        return;
       }
       renderOffers();
       renderProgress();
