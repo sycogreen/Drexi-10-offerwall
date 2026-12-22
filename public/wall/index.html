@@ -375,7 +375,7 @@
       box-shadow: var(--shadow);
     }
     .stat-card small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    .stat-card strong { font-size: 17px; font-weight: 800; color: var(--accent-dark); }
+    .stat-card strong { font-size: 13.5px; font-weight: 800; color: var(--accent-dark); line-height: 1.25; }
 
     .seg-toggle {
       display: grid;
@@ -1037,6 +1037,13 @@
     }
 
     function buildMilestones(o) {
+      if (Array.isArray(o.milestones) && o.milestones.length > 0) {
+        return o.milestones.map((m, i) => ({
+          title: m.title || ('Step ' + (i + 1)),
+          reward: Number(m.reward_inr ?? m.bid_inr ?? m.reward ?? 0),
+          status: i === 0 ? 'active' : 'locked'
+        }));
+      }
       const p = Number(o.payout || 25);
       const isMulti = inferStepType(o) === 'multi';
       if (!isMulti) {
@@ -1079,7 +1086,7 @@
 
       box.innerHTML = list.map((o, i) => `
         <div class="offer-card" onclick="openDetail('${o.id}')">
-          <div class="offer-icon" style="background:${palette[i % palette.length]}">${o.title.slice(0, 1).toUpperCase()}</div>
+          <div class="offer-icon" style="background:${palette[i % palette.length]};overflow:hidden">${o.image_url ? `<img src="${o.image_url}" alt="${o.title}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()" />` : o.title.slice(0, 1).toUpperCase()}</div>
           <div class="offer-info">
             <div class="offer-title">${o.title}</div>
             <div class="offer-sub">${o.description || 'Complete task steps to earn reward'}</div>
@@ -1109,7 +1116,7 @@
 
       document.getElementById('detailContent').innerHTML = `
         <div class="detail-top-card">
-          <div class="offer-icon" style="background:${palette[idx % palette.length]}">${o.title.slice(0, 1).toUpperCase()}</div>
+          <div class="offer-icon" style="background:${palette[idx % palette.length]};overflow:hidden">${o.image_url ? `<img src="${o.image_url}" alt="${o.title}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()" />` : o.title.slice(0, 1).toUpperCase()}</div>
           <div style="flex:1;min-width:0">
             <div style="font-size:15.5px;font-weight:800;line-height:1.25;margin-bottom:4px">${o.title}</div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${o.category || 'App Task'} • New Users Only</div>
@@ -1279,10 +1286,12 @@
             title: r.title || r.name || 'Partner Offer',
             description: r.description || 'Complete task steps to earn reward',
             category: r.category || 'Apps',
+            image_url: r.image_url || '',
             payout: Number(r.developer_payout_inr ?? r.payout_inr ?? r.advertiser_value_inr ?? 15),
             estMinutes: Number(r.est_minutes ?? r.estimated_minutes ?? 10),
             stepType: r.step_type || '',
-            tracking_url: r.tracking_url || ''
+            tracking_url: r.tracking_url || '',
+            milestones: Array.isArray(r.milestones) ? r.milestones : (Array.isArray(r.milestones_json) ? r.milestones_json : [])
           }));
         }
       } catch (e) {}
