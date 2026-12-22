@@ -468,7 +468,7 @@
         <div class="page-head">
           <div>
             <h1>Offer Creator & Task Onboarding</h1>
-            <p>Publish new rewarded tasks live to the Offerwall</p>
+            <p>Publish new rewarded tasks live to the Offerwall (Neon PostgreSQL)</p>
           </div>
         </div>
         <div class="card">
@@ -485,18 +485,36 @@
               <div class="fg">
                 <label>Task Type</label>
                 <div class="pill-row" id="taskStepPills">
-                  <button type="button" class="pill active" data-v="single" onclick="pickPill('taskStepPills', this)">Single Step</button>
-                  <button type="button" class="pill" data-v="multi" onclick="pickPill('taskStepPills', this)">Multi Step</button>
-                  <button type="button" class="pill" data-v="other" onclick="pickPill('taskStepPills', this)">Others</button>
+                  <button type="button" class="pill active" data-v="single" onclick="pickPill('taskStepPills', this);toggleStepBuilder('single')">Single Step</button>
+                  <button type="button" class="pill" data-v="multi" onclick="pickPill('taskStepPills', this);toggleStepBuilder('multi')">Multi Step</button>
+                  <button type="button" class="pill" data-v="other" onclick="pickPill('taskStepPills', this);toggleStepBuilder('other')">Others</button>
                 </div>
               </div>
             </div>
             <div class="fg"><label>Task Title</label><input id="tTitle" type="text" required placeholder="e.g., Install Partner App & Register" /></div>
             <div class="fg"><label>Short Description</label><input id="tDesc" type="text" required placeholder="e.g., Install, sign up and explore for 5 mins" /></div>
+            <div class="fg">
+              <label>App Icon / Task Image URL</label>
+              <div style="display:flex;gap:10px;align-items:center">
+                <input id="tImg" type="url" placeholder="https://... (Play Store icon or direct PNG/WebP URL)" oninput="previewTaskImg(this.value)" />
+                <img id="tImgPreview" src="" alt="" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--border);display:none;flex-shrink:0" />
+              </div>
+            </div>
             <div class="fg"><label>Tracking / Task URL</label><input id="tUrl" type="url" placeholder="https://play.google.com/store/apps/details?id=..." /></div>
             <div class="grid-2">
-              <div class="fg"><label>Advertiser Bid (₹)</label><input id="tBid" type="number" min="1" required value="30" /></div>
+              <div class="fg"><label id="tBidLabel">Advertiser Bid (₹)</label><input id="tBid" type="number" min="0" step="0.01" required value="30" /></div>
               <div class="fg"><label>Estimated Time (Minutes)</label><input id="tTime" type="number" min="1" required value="5" /></div>
+            </div>
+            <div id="multiStepBuilder" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+                <div>
+                  <strong style="font-size:13px">Multi-Step Rewards Builder</strong>
+                  <div style="font-size:11.5px;color:var(--muted)">Add each milestone and its advertiser bid (₹). Admin margin (<span id="msMarginLbl">35%</span>) is applied automatically.</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addStepRow()">+ Add Step</button>
+              </div>
+              <div id="stepRowsContainer"></div>
+              <div style="font-size:12px;font-weight:700;color:var(--accent-dark);margin-top:8px" id="stepTotalSummary">Total Advertiser Bid: ₹0.00 • Publisher Payout: ₹0.00</div>
             </div>
             <button class="btn btn-primary btn-block" type="submit">Publish Task Live to Offerwall →</button>
           </form>
@@ -562,7 +580,7 @@
         </div>
       </section>
 
-      <!-- 09. DEEP ANALYTICS (LIVE % STATE BARS — zero hidden, highest first) -->
+      <!-- 09. DEEP ANALYTICS -->
       <section id="pane-analytics" class="pane">
         <div class="page-head">
           <div>
@@ -667,6 +685,8 @@
     let customStartStr = '';
     let customEndStr = '';
     let liveDevs = [], liveLedger = [], livePostbacks = [], liveStateStats = [];
+    let liveOffers = [];
+    let liveApplications = [];
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -691,7 +711,140 @@
       btn.classList.add('active');
     }
 
-    /* Date helpers: anchored to real local today (ends on today e.g. 20 Dec) */
+    function previewTaskImg(url) {
+      const img = document.getElementById('tImgPreview');
+      const v = String(url || '').trim();
+      if (v && v.startsWith('http')) { img.src = v; img.style.display = 'block'; }
+      else { img.style.display = 'none'; }
+    }
+
+    function toggleStepBuilder(type) {
+      const box = document.getElementById('multiStepBuilder');
+      const isMulti = type === 'multi';
+      box.style.display = isMulti ? 'block' : 'none';
+      document.getElementById('msMarginLbl').textContent = globalMargin + '%';
+      document.getElementById('tBidLabel').textContent = isMulti ? 'Total Advertiser Bid (₹ — auto-summed from steps)' : 'Advertiser Bid (₹)';
+      if (isMulti && !document.querySelectorAll('#stepRowsContainer .step-row').length) {
+        addStepRow('Install & Open App', 6);
+        addStepRow('Complete Level 3', 8);
+      }
+      recalcStepTotals();
+    }
+
+    function addStepRow(title = '', bid = '') {
+      const wrap = document.getElementById('stepRowsContainer');
+      const row = document.createElement('div');
+      row.className = 'step-row';
+      row.style.cssText = 'display:grid;grid-template-columns:1fr 120px 36px;gap:8px;margin-bottom:8px;align-items:center';
+      row.innerHTML = `
+        <input type="text" class="step-title-inp" placeholder="e.g., Complete Level 3" value="${String(title).replace(/"/g,'&quot;')}" />
+        <input type="number" class="step-bid-inp" min="0" step="0.01" placeholder="Bid ₹" value="${bid}" oninput="recalcStepTotals()" />
+        <button type="button" class="btn btn-outline btn-sm" style="padding:8px 0;color:#DC2626" onclick="this.parentElement.remove();recalcStepTotals()">✕</button>
+      `;
+      wrap.appendChild(row);
+      recalcStepTotals();
+    }
+
+    function recalcStepTotals() {
+      const bids = Array.from(document.querySelectorAll('#stepRowsContainer .step-bid-inp')).map(i => Number(i.value || 0));
+      const sum = bids.reduce((a, b) => a + b, 0);
+      const pub = Math.round(sum * ((100 - globalMargin) / 100) * 100) / 100;
+      const el = document.getElementById('stepTotalSummary');
+      if (el) el.textContent = `Total Advertiser Bid: ₹${sum.toFixed(2)} • Publisher Payout (${100 - globalMargin}%): ₹${pub.toFixed(2)}`;
+      const isMulti = (document.querySelector('#taskStepPills .pill.active') || {}).dataset?.v === 'multi';
+      if (isMulti && sum > 0) document.getElementById('tBid').value = sum;
+    }
+
+    async function publishTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('tTitle').value.trim();
+      const description = document.getElementById('tDesc').value.trim();
+      const image_url = document.getElementById('tImg').value.trim();
+      const tracking_url = document.getElementById('tUrl').value.trim();
+      const category = document.querySelector('#taskCatPills .pill.active').dataset.v;
+      const step_type = document.querySelector('#taskStepPills .pill.active').dataset.v;
+      const est_minutes = Number(document.getElementById('tTime').value || 5);
+      let advertiser_bid_inr = Number(document.getElementById('tBid').value || 0);
+      let milestones = [];
+
+      if (step_type === 'multi') {
+        milestones = Array.from(document.querySelectorAll('#stepRowsContainer .step-row')).map(r => ({
+          title: r.querySelector('.step-title-inp').value.trim(),
+          bid_inr: Number(r.querySelector('.step-bid-inp').value || 0)
+        })).filter(m => m.title);
+        if (!milestones.length) return showToast('Add at least one step for Multi Step task.');
+        advertiser_bid_inr = milestones.reduce((s, m) => s + m.bid_inr, 0);
+      }
+
+      try {
+        const res = await fetch('/api/admin/offers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title, description, category, step_type, image_url, tracking_url,
+            advertiser_bid_inr, admin_margin_pct: globalMargin, est_minutes, milestones
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to publish');
+        e.target.reset();
+        document.getElementById('tImgPreview').style.display = 'none';
+        document.getElementById('stepRowsContainer').innerHTML = '';
+        toggleStepBuilder('single');
+        document.querySelectorAll('#taskStepPills .pill').forEach(p => p.classList.toggle('active', p.dataset.v === 'single'));
+        await renderAdvOffers(true);
+        showToast('Task published live to Neon DB & Offerwall!');
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    async function deleteOffer(id) {
+      if (!confirm('Delete this offer from Neon DB?')) return;
+      try {
+        const res = await fetch('/api/admin/offers/' + id, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        liveOffers = liveOffers.filter(o => String(o.id) !== String(id));
+        renderAdvOffers(false);
+        showToast('Offer deleted from database.');
+      } catch (e) {
+        showToast('Failed to delete offer.');
+      }
+    }
+
+    async function renderAdvOffers(refetch = true) {
+      if (refetch) {
+        try {
+          const res = await fetch('/api/admin/offers');
+          if (res.ok) {
+            const d = await res.json();
+            liveOffers = Array.isArray(d.offers) ? d.offers : [];
+          }
+        } catch (e) {}
+      }
+      const b = document.getElementById('advOffersBody');
+      if (!liveOffers.length) {
+        b.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">No live offers in Neon DB yet. Add one from Add Tasks!</td></tr>';
+        return;
+      }
+      b.innerHTML = liveOffers.map(t => `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:9px">
+              ${t.image_url ? `<img src="${t.image_url}" style="width:28px;height:28px;border-radius:7px;object-fit:cover" onerror="this.remove()" />` : ''}
+              <strong>${t.title}</strong>
+            </div>
+          </td>
+          <td>${t.category || 'Apps'} (${t.step_type || 'single'}${Array.isArray(t.milestones_json) && t.milestones_json.length ? ' • ' + t.milestones_json.length + ' steps' : ''})</td>
+          <td>₹${Number(t.advertiser_bid_inr || 0).toFixed(2)} <span style="font-size:11px;color:var(--muted)">(Pub: ₹${Number(t.payout_inr || 0).toFixed(2)})</span></td>
+          <td style="display:flex;gap:6px;align-items:center">
+            <span class="badge b-ok">Live</span>
+            <button class="btn btn-outline btn-sm" style="border-color:#FCA5A5;color:#DC2626" onclick="deleteOffer('${t.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
     function toISO(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -734,9 +887,7 @@
         const allDates = new Set();
         livePostbacks.forEach(p => { if (p.created_at) allDates.add(String(p.created_at).slice(0, 10)); });
         liveLedger.forEach(l => { if (l.created_at) allDates.add(String(l.created_at).slice(0, 10)); });
-        if (allDates.size) {
-          return Array.from(allDates).sort();
-        }
+        if (allDates.size) return Array.from(allDates).sort();
         for (let i = 6; i >= 0; i--) {
           const d = new Date(today);
           d.setDate(today.getDate() - i);
@@ -773,7 +924,6 @@
       drawChart();
     }
 
-    /* Real-time Dual-Axis SVG Line Chart (NO fake data!) */
     function drawChart() {
       const dates = getDateList(chartRange);
       const clickMap = {}, compMap = {}, revMap = {};
@@ -802,10 +952,7 @@
       document.getElementById('kpiClicks').textContent = totalClicks.toLocaleString('en-IN');
       document.getElementById('kpiCompletes').textContent = totalComps.toLocaleString('en-IN');
       document.getElementById('kpiConvRate').textContent = `${cr}% Conv. Rate`;
-
-      const startLbl = fmtShort(dates[0]);
-      const endLbl = fmtShort(dates[dates.length - 1]);
-      document.getElementById('dateRangeSubtitle').textContent = `Real-time tracking • ${startLbl} to ${endLbl}`;
+      document.getElementById('dateRangeSubtitle').textContent = `Real-time tracking • ${fmtShort(dates[0])} to ${fmtShort(dates[dates.length - 1])}`;
 
       const maxClick = Math.max(1, ...clicksArr);
       const maxComp = Math.max(1, ...compsArr);
@@ -821,28 +968,18 @@
       const yRev = (v) => pT + plotH - (v / maxRev) * plotH;
 
       const makePath = (arr, yFn) => arr.map((v, i) => `${xPos(i).toFixed(1)},${yFn(v).toFixed(1)}`).join(' ');
-
-      const yTicks = [0, 0.25, 0.5, 0.75, 1];
-      const gridLines = yTicks.map(t => {
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(t => {
         const y = (pT + plotH - t * plotH).toFixed(1);
-        const lVal = Math.round(maxClick * t);
-        const rVal = Math.round(maxComp * t);
         return `
           <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#EDF2F0" stroke-width="1"/>
-          <text x="${pL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${lVal}</text>
-          <text x="${W - pR + 8}" y="${Number(y) + 4}" text-anchor="start" font-size="10.5" fill="#0EA5E9">${rVal}</text>
+          <text x="${pL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${Math.round(maxClick * t)}</text>
+          <text x="${W - pR + 8}" y="${Number(y) + 4}" text-anchor="start" font-size="10.5" fill="#0EA5E9">${Math.round(maxComp * t)}</text>
         `;
       }).join('');
 
       const step = Math.max(1, Math.ceil(dates.length / 7));
-      const xLabels = dates.map((d, i) => {
-        if (i % step !== 0 && i !== dates.length - 1) return '';
-        return `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748B">${fmtShort(d)}</text>`;
-      }).join('');
-
-      const dots = (arr, yFn, color) => arr.map((v, i) =>
-        `<circle cx="${xPos(i).toFixed(1)}" cy="${yFn(v).toFixed(1)}" r="${dates.length <= 10 ? 3.5 : 2}" fill="${color}"/>`
-      ).join('');
+      const xLabels = dates.map((d, i) => (i % step === 0 || i === dates.length - 1) ? `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748B">${fmtShort(d)}</text>` : '').join('');
+      const dots = (arr, yFn, color) => arr.map((v, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yFn(v).toFixed(1)}" r="${dates.length <= 10 ? 3.5 : 2}" fill="${color}"/>`).join('');
 
       document.getElementById('adminChart').innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block">
@@ -861,15 +998,12 @@
       `;
     }
 
-    /* Live State % Bars: Hide 0 completes, sort descending */
     function renderStateBars() {
       const counts = {};
-      // Aggregate from live ledger if state field exists
       liveLedger.forEach(l => {
         const st = (l.state || l.region || '').trim();
         if (st) counts[st] = (counts[st] || 0) + 1;
       });
-      // Also accept liveStateStats from API if provided
       if (Array.isArray(liveStateStats) && liveStateStats.length) {
         liveStateStats.forEach(s => {
           const st = (s.state || '').trim();
@@ -878,16 +1012,13 @@
         });
       }
 
-      const entries = Object.entries(counts)
-        .filter(([, count]) => count > 0)
-        .sort((a, b) => b[1] - a[1]);
-
+      const entries = Object.entries(counts).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1]);
       const total = entries.reduce((sum, [, c]) => sum + c, 0);
       document.getElementById('totalStateCompletes').textContent = `Total Completes: ${total}`;
 
       const wrap = document.getElementById('stateBarsWrap');
       if (!entries.length || total === 0) {
-        wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:12px 0">No state-wise completions recorded yet. As tasks complete, states with activity will appear here sorted from highest to lowest share (%).</p>';
+        wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:12px 0">No state-wise completions recorded yet.</p>';
         return;
       }
 
@@ -905,8 +1036,6 @@
       }).join('');
     }
 
-    let liveApplications = [];
-
     function filterApps(f, btn) {
       appFilter = f;
       document.querySelectorAll('#appFilterPills .pill').forEach(p => p.classList.remove('active'));
@@ -915,13 +1044,13 @@
     }
 
     async function deleteApp(role, id) {
-      if (!confirm(`Permanently delete this ${role} application from database? This cannot be undone.`)) return;
+      if (!confirm(`Permanently delete this ${role} application from database?`)) return;
       try {
         const res = await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
         if (!res.ok) throw new Error('Delete failed');
         liveApplications = liveApplications.filter(x => String(x.id) !== String(id));
         renderApplications(false);
-        showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} permanently deleted`);
+        showToast(`${role} deleted`);
       } catch (e) {
         showToast('Failed to delete application.');
       }
@@ -938,7 +1067,7 @@
         const idx = liveApplications.findIndex(x => String(x.id) === String(id));
         if (idx !== -1) liveApplications[idx].status = newStatus;
         renderApplications(false);
-        showToast(`${role === 'publisher' ? 'Publisher' : 'Advertiser'} marked as ${newStatus}`);
+        showToast(`${role} marked as ${newStatus}`);
       } catch (e) {
         showToast('Failed to update status.');
       }
@@ -983,7 +1112,6 @@
             <span class="badge ${a.role === 'publisher' ? 'b-live' : 'b-warn'}" style="margin-left:6px">${a.role}</span>
             <span class="badge ${a.status === 'approved' ? 'b-ok' : a.status === 'rejected' ? 'b-err' : 'b-warn'}" style="margin-left:4px">${a.status}</span>
             <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.app_or_site_url || ''}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${a.platforms || ''} ${a.mau ? '• ' + a.mau : ''} ${a.traffic_sources ? '• ' + a.traffic_sources : ''}</div>
           </div>
           <div style="display:flex;gap:6px">
             ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','approved')">Approve</button>` : ''}
@@ -1000,21 +1128,11 @@
       document.getElementById('marginLabel').textContent = `${globalMargin}% Admin / ${pub}% Publisher`;
       document.getElementById('simTxt').textContent = `Advertiser Payout: ₹100 → Admin Net Cut: ₹${globalMargin} (${globalMargin}%) • Publisher Wallet: ₹${pub} (${pub}%)`;
       document.getElementById('kpiMarginAvg').textContent = `${globalMargin}% Global Split`;
+      if (document.getElementById('msMarginLbl')) document.getElementById('msMarginLbl').textContent = globalMargin + '%';
+      recalcStepTotals();
     }
     function setMarginPreset(v) { document.getElementById('marginRange').value = v; updateMarginUI(v); }
     function saveMargin() { localStorage.setItem('drexi_global_margin', String(globalMargin)); showToast(`Global margin saved: ${globalMargin}%`); }
-
-    function publishTask(e) {
-      e.preventDefault();
-      const title = document.getElementById('tTitle').value.trim();
-      const bid = Number(document.getElementById('tBid').value || 0);
-      const tasks = JSON.parse(localStorage.getItem('drexi_admin_tasks') || '[]');
-      tasks.unshift({ title, bid, cat: document.querySelector('#taskCatPills .pill.active').dataset.v, step: document.querySelector('#taskStepPills .pill.active').dataset.v });
-      localStorage.setItem('drexi_admin_tasks', JSON.stringify(tasks));
-      e.target.reset();
-      renderAdvOffers();
-      showToast('Task published to Admin list.');
-    }
 
     function addDirectAdvertiser(e) {
       e.preventDefault();
@@ -1026,13 +1144,6 @@
       e.target.reset();
       renderApplications();
       showToast('Direct advertiser added & approved.');
-    }
-
-    function renderAdvOffers() {
-      const tasks = JSON.parse(localStorage.getItem('drexi_admin_tasks') || '[]');
-      const b = document.getElementById('advOffersBody');
-      if (!tasks.length) { b.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">No custom tasks added yet.</td></tr>'; return; }
-      b.innerHTML = tasks.map(t => `<tr><td><strong>${t.title}</strong></td><td>${t.cat} (${t.step})</td><td>₹${t.bid}</td><td><span class="badge b-ok">Live</span></td></tr>`).join('');
     }
 
     async function loadAdminData() {
@@ -1066,7 +1177,7 @@
       document.getElementById('marginRange').value = globalMargin;
       updateMarginUI(globalMargin);
       renderApplications();
-      renderAdvOffers();
+      renderAdvOffers(true);
       drawChart();
       renderStateBars();
     }
