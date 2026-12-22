@@ -238,6 +238,94 @@ app.all('/api/partner/postback', async (req, res) => {
   }
 });
 
+
+// ============================================================
+// 3. APP SETTINGS & DYNAMIC CURRENCY CONFIG (Neon PostgreSQL)
+// ============================================================
+
+// Ensure table exists (safe to run automatically)
+db.query(`
+  CREATE TABLE IF NOT EXISTS app_settings (
+    app_id VARCHAR(120) PRIMARY KEY,
+    app_name VARCHAR(160) DEFAULT '',
+    currency_singular VARCHAR(80) DEFAULT 'Coin',
+    currency_plural VARCHAR(80) DEFAULT 'Coins',
+    exchange_rate NUMERIC(12, 4) DEFAULT 1,
+    postback_url TEXT DEFAULT '',
+    theme_color VARCHAR(32) DEFAULT '#00D2B8',
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+  )
+`).catch(() => {});
+
+// Save / Update Developer App Settings (Currency & Exchange Rate)
+app.post('/api/developer/app-settings', async (req, res) => {
+  try {
+    const {
+      app_id, app_name, currency_singular, currency_plural,
+      exchange_rate, postback_url, theme_color
+    } = req.body || {};
+
+    if (!app_id) return res.status(400).json({ error: 'app_id is required' });
+    const rate = Math.max(0.01, Number(exchange_rate || 1));
+
+    const { rows } = await db.query(
+      `INSERT INTO app_settings (app_id, app_name, currency_singular, currency_plural, exchange_rate, postback_url, theme_color, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,NOW())
+       ON CONFLICT (app_id) DO UPDATE SET
+         app_name = EXCLUDED.app_name,
+         currency_singular = EXCLUDED.currency_singular,
+         currency_plural = EXCLUDED.currency_plural,
+         exchange_rate = EXCLUDED.exchange_rate,
+         postback_url = EXCLUDED.postback_url,
+         theme_color = EXCLUDED.theme_color,
+         updated_at = NOW()
+       RETURNING *`,
+      [
+        String(app_id).trim(),
+        String(app_name || '').trim(),
+        String(currency_singular || 'Coin').trim(),
+        String(currency_plural || 'Coins').trim(),
+        rate,
+        String(postback_url || '').trim(),
+        String(theme_color || '#00D2B8').trim()
+      ]
+    );
+    res.json({ ok: true, settings: rows[0] });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Public Wall Config (fetch currency name & exchange rate by ?app=APP_ID)
+app.get('/api/wall/config', async (req, res) => {
+  const appId = String(req.query.app || '').trim();
+  const fallback = {
+    app_id: appId || 'default',
+    currency_singular: 'Coin',
+    currency_plural: 'Coins',
+    exchange_rate: 1,
+    theme_color: '#00D2B8'
+  };
+  if (!appId) return res.json({ ok: true, config: fallback });
+  try {
+    const { rows } = await db.query(
+      `SELECT app_id, app_name, currency_singular, currency_plural, exchange_rate, theme_color
+       FROM app_settings WHERE app_id = $1 LIMIT 1`,
+      [appId]
+    );
+    if (!rows.length) return res.json({ ok: true, config: fallback });
+    res.json({
+      ok: true,
+      config: {
+        ...rows[0],
+        exchange_rate: Number(rows[0].exchange_rate || 1)
+      }
+    });
+  } catch (e) {
+    res.json({ ok: true, config: fallback });
+  }
+});
+
 // Clean route fallbacks
 app.get('/wall', (req, res) => res.sendFile(path.join(__dirname, 'public/wall/index.html')));
 app.get('/developer', (req, res) => res.sendFile(path.join(__dirname, 'public/developer/index.html')));
