@@ -213,11 +213,129 @@ app.get('/api/developer/overview', async (req, res) => {
   }
 });
 
-// Public Offerwall offers
+// Ensure offers table exists with image_url & milestones_json
+db.query(`
+  CREATE TABLE IF NOT EXISTS offers (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT '',
+    category VARCHAR(60) DEFAULT 'Apps',
+    step_type VARCHAR(30) DEFAULT 'single',
+    image_url TEXT DEFAULT '',
+    tracking_url TEXT DEFAULT '',
+    advertiser_bid_inr NUMERIC(12, 2) DEFAULT 0,
+    payout_inr NUMERIC(12, 2) DEFAULT 0,
+    admin_margin_pct NUMERIC(5, 2) DEFAULT 35,
+    est_minutes INT DEFAULT 5,
+    milestones_json JSONB DEFAULT '[]'::jsonb,
+    status VARCHAR(30) DEFAULT 'live',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+  )
+`).catch(() => {});
+
+// Public Offerwall offers (fetches live Neon DB offers with margin-adjusted publisher payout)
 app.get('/api/wall/offers', async (req, res) => {
   try {
-    const { rows } = await db.query(`SELECT * FROM offers ORDER BY id DESC LIMIT 50`).catch(() => ({ rows: [] }));
+    const { rows } = await db.query(
+      `SELECT id, title, description, category, step_type, image_url, tracking_url,
+              advertiser_bid_inr, payout_inr, est_minutes, milestones_json, status, created_at
+       FROM offers
+       WHERE status = 'live'
+       ORDER BY id DESC LIMIT 100`
+    ).catch(() => ({ rows: [] }));
+
+    const formatted = rows.map(r => ({
+      ...r,
+      advertiser_bid_inr: Number(r.advertiser_bid_inr || 0),
+      payout_inr: Number(r.payout_inr || 0),
+      developer_payout_inr: Number(r.payout_inr || 0),
+      est_minutes: Number(r.est_minutes || 5),
+      milestones: Array.isArray(r.milestones_json) ? r.milestones_json : []
+    }));
+    res.json({ ok: true, offers: formatted });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Admin: Get all offers
+app.get('/api/admin/offers', async (req, res) => {
+  try {
+    const { rows } = await db.query(
+      `SELECT id, title, description, category, step_type, image_url, tracking_url,
+              advertiser_bid_inr, payout_inr, admin_margin_pct, est_minutes, milestones_json, status, created_at
+       FROM offers
+       ORDER BY id DESC LIMIT 200`
+    );
     res.json({ ok: true, offers: rows });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Admin: Publish a new offer directly to Neon PostgreSQL
+app.post('/api/admin/offers', async (req, res) => {
+  try {
+    const {
+      title, description, category, step_type, image_url, tracking_url,
+      advertiser_bid_inr, admin_margin_pct, est_minutes, milestones
+    } = req.body || {};
+
+    if (!title) return res.status(400).json({ error: 'Task title is required' });
+
+    const marginPct = Math.min(85, Math.max(0, Number(admin_margin_pct ?? 35)));
+    const pubShareFactor = (100 - marginPct) / 100;
+
+    let cleanMilestones = [];
+    let grossBid = Number(advertiser_bid_inr || 0);
+
+    if (step_type === 'multi' && Array.isArray(milestones) && milestones.length) {
+      cleanMilestones = milestones
+        .map(m => ({
+          title: String(m.title || '').trim(),
+          bid_inr: Math.max(0, Number(m.bid_inr || m.reward || 0)),
+          reward_inr: Math.round(Math.max(0, Number(m.bid_inr || m.reward || 0)) * pubShareFactor * 100) / 100
+        }))
+        .filter(m => m.title);
+      if (cleanMilestones.length) {
+        const sumBid = cleanMilestones.reduce((s, m) => s + m.bid_inr, 0);
+        if (sumBid > 0) grossBid = sumBid;
+      }
+    }
+
+    const payoutInr = Math.round(grossBid * pubShareFactor * 100) / 100;
+
+    const { rows } = await db.query(
+      `INSERT INTO offers
+        (title, description, category, step_type, image_url, tracking_url,
+         advertiser_bid_inr, payout_inr, admin_margin_pct, est_minutes, milestones_json, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'live')
+       RETURNING *`,
+      [
+        String(title).trim(),
+        String(description || '').trim(),
+        String(category || 'Apps').trim(),
+        String(step_type || 'single').trim(),
+        String(image_url || '').trim(),
+        String(tracking_url || '').trim(),
+        grossBid,
+        payoutInr,
+        marginPct,
+        Math.max(1, Number(est_minutes || 5)),
+        JSON.stringify(cleanMilestones)
+      ]
+    );
+    res.json({ ok: true, offer: rows[0] });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// Admin: Delete an offer from Neon PostgreSQL
+app.delete('/api/admin/offers/:id', async (req, res) => {
+  try {
+    await db.query(`DELETE FROM offers WHERE id = $1`, [req.params.id]);
+    res.json({ ok: true });
   } catch (e) {
     res.status(500).json({ error: e.message });
   }
