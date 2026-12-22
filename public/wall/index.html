@@ -14,14 +14,11 @@
       --surface-soft: #F3F7F6;
       --text: #12263A;
       --muted: #64748B;
-      --border: #E7EBE8;
+      --border: #E5ECEA;
       --accent: #00D2B8;
-      --accent-bright: #00F0CE;
+      --accent-bright: #00EBD0;
       --accent-dark: #00A896;
       --accent-soft: #E5FBF7;
-      --gold: #C8B173;
-      --gold-light: #EFE2B8;
-      --gold-dark: #9B8346;
       --shadow: 0 6px 20px rgba(18, 38, 58, 0.06);
       --radius: 18px;
     }
@@ -30,10 +27,10 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #FBF8EE 0%, #F1F8F7 100%);
+      background: linear-gradient(180deg, #FBF8EE 0%, #EEF7F6 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 108px;
+      padding-bottom: 112px;
       overflow-x: hidden;
     }
 
@@ -51,12 +48,12 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(252, 249, 240, 0.92);
+      background: rgba(252, 249, 240, 0.94);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px 10px;
+      padding: 13px 16px 8px;
     }
     .tb-btn {
       width: 36px;
@@ -70,7 +67,7 @@
       justify-content: center;
       cursor: pointer;
     }
-    .tb-btn:active { background: rgba(0, 210, 184, 0.12); }
+    .tb-btn:active { background: rgba(0, 210, 184, 0.14); }
     .tb-title {
       font-size: 16px;
       font-weight: 800;
@@ -79,197 +76,99 @@
       text-transform: uppercase;
     }
 
-    /* Royal Split-Emblem RPG Header */
+    /* Real Image-Layered Royal Split-Emblem Header */
     .emblem-wrap {
-      padding: 2px 14px 14px;
+      padding: 0 10px 12px;
       display: flex;
       justify-content: center;
     }
-    .emblem-banner {
+    .emblem-stage {
       position: relative;
       width: 100%;
-      max-width: 390px;
+      max-width: 420px;
+      aspect-ratio: 3.1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 82px;
     }
-    .emblem-wing {
-      flex: 1;
-      height: 58px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #EFF7F6 100%);
-      border: 2.5px solid var(--gold);
-      box-shadow: inset 0 0 0 2px rgba(0, 210, 184, 0.25), 0 6px 14px rgba(18, 38, 58, 0.08);
+    .emblem-stage img.emblem-frame {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    .emblem-wing-overlay {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 31%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      position: relative;
-      z-index: 1;
+      text-align: center;
+      pointer-events: none;
     }
-    .emblem-wing.left {
-      border-right: none;
-      border-radius: 26px 0 0 26px;
-      padding: 0 28px 0 10px;
-      clip-path: polygon(10% 0, 100% 0, 100% 100%, 10% 100%, 0 50%);
-    }
-    .emblem-wing.right {
-      border-left: none;
-      border-radius: 0 26px 26px 0;
-      padding: 0 10px 0 28px;
-      clip-path: polygon(0 0, 90% 0, 100% 50%, 90% 100%, 0 100%);
-    }
-    .emblem-wing strong {
-      font-size: 19px;
+    .emblem-wing-overlay.left { left: 7.5%; }
+    .emblem-wing-overlay.right { right: 7.5%; }
+    .emblem-wing-overlay strong {
+      font-size: clamp(16px, 4.8vw, 22px);
       font-weight: 800;
       color: var(--text);
       line-height: 1.05;
       white-space: nowrap;
     }
-    .emblem-wing span {
-      font-size: 10.5px;
-      font-weight: 600;
+    .emblem-wing-overlay span {
+      font-size: clamp(9.5px, 2.7vw, 11.5px);
+      font-weight: 700;
       color: #486278;
       margin-top: 2px;
       white-space: nowrap;
-      max-width: 112px;
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .emblem-crest {
-      width: 78px;
-      height: 78px;
-      margin: 0 -18px;
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      filter: drop-shadow(0 8px 14px rgba(0, 168, 150, 0.28));
-    }
-    .emblem-hex {
-      width: 74px;
-      height: 74px;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      background: linear-gradient(145deg, #00A896 0%, #0E3E44 45%, #00D2B8 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .emblem-hex::before {
-      content: '';
+    .emblem-center-logo {
       position: absolute;
-      inset: 3px;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      background: linear-gradient(180deg, #062F35 0%, #0A5E62 100%);
-    }
-    .emblem-hex-border {
-      position: absolute;
-      inset: -3px;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      background: linear-gradient(135deg, #F6E9BE 0%, #C8B173 45%, #79C7BE 100%);
-      z-index: -1;
-    }
-    .emblem-inner {
-      position: relative;
-      z-index: 2;
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 16%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
-    .emblem-inner img {
+    .emblem-center-logo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-    .emblem-d10 {
-      font-size: 28px;
-      font-weight: 900;
-      color: #00F5D4;
-      text-shadow: 0 0 12px rgba(0, 245, 212, 0.7);
-      letter-spacing: -0.05em;
+      border-radius: 12px;
     }
 
     /* Main Content Padding */
     .content { padding: 0 16px 16px; }
 
-    /* Hero Treasure Chest Banner */
-    .hero-banner {
-      border-radius: 20px;
-      background: linear-gradient(120deg, #FFFFFF 0%, #E7F7F6 55%, #D3F2EF 100%);
-      border: 1.5px solid #DCEEEB;
-      box-shadow: var(--shadow);
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-      overflow: hidden;
-      position: relative;
-    }
-    .hero-banner::after {
-      content: '';
-      position: absolute;
-      right: -20px;
-      top: -20px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(0, 210, 184, 0.22) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-text { flex: 1; z-index: 2; }
-    .hero-text h2 {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 5px;
-    }
-    .hero-text p {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: #4B6578;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-    .hero-cta {
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #00C9B1 0%, #00E2C6 100%);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      padding: 9px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 5px 14px rgba(0, 210, 184, 0.35);
-    }
-    .hero-art {
-      width: 106px;
-      height: 98px;
-      flex-shrink: 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-art img {
+    /* Full Clean User Banner (NO duplicate text, NO cropped image) */
+    .hero-banner-img {
       width: 100%;
-      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #00A896 0%, #00D2B8 100%);
+      cursor: pointer;
+    }
+    .hero-banner-img img {
+      width: 100%;
+      height: auto;
+      display: block;
       object-fit: cover;
-      border-radius: 14px;
     }
 
     /* Search & Filter Row */
@@ -284,7 +183,7 @@
       height: 40px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       padding: 0 14px 0 36px;
       font-size: 12.8px;
       color: var(--text);
@@ -348,7 +247,7 @@
       box-shadow: 0 4px 12px rgba(0, 210, 184, 0.28);
     }
 
-    /* Aurora Vapor Offer Cards */
+    /* Offer Cards */
     .offer-list { display: flex; flex-direction: column; gap: 11px; }
     .offer-card {
       background: var(--surface);
@@ -394,7 +293,7 @@
       text-overflow: ellipsis;
     }
     .offer-reward {
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 800;
       color: var(--accent-dark);
       white-space: nowrap;
@@ -547,10 +446,7 @@
       background: #DCE4E6;
       border-radius: 2px;
     }
-    .tl-item {
-      position: relative;
-      margin-bottom: 10px;
-    }
+    .tl-item { position: relative; margin-bottom: 10px; }
     .tl-node {
       position: absolute;
       left: -34px;
@@ -584,20 +480,10 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(0, 210, 184, 0.14);
     }
-    .tl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .tl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .tl-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .tl-reward { font-size: 13px; font-weight: 800; color: var(--accent-dark); white-space: nowrap; }
-    .tl-prog-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 9px;
-    }
+    .tl-prog-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
     .tl-badge {
       font-size: 10px;
       font-weight: 800;
@@ -608,7 +494,7 @@
       white-space: nowrap;
     }
 
-    /* Task Rules Cards */
+    /* Clean Rule & Info Cards (NO emojis — crisp teal SVG icons) */
     .rule-card {
       background: #FFFFFF;
       border: 1px solid #EEF2F0;
@@ -626,6 +512,7 @@
       gap: 8px;
       margin-bottom: 9px;
     }
+    .rule-card h4 svg { color: var(--accent-dark); flex-shrink: 0; }
     .rule-line {
       display: flex;
       align-items: flex-start;
@@ -636,6 +523,8 @@
       line-height: 1.4;
     }
     .rule-line:last-child { margin-bottom: 0; }
+    .rule-line .rl-ic { color: var(--accent-dark); font-weight: 900; flex-shrink: 0; }
+    .rule-line .rl-ic.warn { color: #F59E0B; }
 
     .sticky-cta {
       position: fixed;
@@ -681,6 +570,7 @@
       text-decoration: none;
       color: var(--text);
     }
+    .sq-card svg { color: var(--accent-dark); }
     .sq-card h4 { font-size: 13.5px; font-weight: 800; margin: 7px 0 2px; }
     .sq-card p { font-size: 11px; color: var(--muted); }
 
@@ -715,7 +605,7 @@
     }
     .faq-item.open .faq-a { display: block; }
 
-    /* Bioluminescent Nexus Curved Bottom Nav */
+    /* REAL IMAGE-LAYERED BIOLUMINESCENT BOTTOM NAV */
     .bnav-wrap {
       position: fixed;
       bottom: 0;
@@ -723,21 +613,31 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 460px;
+      height: 102px;
       z-index: 50;
       pointer-events: none;
     }
-    .bnav {
-      position: relative;
-      height: 70px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid #E5F0EE;
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 -8px 28px rgba(0, 168, 150, 0.12);
+    .bnav-bg-img {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    .bnav-items {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 58px;
       display: grid;
-      grid-template-columns: 1fr 1fr 84px 1fr 1fr;
+      grid-template-columns: 1fr 1fr 88px 1fr 1fr;
       align-items: center;
-      padding: 4px 8px 6px;
+      padding: 0 14px;
       pointer-events: auto;
     }
     .nav-item {
@@ -748,8 +648,8 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      color: #6B8296;
-      font-size: 10.2px;
+      color: #546E7A;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -761,21 +661,25 @@
       position: relative;
     }
     .orb-btn {
-      width: 62px;
-      height: 62px;
-      border-radius: 999px;
-      border: 3px solid #FFFFFF;
-      background: radial-gradient(circle at 30% 25%, #B8FFF5 0%, #00E8CC 42%, #00A896 100%);
-      box-shadow: 0 0 22px rgba(0, 210, 184, 0.65), 0 8px 18px rgba(0, 168, 150, 0.35);
-      margin-top: -32px;
+      width: 68px;
+      height: 68px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin-top: -46px;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      color: #06383B;
       transition: transform 0.15s ease;
     }
-    .orb-btn:active { transform: scale(0.94); }
+    .orb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(0, 224, 198, 0.7));
+    }
+    .orb-btn:active { transform: scale(0.93); }
 
     /* Filter Bottom Sheet */
     .sheet-backdrop {
@@ -837,22 +741,18 @@
       </button>
     </header>
 
-    <!-- SHARED ROYAL SPLIT-EMBLEM HEADER -->
+    <!-- REAL IMAGE-LAYERED SPLIT-EMBLEM HEADER -->
     <div class="emblem-wrap" id="mainEmblem">
-      <div class="emblem-banner">
-        <div class="emblem-wing left">
+      <div class="emblem-stage">
+        <img class="emblem-frame" src="/assets/header-emblem.png" alt="Header Frame" />
+        <div class="emblem-wing-overlay left">
           <strong id="emblemCoins">0</strong>
           <span id="emblemCurrency">gold leaf coins</span>
         </div>
-        <div class="emblem-crest">
-          <div class="emblem-hex">
-            <div class="emblem-hex-border"></div>
-            <div class="emblem-inner">
-              <img src="/assets/drexi-10-logo.webp" alt="D10" onerror="this.remove();this.parentElement.innerHTML='<span class=\'emblem-d10\'>D</span>'" />
-            </div>
-          </div>
+        <div class="emblem-center-logo">
+          <img src="/assets/drexi-10-logo.webp" alt="D10" />
         </div>
-        <div class="emblem-wing right">
+        <div class="emblem-wing-overlay right">
           <strong id="emblemTasks">0/0</strong>
           <span>tasks</span>
         </div>
@@ -861,17 +761,8 @@
 
     <!-- TAB: OFFERWALL HOME -->
     <section id="tab-offerwall" class="tab-pane active content">
-      <div class="hero-banner">
-        <div class="hero-text">
-          <h2>INSTANT<br>REWARDS<br>AWAIT</h2>
-          <p>COMPLETE TASKS • EARN NOW</p>
-          <button class="hero-cta" onclick="document.getElementById('offerList').scrollIntoView({behavior:'smooth'})">
-            START EARNING →
-          </button>
-        </div>
-        <div class="hero-art">
-          <img src="/assets/instant-rewards-await.webp" alt="Rewards Chest" onerror="this.parentElement.innerHTML='<svg width=\'78\' height=\'78\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'#00A896\' stroke-width=\'1.5\'><path d=\'M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\'/><rect x=\'2\' y=\'7\' width=\'20\' height=\'5\' rx=\'1\'/><path d=\'M12 22V7\'/><path d=\'M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z\'/><path d=\'M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z\'/></svg>'" />
-        </div>
+      <div class="hero-banner-img" onclick="document.getElementById('offerList').scrollIntoView({behavior:'smooth'})">
+        <img src="/assets/instant-rewards-await.webp" alt="Instant Rewards Await" />
       </div>
 
       <div class="controls">
@@ -913,24 +804,33 @@
       <div id="progressList" class="offer-list"></div>
     </section>
 
-    <!-- TAB: PRIVACY POLICY & RULES (Replaced Rewards Section) -->
+    <!-- TAB: PRIVACY POLICY & RULES (Replaced Rewards) -->
     <section id="tab-policy" class="tab-pane content">
       <div class="rule-card">
-        <h4>🛡️ Eligibility & Offer Rules</h4>
-        <div class="rule-line"><span>✓</span><span>Offers are valid for new users and first-time installs on the current device only.</span></div>
-        <div class="rule-line"><span>✓</span><span>Complete each milestone inside the listed time window to qualify for rewards.</span></div>
-        <div class="rule-line"><span>✓</span><span>Keep app tracking enabled and launch the advertised app from D10 Offerwall.</span></div>
+        <h4>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Eligibility & Offer Rules
+        </h4>
+        <div class="rule-line"><span class="rl-ic">✓</span><span>Offers are valid for new users and first-time installs on the current device only.</span></div>
+        <div class="rule-line"><span class="rl-ic">✓</span><span>Complete each milestone inside the listed time window to qualify for rewards.</span></div>
+        <div class="rule-line"><span class="rl-ic">✓</span><span>Keep app tracking enabled and launch the advertised app from D10 Offerwall.</span></div>
       </div>
       <div class="rule-card">
-        <h4>⚠️ Anti-Fraud & Prohibited Usage</h4>
-        <div class="rule-line"><span>!</span><span>VPNs, proxies, emulators, rooted devices, and duplicate accounts are strictly blocked.</span></div>
-        <div class="rule-line"><span>!</span><span>Manipulated or automated completions lead to permanent reversal and suspension.</span></div>
+        <h4>
+          <svg width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="2.1" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Anti-Fraud & Prohibited Usage
+        </h4>
+        <div class="rule-line"><span class="rl-ic warn">!</span><span>VPNs, proxies, emulators, rooted devices, and duplicate accounts are strictly blocked.</span></div>
+        <div class="rule-line"><span class="rl-ic warn">!</span><span>Manipulated or automated completions lead to permanent reversal and suspension.</span></div>
       </div>
       <div class="rule-card">
-        <h4>🔒 Data & Privacy Policy</h4>
-        <div class="rule-line"><span>•</span><span>We only process your anonymous user ID, click token, and completion status to credit your in-app currency.</span></div>
-        <div class="rule-line"><span>•</span><span>Device integrity checks run solely to prevent fraud and protect advertiser campaigns.</span></div>
-        <div class="rule-line"><span>•</span><span>For privacy or data questions, write to <strong>drexi10studio@gmail.com</strong>.</span></div>
+        <h4>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Data & Privacy Policy
+        </h4>
+        <div class="rule-line"><span class="rl-ic">•</span><span>We only process your anonymous user ID, click token, and completion status to credit your in-app currency.</span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span>Device integrity checks run solely to prevent fraud and protect advertiser campaigns.</span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span>For privacy or data questions, write to <strong>drexi10studio@gmail.com</strong>.</span></div>
       </div>
     </section>
 
@@ -943,22 +843,22 @@
 
       <div class="support-grid">
         <a class="sq-card" href="mailto:drexi10studio@gmail.com?subject=Missing%20Coins%20Report">
-          <div style="color:var(--accent-dark);font-weight:900;font-size:18px">⚠️</div>
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <h4>Missing Coins?</h4>
           <p>Report missing rewards</p>
         </a>
         <a class="sq-card" href="mailto:drexi10studio@gmail.com?subject=D10%20Offerwall%20Support">
-          <div style="color:var(--accent-dark);font-weight:900;font-size:18px">💬</div>
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <h4>Email Support</h4>
           <p>Reply under 24 hrs</p>
         </a>
         <div class="sq-card" onclick="document.getElementById('faqList').scrollIntoView({behavior:'smooth'})">
-          <div style="color:var(--accent-dark);font-weight:900;font-size:18px">❓</div>
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .3c0 1.6-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
           <h4>Task FAQs</h4>
           <p>Common questions</p>
         </div>
         <div class="sq-card" onclick="switchTab('policy')">
-          <div style="color:var(--accent-dark);font-weight:900;font-size:18px">🛡️</div>
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <h4>Privacy & Rules</h4>
           <p>Eligibility & terms</p>
         </div>
@@ -974,16 +874,22 @@
     <!-- TAB: PROFILE / INFO -->
     <section id="tab-profile" class="tab-pane content">
       <div class="rule-card">
-        <h4>👤 Offerwall Session Info</h4>
-        <div class="rule-line"><span>•</span><span><strong>App ID:</strong> <span id="profAppId">default</span></span></div>
-        <div class="rule-line"><span>•</span><span><strong>User ID:</strong> <span id="profUserId">guest</span></span></div>
-        <div class="rule-line"><span>•</span><span><strong>Currency:</strong> <span id="profCurrency">Coins</span></span></div>
-        <div class="rule-line"><span>•</span><span><strong>Exchange Rate:</strong> <span id="profRate">1x</span></span></div>
+        <h4>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Offerwall Session Info
+        </h4>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>App ID:</strong> <span id="profAppId">default</span></span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>User ID:</strong> <span id="profUserId">guest</span></span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>Currency:</strong> <span id="profCurrency">Coins</span></span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>Exchange Rate:</strong> <span id="profRate">1x</span></span></div>
       </div>
       <div class="rule-card">
-        <h4>📊 Your Task Stats</h4>
-        <div class="rule-line"><span>•</span><span><strong>Active Tasks:</strong> <span id="profActive">0</span></span></div>
-        <div class="rule-line"><span>•</span><span><strong>Completed Tasks:</strong> <span id="profDone">0</span></span></div>
+        <h4>
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Your Task Stats
+        </h4>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>Active Tasks:</strong> <span id="profActive">0</span></span></div>
+        <div class="rule-line"><span class="rl-ic">•</span><span><strong>Completed Tasks:</strong> <span id="profDone">0</span></span></div>
       </div>
     </section>
   </div>
@@ -1000,7 +906,6 @@
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
       </header>
-
       <div id="detailContent" class="content"></div>
     </div>
     <div class="sticky-cta">
@@ -1008,9 +913,10 @@
     </div>
   </div>
 
-  <!-- BIOLUMINESCENT NEXUS BOTTOM NAVIGATION -->
+  <!-- REAL IMAGE-LAYERED BIOLUMINESCENT BOTTOM NAVIGATION -->
   <div class="bnav-wrap">
-    <nav class="bnav">
+    <img class="bnav-bg-img" src="/assets/bnav-bg.png" alt="Navigation Bar" />
+    <div class="bnav-items">
       <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
         In Progress
@@ -1021,7 +927,7 @@
       </button>
       <div class="orb-slot">
         <button class="orb-btn" onclick="switchTab('offerwall')" aria-label="Offerwall Home">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 7v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V7l-8-5z"/></svg>
+          <img src="/assets/bnav-orb.png" alt="Home" />
         </button>
       </div>
       <button class="nav-item" data-tab="support" onclick="switchTab('support')">
@@ -1032,7 +938,7 @@
         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
         Profile
       </button>
-    </nav>
+    </div>
   </div>
 
   <!-- FILTER & SORT SHEET -->
@@ -1057,7 +963,7 @@
       </div>
       <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px">
         <button class="chip" style="padding:12px" onclick="resetFilters()">Reset</button>
-        <button class="hero-cta" style="justify-content:center;padding:12px" onclick="applyFilters()">Apply</button>
+        <button class="fs-btn" style="justify-content:center;padding:12px;height:auto" onclick="applyFilters()">Apply</button>
       </div>
     </div>
   </div>
@@ -1249,7 +1155,6 @@
     }
 
     function closeDetail() { document.getElementById('detailView').classList.remove('open'); }
-
     function setDetailTab(tab) { detailTab = tab; renderDetail(); }
 
     function renderDetail() {
@@ -1263,19 +1168,15 @@
       const iconHtml = o.image_url ? `<img src="${o.image_url}" alt="${o.title}" onerror="this.remove()" />` : `<span style="font-size:22px;font-weight:900;color:#00F5D4">${o.title.slice(0, 1).toUpperCase()}</span>`;
 
       document.getElementById('detailContent').innerHTML = `
-        <div class="emblem-wrap" style="padding:2px 0 14px">
-          <div class="emblem-banner">
-            <div class="emblem-wing left">
+        <div class="emblem-wrap" style="padding:2px 0 12px">
+          <div class="emblem-stage">
+            <img class="emblem-frame" src="/assets/header-emblem.png" alt="Task Crest" />
+            <div class="emblem-wing-overlay left">
               <strong>+${toCoins(o.payout).toLocaleString('en-IN')}</strong>
               <span>${coinLabel(toCoins(o.payout)).toLowerCase()}</span>
             </div>
-            <div class="emblem-crest">
-              <div class="emblem-hex">
-                <div class="emblem-hex-border"></div>
-                <div class="emblem-inner">${iconHtml}</div>
-              </div>
-            </div>
-            <div class="emblem-wing right">
+            <div class="emblem-center-logo">${iconHtml}</div>
+            <div class="emblem-wing-overlay right">
               <strong>${doneCount}/${ms.length}</strong>
               <span>steps</span>
             </div>
@@ -1312,7 +1213,7 @@
               return `
                 <div class="tl-item">
                   <div class="tl-node ${st === 'done' ? 'done' : st === 'active' ? 'active' : ''}">
-                    ${st === 'done' ? '✓' : st === 'active' ? '' : '🔒'}
+                    ${st === 'done' ? '✓' : st === 'active' ? '' : '<svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>'}
                   </div>
                   <div class="tl-card ${st === 'active' ? 'active' : ''}">
                     <div class="tl-row">
@@ -1332,20 +1233,20 @@
           </div>
         ` : `
           <div class="rule-card">
-            <h4>📋 Eligibility & Requirements</h4>
-            <div class="rule-line"><span style="color:var(--accent-dark);font-weight:800">✓</span><span>New users only — first-time install on this device.</span></div>
-            <div class="rule-line"><span style="color:var(--accent-dark);font-weight:800">✓</span><span>Complete all milestones within the tracking window.</span></div>
-            <div class="rule-line"><span style="color:var(--accent-dark);font-weight:800">✓</span><span>Allow app tracking permission when prompted.</span></div>
+            <h4><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Eligibility & Requirements</h4>
+            <div class="rule-line"><span class="rl-ic">✓</span><span>New users only — first-time install on this device.</span></div>
+            <div class="rule-line"><span class="rl-ic">✓</span><span>Complete all milestones within the tracking window.</span></div>
+            <div class="rule-line"><span class="rl-ic">✓</span><span>Allow app tracking permission when prompted.</span></div>
           </div>
           <div class="rule-card">
-            <h4>⚠️ Strictly Prohibited</h4>
-            <div class="rule-line"><span style="color:#F59E0B;font-weight:800">!</span><span>No VPN, proxy, or emulator usage.</span></div>
-            <div class="rule-line"><span style="color:#F59E0B;font-weight:800">!</span><span>No duplicate accounts or multiple devices.</span></div>
+            <h4><svg width="17" height="17" fill="none" stroke="#F59E0B" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Strictly Prohibited</h4>
+            <div class="rule-line"><span class="rl-ic warn">!</span><span>No VPN, proxy, or emulator usage.</span></div>
+            <div class="rule-line"><span class="rl-ic warn">!</span><span>No duplicate accounts or multiple devices.</span></div>
           </div>
           <div class="rule-card">
-            <h4>ℹ️ Reward Verification</h4>
-            <div class="rule-line"><span>•</span><span>Coins are credited automatically after each verified milestone.</span></div>
-            <div class="rule-line"><span>•</span><span>Allow up to 24 hrs for final tracking confirmation.</span></div>
+            <h4><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Reward Verification</h4>
+            <div class="rule-line"><span class="rl-ic">•</span><span>Coins are credited automatically after each verified milestone.</span></div>
+            <div class="rule-line"><span class="rl-ic">•</span><span>Allow up to 24 hrs for final tracking confirmation.</span></div>
           </div>
         `}
       `;
