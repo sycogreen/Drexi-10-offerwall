@@ -837,23 +837,46 @@
       const v = val.trim();
       if (/^#[0-9A-Fa-f]{6}$/.test(v)) pickThemeColor(v, null);
     }
-    function saveEditApp() {
+    async function saveEditApp() {
       if (!activeApp) return;
       activeApp.name = document.getElementById('eaName').value.trim() || activeApp.name;
       activeApp.pkg = document.getElementById('eaPkg').value.trim();
       activeApp.plat = (document.querySelector('#eaPlatPills .pill.active') || {}).dataset?.v || 'Android';
       activeApp.testMode = (document.querySelector('#eaTestModePills .pill.active') || {}).dataset?.v || 'inactive';
       activeApp.secHash = document.getElementById('eaHash').value;
-      activeApp.curSingle = document.getElementById('eaCurSingle').value.trim();
-      activeApp.curPlural = document.getElementById('eaCurPlural').value.trim();
-      activeApp.factor = Number(document.getElementById('eaFactor').value || 100);
+      activeApp.curSingle = document.getElementById('eaCurSingle').value.trim() || 'Coin';
+      activeApp.curPlural = document.getElementById('eaCurPlural').value.trim() || 'Coins';
+      activeApp.factor = Math.max(0.01, Number(document.getElementById('eaFactor').value || 1));
       activeApp.pbUrl = document.getElementById('eaPbUrl').value.trim();
-      activeApp.color = document.getElementById('eaColor').value;
+      activeApp.color = document.getElementById('eaColor').value || '#00D2B8';
       activeApp.redirect = document.getElementById('eaRedirect').value.trim();
       localStorage.setItem('drexi_dev_apps', JSON.stringify(apps));
       loadProfile();
       renderApps();
-      showToast('App settings saved!');
+
+      try {
+        const res = await fetch('/api/developer/app-settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            app_id: activeApp.id,
+            app_name: activeApp.name,
+            currency_singular: activeApp.curSingle,
+            currency_plural: activeApp.curPlural,
+            exchange_rate: activeApp.factor,
+            postback_url: activeApp.pbUrl,
+            theme_color: activeApp.color
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          showToast('App settings saved to database!');
+        } else {
+          showToast('Saved locally (DB sync failed: ' + (data.error || 'Error') + ')');
+        }
+      } catch (e) {
+        showToast('Saved locally (Network error syncing to DB)');
+      }
     }
     function saveProfile() {
       const prof = {
