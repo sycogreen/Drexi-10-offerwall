@@ -778,8 +778,8 @@
     <section id="tab-progress" class="tab-pane content">
       <div class="summary-grid">
         <div class="stat-card"><small>Active</small><strong id="statActive">0 Tasks</strong></div>
-        <div class="stat-card"><small>Pending</small><strong id="statPending">₹0</strong></div>
-        <div class="stat-card"><small>Earned</small><strong id="statEarned">₹0</strong></div>
+        <div class="stat-card"><small>Pending</small><strong id="statPending">0 Coins</strong></div>
+        <div class="stat-card"><small>Earned</small><strong id="statEarned">0 Coins</strong></div>
       </div>
 
       <div class="seg-toggle">
@@ -908,6 +908,44 @@
     let progMode = 'active';
     let allOffers = [];
     let selectedOffer = null;
+    let appConfig = {
+      app_id: new URLSearchParams(location.search).get('app') || '',
+      currency_singular: 'Coin',
+      currency_plural: 'Coins',
+      exchange_rate: 1
+    };
+
+    function toCoins(inr) {
+      return Math.round(Number(inr || 0) * Number(appConfig.exchange_rate || 1));
+    }
+    function coinLabel(count) {
+      return Math.abs(Number(count)) === 1 ? (appConfig.currency_singular || 'Coin') : (appConfig.currency_plural || 'Coins');
+    }
+    function fmtCoins(inr, withPlus = false) {
+      const c = toCoins(inr);
+      return `${withPlus ? '+' : ''}${c.toLocaleString('en-IN')} ${coinLabel(c)}`;
+    }
+    function fmtRawCoins(c, withPlus = false) {
+      const n = Math.round(Number(c || 0));
+      return `${withPlus ? '+' : ''}${n.toLocaleString('en-IN')} ${coinLabel(n)}`;
+    }
+
+    async function loadAppConfig() {
+      if (!appConfig.app_id) return;
+      try {
+        const res = await fetch('/api/wall/config?app=' + encodeURIComponent(appConfig.app_id));
+        if (res.ok) {
+          const data = await res.json();
+          if (data.config) {
+            appConfig = {
+              ...appConfig,
+              ...data.config,
+              exchange_rate: Number(data.config.exchange_rate || 1)
+            };
+          }
+        }
+      } catch (e) {}
+    }
 
     const palette = ['#00B4D8', '#00A896', '#6366F1', '#F59E0B', '#EC4899', '#10B981'];
 
@@ -1048,7 +1086,7 @@
             <div class="offer-badges">
               <span class="badge">${o.category || 'Apps'}</span>
               <span class="badge">${o.estMinutes ? o.estMinutes + ' min' : 'Quick'}</span>
-              <span class="badge badge-reward">+₹${Number(o.payout).toFixed(0)}</span>
+              <span class="badge badge-reward">${fmtCoins(o.payout, true)}</span>
             </div>
           </div>
           <button class="earn-btn" onclick="event.stopPropagation();openDetail('${o.id}')">EARN</button>
@@ -1078,8 +1116,8 @@
             <span class="badge">${o.estMinutes ? o.estMinutes + ' mins est.' : '7 Days Limit'}</span>
           </div>
           <div class="detail-reward-col">
-            <span class="detail-reward-pill">+₹${Number(o.payout).toFixed(0)}</span>
-            <span style="font-size:11.5px;font-weight:700;color:var(--accent-dark)">₹${Number(o.payout).toFixed(2)}</span>
+            <span class="detail-reward-pill">${fmtCoins(o.payout, true)}</span>
+            <span style="font-size:11.5px;font-weight:700;color:var(--accent-dark)">${toCoins(o.payout).toLocaleString('en-IN')} ${coinLabel(toCoins(o.payout))}</span>
           </div>
         </div>
 
@@ -1096,8 +1134,8 @@
             <span>${pct}%</span>
           </div>
           <div class="tracking-money">
-            <span class="earned">₹${earned.toFixed(2)} Earned</span>
-            <span class="rem">₹${remaining.toFixed(2)} Remaining</span>
+            <span class="earned">${fmtCoins(earned)} Earned</span>
+            <span class="rem">${fmtCoins(remaining)} Remaining</span>
           </div>
         </div>
 
@@ -1113,7 +1151,7 @@
                   </span>
                   <div class="ms-body">
                     <div class="ms-title">${m.title}</div>
-                    <div class="ms-sub ${st === 'done' ? 'done-txt' : ''}">+₹${m.reward} ${st === 'done' ? '• Credited' : ''}</div>
+                    <div class="ms-sub ${st === 'done' ? 'done-txt' : ''}">${fmtCoins(m.reward, true)} ${st === 'done' ? '• Credited' : ''}</div>
                     ${st === 'active' ? '<div class="bar-track" style="width:120px;margin-top:6px"><div class="bar-fill" style="width:45%"></div></div>' : ''}
                   </div>
                   <div class="ms-right">
@@ -1145,8 +1183,8 @@
       `;
 
       document.getElementById('detailActionBtn').textContent = tracked
-        ? `CONTINUE TASK & EARN ₹${remaining.toFixed(0)} →`
-        : `START TASK & EARN ₹${Number(o.payout).toFixed(0)} →`;
+        ? `CONTINUE TASK & EARN ${fmtCoins(remaining)} →`
+        : `START TASK & EARN ${fmtCoins(o.payout)} →`;
 
       document.getElementById('detailView').classList.add('open');
       document.getElementById('detailView').scrollTop = 0;
@@ -1156,7 +1194,7 @@
 
     function shareCurrentOffer() {
       if (!selectedOffer) return;
-      const text = `Check out "${selectedOffer.title}" and earn ₹${Number(selectedOffer.payout).toFixed(0)} on Drexi 10 Offerwall!`;
+      const text = `Check out "${selectedOffer.title}" and earn ${fmtCoins(selectedOffer.payout)} on Drexi 10 Offerwall!`;
       if (navigator.share) navigator.share({ title: selectedOffer.title, text, url: location.href }).catch(() => {});
       else navigator.clipboard?.writeText(text);
     }
@@ -1183,8 +1221,8 @@
       const earnedAmt = done.reduce((s, x) => s + Number(x.payout || 0), 0);
 
       document.getElementById('statActive').textContent = `${active.length} Task${active.length === 1 ? '' : 's'}`;
-      document.getElementById('statPending').textContent = `₹${pendingAmt.toFixed(0)}`;
-      document.getElementById('statEarned').textContent = `₹${earnedAmt.toFixed(0)}`;
+      document.getElementById('statPending').textContent = fmtCoins(pendingAmt);
+      document.getElementById('statEarned').textContent = fmtCoins(earnedAmt);
 
       const view = progMode === 'active' ? active : done;
       const box = document.getElementById('progressList');
@@ -1204,7 +1242,7 @@
           </div>
           <div class="bar-track"><div class="bar-fill" style="width:${o.status === 'completed' ? '100' : '35'}%"></div></div>
           <div class="progress-foot">
-            <span class="badge badge-reward">+₹${Number(o.payout).toFixed(0)}</span>
+            <span class="badge badge-reward">${fmtCoins(o.payout, true)}</span>
             <button class="earn-btn" onclick="openDetail('${o.id}')">Continue</button>
           </div>
         </div>
@@ -1261,7 +1299,7 @@
       renderFaqs();
     }
 
-    loadOffers();
+    (async () => { await loadAppConfig(); await loadOffers(); })();
   </script>
 </body>
 </html>
