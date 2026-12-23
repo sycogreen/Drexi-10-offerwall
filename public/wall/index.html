@@ -135,12 +135,12 @@
     }
     .emblem-center-logo {
       position: absolute;
-      left: 50%;
+      left: 50.4%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 16%;
+      width: 13.8%;
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -306,7 +306,7 @@
     }
     .offer-sub {
       font-size: 11.8px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin: 2px 0 6px;
       white-space: nowrap;
@@ -423,7 +423,7 @@
     }
     .prof-sub {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin: 2px 0 6px;
     }
@@ -651,7 +651,7 @@
       display: none;
       padding: 0 14px 13px;
       font-size: 12.2px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       line-height: 1.5;
     }
@@ -861,7 +861,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: -6px;
       width: 100%;
       height: auto;
       display: block;
@@ -889,7 +889,7 @@
       justify-content: center;
       gap: 3px;
       color: #546E7A;
-      font-size: 9.8px;
+      font-size: 10.2px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -901,7 +901,7 @@
       border: none;
       background: transparent;
       padding: 0;
-      margin-top: -38px;
+      margin-top: -44px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -970,7 +970,10 @@
       <button class="tb-btn" onclick="switchTab('policy')" aria-label="Menu">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
-      <div class="tb-title" id="topPageTitle">DREXI 10 OFFERWALL</div>
+      <div class="tb-title" id="topPageTitle" style="display:flex;align-items:center;justify-content:center;">
+        <img id="topBrandLogo" src="/assets/drexi10-brand-logo.png" alt="Drexi 10 Offerwall" style="height:26px;width:auto;max-width:190px;object-fit:contain;" onerror="this.style.display='none';document.getElementById('topPageTitleText').style.display='inline';" />
+        <span id="topPageTitleText" style="display:none;">DREXI 10 OFFERWALL</span>
+      </div>
       <button class="tb-btn" onclick="switchTab('support')" aria-label="Help">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 .3c0 1.6-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>
       </button>
@@ -1012,10 +1015,22 @@
       </div>
 
       <div class="pills" id="categoryPills">
-        <button class="pill active" data-cat="All" onclick="setCat('All', this)">All Tasks</button>
-        <button class="pill" data-cat="Apps" onclick="setCat('Apps', this)">Apps</button>
-        <button class="pill" data-cat="Games" onclick="setCat('Games', this)">Games</button>
-        <button class="pill" data-cat="Hot" onclick="setCat('Hot', this)">Hot Offers</button>
+        <button class="pill active" data-cat="All" onclick="setCat('All', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor"/></svg>
+          All Tasks
+        </button>
+        <button class="pill" data-cat="Apps" onclick="setCat('Apps', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          Apps
+        </button>
+        <button class="pill" data-cat="Games" onclick="setCat('Games', this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
+          Games
+        </button>
+        <button class="pill" data-cat="Hot" onclick="setCat('Hot', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>
+          Hot Offers
+        </button>
       </div>
 
       <div id="offerList" class="offer-list"></div>
@@ -1030,7 +1045,7 @@
         </div>
       </div>
 
-      <div class="pills" id="progFilterPills" style="justify-content:center">
+      <div class="pills" id="progFilterPills" style="justify-content:flex-start">
         <button class="pill active" data-pm="active" onclick="setProgMode('active', this)">Active (0)</button>
         <button class="pill" data-pm="done" onclick="setProgMode('done', this)">Completed (0)</button>
         <button class="pill" data-pm="expired" onclick="setProgMode('expired', this)">Expired (0)</button>
@@ -1078,12 +1093,12 @@
 
       <div class="support-grid">
         <a class="sq-card" href="mailto:drexi10studio@gmail.com?subject=Missing%20Coins%20Report">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM13 17h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>
           <h4>Missing Coins?</h4>
           <p>Report missing rewards</p>
         </a>
         <a class="sq-card" href="mailto:drexi10studio@gmail.com?subject=Drexi%2010%20Support">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-11 9H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg>
           <h4>Live Chat</h4>
           <p>Email reply in 24 hrs</p>
         </a>
@@ -1230,11 +1245,11 @@
     <img class="bnav-bg-img" src="/assets/bnav-bg.png" alt="Navigation Bar" />
     <div class="bnav-items">
       <button class="nav-item" data-tab="progress" onclick="switchTab('progress')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
         In Progress
       </button>
       <button class="nav-item" data-tab="policy" onclick="switchTab('policy')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
         Privacy
       </button>
       <div class="orb-slot">
@@ -1243,11 +1258,11 @@
         </button>
       </div>
       <button class="nav-item" data-tab="support" onclick="switchTab('support')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h4c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg>
         Support
       </button>
       <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
         Profile
       </button>
     </div>
@@ -1376,7 +1391,18 @@
         support: 'SUPPORT',
         profile: 'PROFILE'
       };
-      document.getElementById('topPageTitle').textContent = titles[tab] || 'DREXI 10 OFFERWALL';
+      const brandLogo = document.getElementById('topBrandLogo');
+      const titleTxt = document.getElementById('topPageTitleText');
+      if (tab === 'offerwall' && brandLogo && brandLogo.complete && brandLogo.naturalWidth > 0) {
+        brandLogo.style.display = 'block';
+        titleTxt.style.display = 'none';
+      } else {
+        if (brandLogo) brandLogo.style.display = 'none';
+        if (titleTxt) {
+          titleTxt.style.display = 'inline';
+          titleTxt.textContent = titles[tab] || 'DREXI 10 OFFERWALL';
+        }
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
