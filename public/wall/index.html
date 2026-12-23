@@ -861,7 +861,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -6px;
+      bottom: -10px;
       width: 100%;
       height: auto;
       display: block;
@@ -901,7 +901,7 @@
       border: none;
       background: transparent;
       padding: 0;
-      margin-top: -44px;
+      margin-top: -58px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1102,7 +1102,7 @@
           <h4>Live Chat</h4>
           <p>Email reply in 24 hrs</p>
         </a>
-        <div class="sq-card" onclick="document.getElementById('faqList').scrollIntoView({behavior:'smooth'})">
+        <div class="sq-card" onclick="toggleFaqSection()">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 16h-2v-2h2zm2.07-7.75-.9.92A3.4 3.4 0 0 0 13 14h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A2 2 0 0 0 12 6a2 2 0 0 0-2 2H8a4 4 0 0 1 8 0 3.18 3.18 0 0 1-.93 2.25z"/></svg>
           <h4>Task FAQs</h4>
           <p>Common questions</p>
@@ -1125,10 +1125,13 @@
         CREATE NEW TICKET
       </a>
 
-      <div class="sec-head-row">
-        <h3>Frequently Asked Questions</h3>
+      <div id="faqSectionWrap" style="display:none;margin-top:6px">
+        <div class="sec-head-row" style="justify-content:space-between">
+          <h3>Task FAQs</h3>
+          <button type="button" class="tb-btn" style="font-size:12px;font-weight:800;width:auto;padding:0 8px" onclick="document.getElementById('faqSectionWrap').style.display='none'">Close ✕</button>
+        </div>
+        <div id="faqList"></div>
       </div>
-      <div id="faqList"></div>
     </section>
 
     <!-- TAB: PROFILE (PIXEL-MATCHED TO MOCKUP) -->
@@ -1324,8 +1327,28 @@
       return `${plus ? '+' : ''}${c.toLocaleString('en-IN')} ${coinLabel(c)}`;
     }
 
-    function getTracked() { try { return JSON.parse(localStorage.getItem('drexi_tracked') || '[]'); } catch { return []; } }
+    function getTracked() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('drexi_tracked') || '[]');
+        if (!Array.isArray(raw)) return [];
+        // Keep only tasks that are either completed OR currently live in allOffers
+        const liveIds = new Set(allOffers.map(o => String(o.id)));
+        const cleaned = raw.filter(x => x.status === 'completed' || (allOffers.length > 0 && liveIds.has(String(x.id))));
+        if (cleaned.length !== raw.length) {
+          localStorage.setItem('drexi_tracked', JSON.stringify(cleaned));
+        }
+        return cleaned;
+      } catch { return []; }
+    }
     function saveTracked(list) { localStorage.setItem('drexi_tracked', JSON.stringify(list)); }
+
+    function toggleFaqSection() {
+      const wrap = document.getElementById('faqSectionWrap');
+      if (!wrap) return;
+      const show = wrap.style.display === 'none';
+      wrap.style.display = show ? 'block' : 'none';
+      if (show) wrap.scrollIntoView({ behavior: 'smooth' });
+    }
 
     function toggleSessionDetails() {
       const el = document.getElementById('sessionInfoDrawer');
