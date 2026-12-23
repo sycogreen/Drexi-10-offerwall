@@ -448,6 +448,7 @@ app.get('/api/wall/config', async (req, res) => {
 app.get('/wall', (req, res) => res.sendFile(path.join(__dirname, 'public/wall/index.html')));
 app.get('/developer', (req, res) => res.sendFile(path.join(__dirname, 'public/developer/index.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(__dirname, 'public/admin/index.html')));
+app.get('/advertiser', (req, res) => res.sendFile(path.join(__dirname, 'public/advertiser/index.html')));
 
 app.listen(PORT, () => {
   console.log(`Drexi 10 Offerwall server running on port ${PORT}`);
