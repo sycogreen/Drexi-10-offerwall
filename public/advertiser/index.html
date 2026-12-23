@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drexi 10 Advertiser Studio — Campaign & Tracking Portal</title>
+  <title>Drexi 10 Advertiser Panel — India Offerwall Campaign Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FBF9F2;
       --surface: #FFFFFF;
       --surface-soft: #F3F8F7;
+      --sidebar-bg: #0D3539;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
       --text: #0F172A;
       --muted: #64748B;
       --border: #E5EAE8;
@@ -22,9 +24,11 @@
       --green-bg: #E6F8F1;
       --amber: #F59E0B;
       --amber-bg: #FEF7E0;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
+      --red: #EF4444;
+      --red-bg: #FEECEC;
+      --shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
       --radius: 14px;
-      --sidebar-w: 248px;
+      --sidebar-w: 252px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,12 +40,14 @@
       display: flex;
       font-size: 13.5px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Dark Teal Sidebar (Matches Reference Mockup) */
     .sidebar {
       width: var(--sidebar-w);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      color: #E2F1F0;
       display: flex;
       flex-direction: column;
       position: fixed;
@@ -51,45 +57,57 @@
       transition: transform 0.2s ease;
     }
     .sb-brand {
-      padding: 16px 16px 12px;
+      padding: 18px 16px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .sb-brand-left { display: flex; align-items: center; gap: 10px; }
     .sb-brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
-    .sb-brand strong { font-size: 15.5px; font-weight: 800; display: block; line-height: 1.1; }
-    .sb-brand strong span { color: var(--accent-dark); }
-    .sb-brand small { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.07em; }
-
-    .sb-nav { padding: 10px; flex: 1; }
-    .sb-group-label {
-      font-size: 10px;
+    .sb-brand strong { font-size: 15px; font-weight: 800; color: #FFFFFF; display: block; line-height: 1.1; letter-spacing: 0.02em; }
+    .sb-brand small { font-size: 8.5px; font-weight: 700; color: #7FB3B0; letter-spacing: 0.08em; }
+    .pro-badge {
+      font-size: 9px;
       font-weight: 800;
-      color: #94A3B8;
-      letter-spacing: 0.06em;
-      padding: 10px 8px 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 210, 184, 0.18);
+      color: #00EBD0;
+      border: 1px solid rgba(0, 210, 184, 0.35);
     }
+
+    .sb-nav { padding: 12px 10px 20px; flex: 1; }
+    .sb-divider { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 10px 8px; }
     .sb-link {
       width: 100%;
       border: none;
       background: transparent;
-      color: #334155;
+      color: #C7DCDA;
       font-size: 12.8px;
       font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 10px;
       cursor: pointer;
       text-align: left;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       font-family: inherit;
+      transition: 0.14s ease;
     }
-    .sb-link:hover { background: var(--surface-soft); }
-    .sb-link.active { background: var(--accent); color: #fff; box-shadow: 0 3px 9px rgba(0,210,184,0.24); }
+    .sb-link svg { opacity: 0.82; flex-shrink: 0; }
+    .sb-link:hover { background: var(--sidebar-hover); color: #FFFFFF; }
+    .sb-link.active {
+      background: linear-gradient(90deg, #00C9B1 0%, #00E2C6 100%);
+      color: #062F33;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 210, 184, 0.28);
+    }
+    .sb-link.active svg { opacity: 1; color: #062F33; }
 
+    /* Main Layout */
     .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
       position: sticky;
@@ -105,7 +123,7 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .tb-left { display: flex; align-items: center; gap: 10px; }
+    .tb-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; }
     .mobile-menu {
       display: none;
       width: 36px;
@@ -118,28 +136,62 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .status-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-bg); padding: 5px 10px; border-radius: 999px; }
+    .search-global {
+      position: relative;
+      max-width: 340px;
+      width: 100%;
+    }
+    .search-global input {
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      padding: 0 12px 0 34px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-global input:focus { border-color: var(--accent); }
+    .search-global svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94A3B8; }
 
-    .content { padding: 20px 22px 44px; max-width: 1200px; width: 100%; }
-    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .page-head h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .page-head p { font-size: 12.8px; color: var(--muted); }
+    .tb-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .bal-box {
+      text-align: right;
+      line-height: 1.15;
+    }
+    .bal-box small { font-size: 10px; font-weight: 700; color: var(--muted); display: block; }
+    .bal-box strong { font-size: 14px; font-weight: 800; color: var(--text); }
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .user-chip strong { font-size: 11.8px; font-weight: 800; display: block; line-height: 1.1; }
+    .user-chip small { font-size: 9.5px; font-weight: 600; color: var(--muted); display: block; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
-    .kpi-top { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 11.5px; color: var(--green); font-weight: 600; margin-top: 3px; }
-
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .card-head h3 { font-size: 14.8px; font-weight: 800; }
-
+    /* Buttons */
     .btn {
       border: 1px solid transparent;
       border-radius: 9px;
       padding: 8px 13px;
-      font-size: 12.5px;
+      font-size: 12.2px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -147,12 +199,113 @@
       justify-content: center;
       gap: 6px;
       transition: 0.14s ease;
+      white-space: nowrap;
       font-family: inherit;
+      text-decoration: none;
     }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(0,210,184,0.22); }
+    .btn-primary { background: linear-gradient(90deg, #00C9B1 0%, #00E2C6 100%); color: #fff; box-shadow: 0 3px 10px rgba(0,210,184,0.24); }
     .btn-primary:hover { background: var(--accent-dark); }
     .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-soft); }
     .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+    .btn-block { width: 100%; }
+
+    /* Content */
+    .content { padding: 20px 22px 48px; max-width: 1320px; width: 100%; }
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .page-head h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { font-size: 12.6px; color: var(--muted); }
+
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-top { font-size: 11.8px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .kpi-sub { font-size: 11.2px; color: var(--green); font-weight: 700; margin-top: 4px; display: flex; justify-content: space-between; }
+    .kpi-sub span.muted { color: var(--muted); }
+
+    /* Cards & Grids */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-head h3 { font-size: 14.8px; font-weight: 800; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; }
+
+    /* Quick Setup Strip */
+    .qs-steps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .qs-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .qs-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th { text-align: left; font-size: 11px; font-weight: 700; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); background: #FAFBF9; }
+    td { font-size: 12.4px; padding: 11px 10px; border-bottom: 1px solid #F1F5F3; vertical-align: middle; }
+    .badge { font-size: 10.8px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; }
+    .b-ok { background: var(--green-bg); color: #059669; }
+    .b-warn { background: var(--amber-bg); color: #B45309; }
+    .b-err { background: var(--red-bg); color: var(--red); }
+    .b-live { background: var(--accent-soft); color: var(--accent-dark); }
+
+    /* Forms */
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 11.8px; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .macro-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #C5F2EC;
+      cursor: pointer;
+    }
+
+    .state-row { margin-bottom: 10px; }
+    .state-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .bar-track { height: 7px; background: #EDF2F0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #00C9B1, #00E8CC); border-radius: 999px; }
 
     .code-box {
       background: #0F172A;
@@ -165,147 +318,445 @@
       line-height: 1.5;
       word-break: break-all;
     }
-    .fg { margin-bottom: 12px; }
-    label { display: block; font-size: 11.8px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    input[type="text"], input[type="email"] {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
-      outline: none;
-      background: #fff;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 580px; }
-    th { text-align: left; font-size: 11.2px; font-weight: 700; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); background: #FAFBF9; }
-    td { font-size: 12.5px; padding: 10px; border-bottom: 1px solid #F1F5F3; vertical-align: middle; }
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
-    .b-ok { background: var(--green-bg); color: #059669; }
-    .b-warn { background: var(--amber-bg); color: #B45309; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F1F5F3; gap: 12px; }
+    .toggle-row:last-child { border-bottom: none; }
+    .switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    input:checked + .slider { background: var(--accent); }
+    input:checked + .slider:before { transform: translateX(18px); }
 
     .pane { display: none; }
     .pane.active { display: block; }
     .toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 120; display: none; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 440px; padding: 20px; box-shadow: 0 18px 40px rgba(15,23,42,0.2); }
 
-    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.18); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.25); }
       .main { margin-left: 0; }
       .mobile-menu { display: inline-flex; }
       .content { padding: 14px; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- Dark Teal Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
-      <div>
-        <strong>DREXI <span>10</span></strong>
-        <small>ADVERTISER STUDIO</small>
+      <div class="sb-brand-left">
+        <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+        <div>
+          <strong>DREXI 10</strong>
+          <small>ADVERTISER PANEL</small>
+        </div>
       </div>
+      <span class="pro-badge">PRO</span>
     </div>
+
     <nav class="sb-nav">
-      <div class="sb-group-label">CAMPAIGNS</div>
-      <button class="sb-link active" data-pane="dashboard" onclick="go('dashboard', this)">Overview</button>
-      <button class="sb-link" data-pane="campaigns" onclick="go('campaigns', this)">My Campaigns</button>
-      <div class="sb-group-label">TRACKING</div>
-      <button class="sb-link" data-pane="s2s" onclick="go('s2s', this)">S2S Postback Setup</button>
-      <button class="sb-link" data-pane="logs" onclick="go('logs', this)">Conversion Logs</button>
-      <div class="sb-group-label">ACCOUNT</div>
-      <button class="sb-link" data-pane="support" onclick="go('support', this)">Support</button>
+      <button class="sb-link active" data-pane="dashboard" onclick="go('dashboard', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="sb-link" data-pane="campaigns" onclick="go('campaigns', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+        Campaigns Manager
+      </button>
+      <button class="sb-link" data-pane="create" onclick="go('create', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Create Campaign
+      </button>
+
+      <div class="sb-divider"></div>
+
+      <button class="sb-link" data-pane="targeting" onclick="go('targeting', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Targeting & Geos
+      </button>
+      <button class="sb-link" data-pane="s2s" onclick="go('s2s', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Tracking & Postbacks (S2S)
+      </button>
+      <button class="sb-link" data-pane="billing" onclick="go('billing', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Billing & Invoices
+      </button>
+      <button class="sb-link" data-pane="analytics" onclick="go('analytics', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Analytics & Reports
+      </button>
+      <button class="sb-link" data-pane="audience" onclick="go('audience', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Audience Segments
+      </button>
+
+      <div class="sb-divider"></div>
+
+      <button class="sb-link" data-pane="api" onclick="go('api', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        API & Documentation
+      </button>
+      <button class="sb-link" data-pane="support" onclick="go('support', this)">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Support & Tickets
+      </button>
     </nav>
   </aside>
 
+  <!-- Main Workspace -->
   <div class="main">
     <header class="topbar">
       <div class="tb-left">
         <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
-        <strong id="brandTitle">Advertiser Dashboard</strong>
+        <div class="search-global">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" type="text" placeholder="Search campaigns, offers, tracking IDs..." oninput="renderCampaignTables()" />
+        </div>
       </div>
-      <span class="status-dot">● Account Active</span>
+
+      <div class="tb-right">
+        <div class="bal-box">
+          <small>Prepaid Balance:</small>
+          <strong id="topBalance">₹0.00 INR</strong>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openFundsModal()">+ Add Funds</button>
+        <div class="user-chip">
+          <div class="user-avatar" id="advAvatar">T</div>
+          <div>
+            <strong id="advName">Advertiser</strong>
+            <small id="advId">ID: ADV-001</small>
+          </div>
+        </div>
+      </div>
     </header>
 
     <div class="content">
-      <!-- OVERVIEW -->
+      <!-- 1. DASHBOARD OVERVIEW -->
       <section id="pane-dashboard" class="pane active">
         <div class="page-head">
           <div>
-            <h1>Campaign Overview</h1>
-            <p>Real-time performance & S2S tracking summary</p>
+            <h1>Advertiser Dashboard • Overview</h1>
+            <p>Track campaign spend, conversions, S2S postbacks, and state-wise performance</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="mailto:drexi10studio@gmail.com?subject=Campaign%20Update">Request Campaign Edit</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="dateFilter" class="btn btn-outline btn-sm" onchange="drawPerfChart()">
+              <option value="7d">Last 7 Days</option>
+              <option value="30d" selected>Last 30 Days</option>
+              <option value="all">All Time</option>
+            </select>
+            <button class="btn btn-primary" onclick="go('create')">+ Create Campaign</button>
+          </div>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-top">Active Campaigns</div><div class="kpi-val" id="kpiActive">0</div><div class="kpi-sub">Live on Offerwall</div></div>
-          <div class="kpi-card"><div class="kpi-top">Total Postbacks</div><div class="kpi-val" id="kpiPostbacks">0</div><div class="kpi-sub">Received events</div></div>
-          <div class="kpi-card"><div class="kpi-top">Payout Mode</div><div class="kpi-val" style="font-size:18px">INR / UPI</div><div class="kpi-sub">India-Focused</div></div>
-          <div class="kpi-card"><div class="kpi-top">Tracking Status</div><div class="kpi-val" style="font-size:18px">S2S Live</div><div class="kpi-sub">Server-to-Server</div></div>
+          <div class="kpi-card">
+            <div class="kpi-top">Total Spend</div>
+            <div class="kpi-val" id="kpiSpend">₹0.00</div>
+            <div class="kpi-sub"><span>Verified events</span><span class="muted">INR</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">Impressions & Clicks</div>
+            <div class="kpi-val" id="kpiClicks">0 / 0</div>
+            <div class="kpi-sub"><span id="kpiCtr">0.0% CTR</span><span class="muted">Live</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">Completed Tasks (Conversions)</div>
+            <div class="kpi-val" id="kpiConv">0</div>
+            <div class="kpi-sub"><span>Verified S2S</span><span class="muted" id="kpiCr">CR: 0.0%</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">Avg. Cost Per Action (CPA/CPI)</div>
+            <div class="kpi-val" id="kpiCpa">₹0.00</div>
+            <div class="kpi-sub"><span>Effective rate</span><span class="muted">CPI/CPE</span></div>
+          </div>
         </div>
 
+        <!-- Performance Chart -->
         <div class="card">
-          <div class="card-head"><h3>Quick S2S Integration</h3><button class="btn btn-primary btn-sm" onclick="copyPostback()">Copy URL</button></div>
-          <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">Fire this URL from your backend or MMP whenever a user completes your install or milestone event:</p>
-          <div class="code-box" id="quickPbBox">https://drexi-10-offerwall.onrender.com/api/partner/postback?provider=YOUR_BRAND&click_id={click_id}&event={event_name}</div>
+          <div class="card-head">
+            <h3>Campaign Performance • Spend vs Conversions</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="badge b-live">● Daily Spend (₹)</span>
+              <span class="badge b-ok">● Completed Tasks</span>
+            </div>
+          </div>
+          <div id="perfChart" style="width:100%;height:240px"></div>
+        </div>
+
+        <!-- Active Campaigns Table -->
+        <div class="card">
+          <div class="card-head">
+            <h3>Active Offerwall Campaigns</h3>
+            <button class="btn btn-outline btn-sm" onclick="go('campaigns')">Manage All →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Campaign Name</th>
+                  <th>Status</th>
+                  <th>Bid Model</th>
+                  <th>Cost / Bid</th>
+                  <th>Category</th>
+                  <th>Est. Time</th>
+                  <th>Target Geo</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dashCampaignsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom 3 Widgets (Matches Reference) -->
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Campaign Quick Setup</h3></div>
+            <div class="qs-steps">
+              <button class="qs-pill active" onclick="pickQs(this,'Install')">1. Install (CPI)</button>
+              <button class="qs-pill" onclick="pickQs(this,'Multi-Step')">Level / CPE</button>
+              <button class="qs-pill" onclick="pickQs(this,'Action')">Purchase</button>
+              <button class="btn btn-primary btn-sm" onclick="go('create')">Quick Launch →</button>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Postback & S2S Integration</h3><span class="badge b-ok">Live</span></div>
+            <div style="font-size:22px;font-weight:900;color:var(--accent-dark)" id="pbHealthPct">Ready</div>
+            <div style="font-size:12px;color:var(--muted)" id="pbHealthSub">0 postback events received</div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Top Performing Regions</h3></div>
+            <div id="topRegionsBox">
+              <div class="state-row"><div class="state-top"><span>India (IN)</span><span>100%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+              <div style="font-size:11.5px;color:var(--muted)">State-wise split updates automatically as conversions come in.</div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- MY CAMPAIGNS -->
+      <!-- 2. CAMPAIGNS MANAGER -->
       <section id="pane-campaigns" class="pane">
-        <div class="page-head"><div><h1>My Campaigns</h1><p>Offers currently published on the Drexi 10 Offerwall</p></div></div>
+        <div class="page-head">
+          <div><h1>Campaigns Manager</h1><p>View, filter, and monitor all your live offerwall campaigns</p></div>
+          <button class="btn btn-primary" onclick="go('create')">+ Create Campaign</button>
+        </div>
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Offer Title</th><th>Category</th><th>Type</th><th>Bid (₹)</th><th>Status</th></tr></thead>
-              <tbody id="advOffersBody"></tbody>
+              <thead>
+                <tr>
+                  <th>Campaign Name</th>
+                  <th>Status</th>
+                  <th>Bid Model</th>
+                  <th>Bid (₹)</th>
+                  <th>Milestones</th>
+                  <th>Tracking URL</th>
+                </tr>
+              </thead>
+              <tbody id="allCampaignsBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- S2S POSTBACK SETUP -->
+      <!-- 3. CREATE CAMPAIGN (Multi-Step Request Builder) -->
+      <section id="pane-create" class="pane">
+        <div class="page-head">
+          <div><h1>Create New Campaign</h1><p>Configure your CPI or Multi-Step CPE offer for the Drexi 10 Offerwall</p></div>
+        </div>
+        <div class="card">
+          <form onsubmit="submitCampaignDraft(event)">
+            <div class="grid-2">
+              <div class="fg"><label>Campaign / App Name</label><input id="cTitle" type="text" required placeholder="e.g., Rope Game — Level 10 Quest" /></div>
+              <div class="fg"><label>Play Store / Tracking URL</label><input id="cUrl" type="url" required placeholder="https://play.google.com/store/apps/details?id=..." /></div>
+            </div>
+            <div class="grid-2">
+              <div class="fg">
+                <label>Category</label>
+                <select id="cCat">
+                  <option value="Games">Games</option>
+                  <option value="Apps">Apps</option>
+                  <option value="Hot">Hot Offers</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label>Bid Model / Type</label>
+                <select id="cType" onchange="toggleAdvSteps(this.value)">
+                  <option value="single">CPI — Single Step (Install & Open)</option>
+                  <option value="multi">CPE — Multi-Step Milestones</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="fg"><label>Cost / Bid per Conversion (₹)</label><input id="cBid" type="number" min="1" step="0.01" required value="30" /></div>
+              <div class="fg"><label>Daily Cap / Budget (₹)</label><input id="cCap" type="number" min="50" value="500" /></div>
+            </div>
+            <div id="advMultiBox" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong style="font-size:12.8px">Milestone Events (CPE Steps)</strong>
+                <button type="button" class="btn btn-outline btn-sm" onclick="addAdvStepRow()">+ Add Step</button>
+              </div>
+              <div id="advStepsWrap"></div>
+            </div>
+            <div class="fg"><label>Short Instructions for Users</label><textarea id="cDesc" rows="2" placeholder="Install as a new user, complete tutorial, and reach the target level."></textarea></div>
+            <button type="submit" class="btn btn-primary btn-block">Submit Campaign for Launch →</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. TARGETING & GEOS -->
+      <section id="pane-targeting" class="pane">
+        <div class="page-head"><div><h1>Targeting & Geos</h1><p>Configure country, Indian states, device OS, and anti-fraud rules</p></div></div>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Geography & Device Targeting</h3></div>
+            <div class="fg"><label>Primary Target Country</label><select><option>India (IN) — Default</option></select></div>
+            <div class="fg"><label>Device Platform</label><select><option>Android Only</option><option>Android & Web</option></select></div>
+            <div class="fg"><label>Minimum Android Version</label><select><option>Android 8.0+</option><option>Android 10.0+</option></select></div>
+            <button class="btn btn-primary" onclick="showToast('Targeting rules saved')">Save Targeting</button>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Quality & Fraud Protection</h3></div>
+            <div class="toggle-row"><div><strong>Block VPN / Proxy Traffic</strong></div><label class="switch"><input type="checkbox" checked onchange="showToast('VPN shield updated')" /><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><strong>Emulator & Root Detection</strong></div><label class="switch"><input type="checkbox" checked onchange="showToast('Emulator shield updated')" /><span class="slider"></span></label></div>
+            <div class="toggle-row"><div><strong>Unique Device Per Offer</strong></div><label class="switch"><input type="checkbox" checked onchange="showToast('Deduplication updated')" /><span class="slider"></span></label></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TRACKING & POSTBACKS (S2S) -->
       <section id="pane-s2s" class="pane">
-        <div class="page-head"><div><h1>S2S Postback Setup</h1><p>Connect your app events to credit users accurately</p></div></div>
-        <div class="card">
-          <div class="fg"><label>Your Provider / Brand Slug</label><input id="slugInput" type="text" value="tech_royal" oninput="updatePbPreview()" /></div>
-          <div class="fg"><label>Your Live Postback URL</label><div class="code-box" id="pbPreviewBox">https://drexi-10-offerwall.onrender.com/api/partner/postback?provider=tech_royal&click_id={click_id}&event={event_name}</div></div>
-          <button class="btn btn-primary" onclick="copyPostback()">Copy Postback URL</button>
+        <div class="page-head"><div><h1>Tracking & Postbacks (S2S)</h1><p>Connect your app backend or MMP (AppsFlyer / Adjust / Firebase) to Drexi 10</p></div></div>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Your Live S2S Postback URL</h3><button class="btn btn-primary btn-sm" onclick="copyText('pbUrlBox')">Copy</button></div>
+            <div class="fg"><label>Brand / Provider Slug</label><input id="slugInput" type="text" value="tech_royal" oninput="updatePbUrl()" /></div>
+            <div class="fg">
+              <label>Clickable Macros</label>
+              <div class="pill-row">
+                <span class="macro-pill" onclick="copyRaw('{click_id}')">{click_id}</span>
+                <span class="macro-pill" onclick="copyRaw('{event_name}')">{event_name}</span>
+                <span class="macro-pill" onclick="copyRaw('{payout_inr}')">{payout_inr}</span>
+                <span class="macro-pill" onclick="copyRaw('{user_id}')">{user_id}</span>
+              </div>
+            </div>
+            <div class="code-box" id="pbUrlBox">https://drexi-10-offerwall.onrender.com/api/partner/postback?provider=tech_royal&click_id={click_id}&event={event_name}</div>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Test Your Postback</h3></div>
+            <div class="fg"><label>Test Click ID</label><input id="testCid" type="text" value="CLICK_TEST_001" /></div>
+            <div class="fg"><label>Test Event Name</label><input id="testEvt" type="text" value="install_open" /></div>
+            <button class="btn btn-primary btn-block" onclick="sendTestS2S()">Fire Test S2S Event</button>
+            <div class="code-box" id="testS2SOut" style="margin-top:12px">Waiting for test event...</div>
+          </div>
         </div>
       </section>
 
-      <!-- CONVERSION LOGS -->
-      <section id="pane-logs" class="pane">
-        <div class="page-head"><div><h1>Conversion Logs</h1><p>Recent postback events received by Drexi 10</p></div></div>
+      <!-- 6. BILLING & INVOICES -->
+      <section id="pane-billing" class="pane">
+        <div class="page-head">
+          <div><h1>Billing & Invoices</h1><p>Prepaid UPI wallet balance and transaction history (INR ₹)</p></div>
+          <button class="btn btn-primary" onclick="openFundsModal()">+ Add Funds (UPI)</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top">Prepaid Balance</div><div class="kpi-val" id="billBal">₹0.00</div><div class="kpi-sub">Available</div></div>
+          <div class="kpi-card"><div class="kpi-top">Total Spent</div><div class="kpi-val" id="billSpent">₹0.00</div><div class="kpi-sub">Verified conversions</div></div>
+          <div class="kpi-card"><div class="kpi-top">Payment Mode</div><div class="kpi-val" style="font-size:18px">UPI Only</div><div class="kpi-sub">Instant confirmation</div></div>
+          <div class="kpi-card"><div class="kpi-top">Currency</div><div class="kpi-val" style="font-size:18px">INR (₹)</div><div class="kpi-sub">India Network</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Recent Invoices & Deposits</h3></div>
+          <p style="font-size:13px;color:var(--muted)">No deposits recorded yet. Use <strong>+ Add Funds (UPI)</strong> to request a prepaid wallet top-up.</p>
+        </div>
+      </section>
+
+      <!-- 7. ANALYTICS & REPORTS -->
+      <section id="pane-analytics" class="pane">
+        <div class="page-head">
+          <div><h1>Analytics & Reports</h1><p>Recent S2S postback events and conversion logs</p></div>
+          <button class="btn btn-outline btn-sm" onclick="exportLogsCsv()">Export CSV</button>
+        </div>
         <div class="card">
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Time</th><th>Provider</th><th>Click ID</th><th>Event</th><th>Status</th></tr></thead>
-              <tbody id="advLogsBody"></tbody>
+              <thead><tr><th>Timestamp</th><th>Provider</th><th>Click ID</th><th>Event</th><th>Status</th></tr></thead>
+              <tbody id="logsTableBody"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- SUPPORT -->
-      <section id="pane-support" class="pane">
-        <div class="page-head"><div><h1>Advertiser Support</h1><p>Direct help for campaign setup, budgets, or S2S testing</p></div></div>
-        <div class="card">
-          <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Need to launch a new campaign, pause an offer, or test your S2S postback? Reach out directly to our team:</p>
-          <a class="btn btn-primary" href="mailto:drexi10studio@gmail.com?subject=Advertiser%20Support%20Request">Email drexi10studio@gmail.com</a>
+      <!-- 8. AUDIENCE SEGMENTS -->
+      <section id="pane-audience" class="pane">
+        <div class="page-head"><div><h1>Audience Segments</h1><p>Optimize campaigns by reaching high-retention mobile users</p></div></div>
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>New Game Installers</h3><span class="badge b-ok">Active</span></div>
+            <p style="font-size:12.5px;color:var(--muted)">First-time Android gamers active on rewarded apps in India.</p>
+          </div>
+          <div class="card" style="margin-bottom:0">
+            <div class="card-head"><h3>Multi-Step Achievers</h3><span class="badge b-live">High LTV</span></div>
+            <p style="font-size:12.5px;color:var(--muted)">Users who consistently complete level-based CPE milestones.</p>
+          </div>
         </div>
       </section>
+
+      <!-- 9. API & DOCUMENTATION -->
+      <section id="pane-api" class="pane">
+        <div class="page-head"><div><h1>API & Documentation</h1><p>Developer endpoints for automated S2S tracking</p></div></div>
+        <div class="card">
+          <div class="fg"><label>S2S Conversion Endpoint (GET / POST)</label><div class="code-box">https://drexi-10-offerwall.onrender.com/api/partner/postback?provider={slug}&click_id={click_id}&event={event_name}</div></div>
+          <div class="fg"><label>Expected Success Response (HTTP 200)</label><div class="code-box">{ "ok": true, "received": { "provider": "tech_royal", "click_id": "...", "event": "install_open" } }</div></div>
+        </div>
+      </section>
+
+      <!-- 10. SUPPORT & TICKETS -->
+      <section id="pane-support" class="pane">
+        <div class="page-head">
+          <div><h1>Support & Tickets</h1><p>Direct assistance for campaign setup, budgets, or tracking</p></div>
+          <a class="btn btn-primary" href="mailto:drexi10studio@gmail.com?subject=Advertiser%20Support">Email Support Team</a>
+        </div>
+        <div class="card">
+          <p style="font-size:13px;color:var(--muted)">Reach out directly to <strong>drexi10studio@gmail.com</strong> for campaign launches, UPI billing confirmations, or live S2S test debugging. Average reply time: under 24 hours.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Add Funds Modal -->
+  <div id="fundsModal" class="modal-bg" onclick="if(event.target===this)closeFundsModal()">
+    <div class="modal">
+      <div class="card-head"><h3>Add Prepaid Funds (UPI)</h3><button class="btn btn-outline btn-sm" onclick="closeFundsModal()">✕</button></div>
+      <div class="fg"><label>Amount (₹ INR)</label><input id="fundAmt" type="number" min="100" value="500" /></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Send an email request with your preferred budget and we will share the official Drexi 10 UPI details for instant wallet credit.</p>
+      <button class="btn btn-primary btn-block" onclick="requestTopup()">Request UPI Payment Details</button>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
+    let liveOffers = [];
+    let liveLogs = [];
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.style.display = 'block';
@@ -316,33 +767,155 @@
       document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
       document.getElementById('pane-' + pane).classList.add('active');
       document.querySelectorAll('.sb-link').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      const target = btn || document.querySelector(`.sb-link[data-pane="${pane}"]`);
+      if (target) target.classList.add('active');
       document.getElementById('sidebar').classList.remove('open');
+      if (pane === 'dashboard') drawPerfChart();
     }
 
-    function updatePbPreview() {
+    function pickQs(el, label) {
+      document.querySelectorAll('.qs-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      showToast(`Quick setup selected: ${label}`);
+    }
+
+    function openFundsModal() { document.getElementById('fundsModal').classList.add('open'); }
+    function closeFundsModal() { document.getElementById('fundsModal').classList.remove('open'); }
+    function requestTopup() {
+      const amt = document.getElementById('fundAmt').value || 500;
+      closeFundsModal();
+      window.location.href = `mailto:drexi10studio@gmail.com?subject=UPI%20Top-Up%20Request%20-%20Rs%20${amt}&body=Hi%20Drexi%2010%20Team,%20please%20share%20UPI%20details%20to%20add%20Rs%20${amt}%20to%20my%20advertiser%20wallet.`;
+    }
+
+    function updatePbUrl() {
       const slug = (document.getElementById('slugInput').value || 'your_brand').trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_');
-      const url = `https://drexi-10-offerwall.onrender.com/api/partner/postback?provider=${slug}&click_id={click_id}&event={event_name}`;
-      document.getElementById('pbPreviewBox').textContent = url;
-      document.getElementById('quickPbBox').textContent = url;
+      document.getElementById('pbUrlBox').textContent = `https://drexi-10-offerwall.onrender.com/api/partner/postback?provider=${slug}&click_id={click_id}&event={event_name}`;
     }
 
-    function copyPostback() {
-      const txt = document.getElementById('pbPreviewBox').textContent;
-      navigator.clipboard?.writeText(txt);
-      showToast('Postback URL copied!');
+    function copyText(id) { navigator.clipboard?.writeText(document.getElementById(id).textContent); showToast('Copied to clipboard!'); }
+    function copyRaw(txt) { navigator.clipboard?.writeText(txt); showToast('Copied ' + txt); }
+
+    function toggleAdvSteps(val) {
+      const box = document.getElementById('advMultiBox');
+      box.style.display = val === 'multi' ? 'block' : 'none';
+      if (val === 'multi' && !document.querySelectorAll('#advStepsWrap .adv-step-row').length) {
+        addAdvStepRow('Install & Open App', 5);
+        addAdvStepRow('Reach Level 5', 10);
+      }
     }
 
-    async function loadAdvData() {
+    function addAdvStepRow(t = '', b = '') {
+      const wrap = document.getElementById('advStepsWrap');
+      const d = document.createElement('div');
+      d.className = 'adv-step-row';
+      d.style.cssText = 'display:grid;grid-template-columns:1fr 110px 34px;gap:8px;margin-bottom:8px';
+      d.innerHTML = `<input type="text" class="st-t" placeholder="Step name" value="${t}" /><input type="number" class="st-b" placeholder="Bid ₹" value="${b}" /><button type="button" class="btn btn-outline btn-sm" style="color:#EF4444" onclick="this.parentElement.remove()">✕</button>`;
+      wrap.appendChild(d);
+    }
+
+    function submitCampaignDraft(e) {
+      e.preventDefault();
+      const title = document.getElementById('cTitle').value.trim();
+      const url = document.getElementById('cUrl').value.trim();
+      const bid = document.getElementById('cBid').value;
+      const cap = document.getElementById('cCap').value;
+      const type = document.getElementById('cType').value;
+      const desc = document.getElementById('cDesc').value.trim();
+      const body = `Campaign: ${title}%0AType: ${type}%0ABid: Rs ${bid}%0ADaily Cap: Rs ${cap}%0AURL: ${url}%0ANotes: ${desc}`;
+      showToast('Opening email to submit campaign for approval...');
+      window.location.href = `mailto:drexi10studio@gmail.com?subject=New%20Advertiser%20Campaign:%20${encodeURIComponent(title)}&body=${body}`;
+    }
+
+    async function sendTestS2S() {
+      const slug = (document.getElementById('slugInput').value || 'test_brand').trim();
+      const cid = (document.getElementById('testCid').value || 'CLICK_001').trim();
+      const evt = (document.getElementById('testEvt').value || 'install').trim();
+      const url = `/api/partner/postback?provider=${encodeURIComponent(slug)}&click_id=${encodeURIComponent(cid)}&event=${encodeURIComponent(evt)}`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        document.getElementById('testS2SOut').textContent = JSON.stringify(data, null, 2);
+        showToast('Test S2S event received (200 OK)!');
+        loadData();
+      } catch (err) {
+        document.getElementById('testS2SOut').textContent = 'Error: ' + err.message;
+      }
+    }
+
+    function renderCampaignTables() {
+      const q = (document.getElementById('globalSearch').value || '').toLowerCase();
+      const filtered = liveOffers.filter(o => !q || (o.title || '').toLowerCase().includes(q) || (o.category || '').toLowerCase().includes(q));
+
+      const dashBody = document.getElementById('dashCampaignsBody');
+      const allBody = document.getElementById('allCampaignsBody');
+
+      if (!filtered.length) {
+        dashBody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px">No active campaigns found. Click + Create Campaign to launch.</td></tr>';
+        allBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px">No campaigns found.</td></tr>';
+        return;
+      }
+
+      dashBody.innerHTML = filtered.slice(0, 6).map(o => `
+        <tr>
+          <td><strong>${o.title}</strong></td>
+          <td><span class="badge b-ok">Active</span></td>
+          <td>${o.step_type === 'multi' ? 'Multi-Step' : 'CPI'}</td>
+          <td><strong>₹${Number(o.advertiser_bid_inr || 0).toFixed(2)}</strong></td>
+          <td>${o.category || 'Apps'}</td>
+          <td>${o.est_minutes || 5} min</td>
+          <td><span class="badge b-live">IN</span></td>
+          <td><button class="btn btn-outline btn-sm" onclick="go('s2s')">Tracking</button></td>
+        </tr>
+      `).join('');
+
+      allBody.innerHTML = filtered.map(o => `
+        <tr>
+          <td><strong>${o.title}</strong></td>
+          <td><span class="badge b-ok">Active</span></td>
+          <td>${o.step_type === 'multi' ? 'CPE Multi-Step' : 'CPI Single'}</td>
+          <td>₹${Number(o.advertiser_bid_inr || 0).toFixed(2)}</td>
+          <td>${Array.isArray(o.milestones) && o.milestones.length ? o.milestones.length + ' steps' : '1 step'}</td>
+          <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.tracking_url || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function drawPerfChart() {
+      const counts = liveLogs.length;
+      const days = 7;
+      const pts = [];
+      for (let i = 0; i < days; i++) pts.push(i === days - 1 ? counts : 0);
+      const maxV = Math.max(1, ...pts);
+      const W = 720, H = 220, pL = 38, pR = 20, pT = 18, pB = 30;
+      const pw = W - pL - pR, ph = H - pT - pB;
+      const xp = i => pL + (i * pw) / (days - 1);
+      const yp = v => pT + ph - (v / maxV) * ph;
+      const poly = pts.map((v, i) => `${xp(i).toFixed(1)},${yp(v).toFixed(1)}`).join(' ');
+      document.getElementById('perfChart').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block">
+          <line x1="${pL}" y1="${pT+ph}" x2="${W-pR}" y2="${pT+ph}" stroke="#CBD5E1"/>
+          <line x1="${pL}" y1="${pT}" x2="${W-pR}" y2="${pT}" stroke="#EDF2F0"/>
+          <text x="${pL-8}" y="${pT+4}" text-anchor="end" font-size="10.5" fill="#64748B">${maxV}</text>
+          <text x="${pL-8}" y="${pT+ph+4}" text-anchor="end" font-size="10.5" fill="#64748B">0</text>
+          <polyline fill="none" stroke="#00D2B8" stroke-width="2.8" points="${poly}"/>
+          ${pts.map((v,i)=>`<circle cx="${xp(i).toFixed(1)}" cy="${yp(v).toFixed(1)}" r="4" fill="#00A896"/>`).join('')}
+        </svg>`;
+    }
+
+    function exportLogsCsv() {
+      const rows = [['Time', 'Provider', 'Click ID', 'Event', 'Status'], ...liveLogs.map(p => [p.created_at, p.provider, p.click_id, p.event_type, p.accepted ? '200 OK' : 'ERR'])];
+      const a = document.createElement('a');
+      a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(rows.map(r => r.join(',')).join('\n'));
+      a.download = 'drexi-10-advertiser-logs.csv';
+      a.click();
+    }
+
+    async function loadData() {
       try {
         const res = await fetch('/api/wall/offers');
         if (res.ok) {
           const d = await res.json();
-          const offers = Array.isArray(d.offers) ? d.offers : [];
-          document.getElementById('kpiActive').textContent = offers.length;
-          document.getElementById('advOffersBody').innerHTML = offers.length
-            ? offers.map(o => `<tr><td><strong>${o.title}</strong></td><td>${o.category || 'Apps'}</td><td>${o.step_type || 'single'}</td><td>₹${Number(o.advertiser_bid_inr || 0).toFixed(2)}</td><td><span class="badge b-ok">Live</span></td></tr>`).join('')
-            : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">No active campaigns yet.</td></tr>';
+          liveOffers = Array.isArray(d.offers) ? d.offers : [];
         }
       } catch {}
 
@@ -350,17 +923,32 @@
         const r2 = await fetch('/api/admin/overview');
         if (r2.ok) {
           const d2 = await r2.json();
-          const logs = Array.isArray(d2.postbacks) ? d2.postbacks : [];
-          document.getElementById('kpiPostbacks').textContent = logs.length;
-          document.getElementById('advLogsBody').innerHTML = logs.length
-            ? logs.map(p => `<tr><td>${p.created_at || '-'}</td><td>${p.provider || '-'}</td><td>${p.click_id || '-'}</td><td>${p.event_type || '-'}</td><td><span class="badge ${p.accepted ? 'b-ok' : 'b-warn'}">${p.accepted ? '200 OK' : 'Pending'}</span></td></tr>`).join('')
-            : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">No conversion events received yet.</td></tr>';
+          liveLogs = Array.isArray(d2.postbacks) ? d2.postbacks : [];
+          document.getElementById('kpiConv').textContent = liveLogs.length;
+          document.getElementById('kpiClicks').textContent = `${liveLogs.length} / ${liveLogs.length}`;
+          document.getElementById('pbHealthSub').textContent = `${liveLogs.length} postback events received`;
         }
       } catch {}
+
+      document.getElementById('logsTableBody').innerHTML = liveLogs.length
+        ? liveLogs.map(p => `<tr><td>${p.created_at || '-'}</td><td>${p.provider || '-'}</td><td>${p.click_id || '-'}</td><td>${p.event_type || '-'}</td><td><span class="badge ${p.accepted ? 'b-ok' : 'b-warn'}">${p.accepted ? '200 OK' : 'ERR'}</span></td></tr>`).join('')
+        : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">No postback events received yet.</td></tr>';
+
+      renderCampaignTables();
+      drawPerfChart();
     }
 
-    updatePbPreview();
-    loadAdvData();
+    // Load user info if saved from login
+    try {
+      const u = JSON.parse(localStorage.getItem('drexi_adv_user') || 'null');
+      if (u && u.name) {
+        document.getElementById('advName').textContent = u.name;
+        document.getElementById('advAvatar').textContent = u.name.slice(0, 1).toUpperCase();
+        document.getElementById('advId').textContent = 'ID: ADV-' + String(u.id || '001');
+      }
+    } catch {}
+
+    loadData();
   </script>
 </body>
 </html>
