@@ -444,6 +444,222 @@ app.get('/api/wall/config', async (req, res) => {
   }
 });
 
+
+// ============================================================
+// 4. ADVERTISER WALLETS, CAMPAIGNS & ADMIN MANAGEMENT (Neon DB)
+// ============================================================
+
+// Auto-create tables for advertiser wallets & pending campaigns
+db.query(`
+  CREATE TABLE IF NOT EXISTS advertiser_wallets (
+    advertiser_email VARCHAR(180) PRIMARY KEY,
+    balance_inr NUMERIC(12, 2) DEFAULT 0,
+    total_spent_inr NUMERIC(12, 2) DEFAULT 0,
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+  )
+`).catch(() => {});
+
+db.query(`
+  CREATE TABLE IF NOT EXISTS advertiser_campaigns (
+    id SERIAL PRIMARY KEY,
+    advertiser_email VARCHAR(180) NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    tracking_url TEXT NOT NULL,
+    category VARCHAR(60) DEFAULT 'Games',
+    step_type VARCHAR(30) DEFAULT 'single',
+    bid_inr NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    daily_cap_inr NUMERIC(12, 2) DEFAULT 500,
+    description TEXT DEFAULT '',
+    milestones_json JSONB DEFAULT '[]'::jsonb,
+    status VARCHAR(30) DEFAULT 'pending',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+  )
+`).catch(() => {});
+
+// Get advertiser wallet balance & campaigns
+app.get('/api/advertiser/wallet', async (req, res) => {
+  const email = String(req.query.email || '').toLowerCase().trim();
+  if (!email) return res.json({ ok: true, balance_inr: 0, total_spent_inr: 0 });
+  try {
+    const { rows } = await db.query(
+      `SELECT advertiser_email, balance_inr, total_spent_inr, updated_at
+       FROM advertiser_wallets WHERE advertiser_email = $1 LIMIT 1`,
+      [email]
+    );
+    if (!rows.length) {
+      return res.json({ ok: true, advertiser_email: email, balance_inr: 0, total_spent_inr: 0 });
+    }
+    res.json({
+      ok: true,
+      advertiser_email: rows[0].advertiser_email,
+      balance_inr: Number(rows[0].balance_inr || 0),
+      total_spent_inr: Number(rows[0].total_spent_inr || 0),
+      updated_at: rows[0].updated_at
+    });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Advertiser: Submit a new campaign (saved as pending for Admin approval)
+app.post('/api/advertiser/campaigns', async (req, res) => {
+  try {
+    const {
+      advertiser_email, title, tracking_url, category, step_type,
+      bid_inr, daily_cap_inr, description, milestones
+    } = req.body || {};
+
+    if (!advertiser_email || !title || !tracking_url) {
+      return res.status(400).json({ error: 'advertiser_email, title and tracking_url are required.' });
+    }
+    const cleanEmail = String(advertiser_email).toLowerCase().trim();
+    const { rows } = await db.query(
+      `INSERT INTO advertiser_campaigns
+        (advertiser_email, title, tracking_url, category, step_type, bid_inr, daily_cap_inr, description, milestones_json, status)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'pending')
+       RETURNING *`,
+      [
+        cleanEmail,
+        String(title).trim(),
+        String(tracking_url).trim(),
+        String(category || 'Games').trim(),
+        String(step_type || 'single').trim(),
+        Math.max(0, Number(bid_inr || 0)),
+        Math.max(50, Number(daily_cap_inr || 500)),
+        String(description || '').trim(),
+        JSON.stringify(Array.isArray(milestones) ? milestones : [])
+      ]
+    );
+    res.json({ ok: true, campaign: rows[0] });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Advertiser: List own campaigns
+app.get('/api/advertiser/campaigns', async (req, res) => {
+  const email = String(req.query.email || '').toLowerCase().trim();
+  try {
+    const { rows } = email
+      ? await db.query(`SELECT * FROM advertiser_campaigns WHERE advertiser_email = $1 ORDER BY id DESC`, [email])
+      : await db.query(`SELECT * FROM advertiser_campaigns ORDER BY id DESC LIMIT 100`);
+    res.json({ ok: true, campaigns: rows });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Admin: Get all advertiser wallets + campaigns summary
+app.get('/api/admin/advertisers', async (req, res) => {
+  try {
+    const apps = await db.query(
+      `SELECT id, name, studio_or_brand, email, app_or_site_url, status, created_at
+       FROM applications WHERE role = 'advertiser' ORDER BY created_at DESC`
+    ).catch(() => ({ rows: [] }));
+
+    const wallets = await db.query(`SELECT * FROM advertiser_wallets`).catch(() => ({ rows: [] }));
+    const campaigns = await db.query(`SELECT * FROM advertiser_campaigns ORDER BY id DESC`).catch(() => ({ rows: [] }));
+
+    const wMap = {};
+    for (const w of wallets.rows) wMap[w.advertiser_email] = w;
+
+    const list = apps.rows.map(a => {
+      const em = String(a.email || '').toLowerCase().trim();
+      const w = wMap[em] || { balance_inr: 0, total_spent_inr: 0 };
+      const cList = campaigns.rows.filter(c => String(c.advertiser_email || '').toLowerCase() === em);
+      return {
+        ...a,
+        balance_inr: Number(w.balance_inr || 0),
+        total_spent_inr: Number(w.total_spent_inr || 0),
+        campaigns_count: cList.length,
+        pending_count: cList.filter(c => c.status === 'pending').length
+      };
+    });
+
+    res.json({ ok: true, advertisers: list, campaigns: campaigns.rows });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Admin: Add or set prepaid funds (INR) in an advertiser's wallet
+app.post('/api/admin/advertiser-funds', async (req, res) => {
+  try {
+    const { email, amount_inr } = req.body || {};
+    const cleanEmail = String(email || '').toLowerCase().trim();
+    const amt = Number(amount_inr || 0);
+    if (!cleanEmail || isNaN(amt) || amt === 0) {
+      return res.status(400).json({ error: 'Valid email and non-zero amount_inr are required.' });
+    }
+    const { rows } = await db.query(
+      `INSERT INTO advertiser_wallets (advertiser_email, balance_inr, updated_at)
+       VALUES ($1, GREATEST(0, $2), NOW())
+       ON CONFLICT (advertiser_email) DO UPDATE SET
+         balance_inr = GREATEST(0, advertiser_wallets.balance_inr + $2),
+         updated_at = NOW()
+       RETURNING *`,
+      [cleanEmail, amt]
+    );
+    res.json({ ok: true, wallet: rows[0] });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Admin: Approve advertiser campaign -> automatically push live to `offers` table
+app.post('/api/admin/campaigns/:id/approve', async (req, res) => {
+  try {
+    const cid = req.params.id;
+    const marginPct = Math.min(85, Math.max(0, Number(req.body?.admin_margin_pct ?? 50)));
+    const { rows } = await db.query(`SELECT * FROM advertiser_campaigns WHERE id = $1 LIMIT 1`, [cid]);
+    if (!rows.length) return res.status(404).json({ error: 'Campaign not found' });
+
+    const c = rows[0];
+    const pubShareFactor = (100 - marginPct) / 100;
+    const grossBid = Number(c.bid_inr || 0);
+    const payoutInr = Math.round(grossBid * pubShareFactor * 100) / 100;
+    const rawMs = Array.isArray(c.milestones_json) ? c.milestones_json : [];
+    const cleanMs = rawMs.map(m => ({
+      title: String(m.title || '').trim(),
+      bid_inr: Number(m.bid_inr || 0),
+      reward_inr: Math.round(Number(m.bid_inr || 0) * pubShareFactor * 100) / 100
+    })).filter(m => m.title);
+
+    await db.query(
+      `INSERT INTO offers
+        (title, description, category, step_type, image_url, tracking_url,
+         advertiser_bid_inr, payout_inr, admin_margin_pct, est_minutes, milestones_json, status)
+       VALUES ($1,$2,$3,$4,'',$5,$6,$7,$8,10,$9,'live')`,
+      [
+        c.title, c.description || '', c.category || 'Games', c.step_type || 'single',
+        c.tracking_url, grossBid, payoutInr, marginPct, JSON.stringify(cleanMs)
+      ]
+    );
+
+    const upd = await db.query(
+      `UPDATE advertiser_campaigns SET status = 'approved' WHERE id = $1 RETURNING *`,
+      [cid]
+    );
+    res.json({ ok: true, campaign: upd.rows[0] });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
+// Admin: Reject advertiser campaign
+app.post('/api/admin/campaigns/:id/reject', async (req, res) => {
+  try {
+    const { rows } = await db.query(
+      `UPDATE advertiser_campaigns SET status = 'rejected' WHERE id = $1 RETURNING *`,
+      [req.params.id]
+    );
+    if (!rows.length) return res.status(404).json({ error: 'Campaign not found' });
+    res.json({ ok: true, campaign: rows[0] });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: e.message });
+  }
+});
+
 // Clean route fallbacks
 app.get('/wall', (req, res) => res.sendFile(path.join(__dirname, 'public/wall/index.html')));
 app.get('/developer', (req, res) => res.sendFile(path.join(__dirname, 'public/developer/index.html')));
