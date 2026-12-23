@@ -233,15 +233,35 @@ db.query(`
   )
 `).catch(() => {});
 
+
+// Ensure offers table has auto-cap & wallet tracking columns
+db.query(`ALTER TABLE offers ADD COLUMN IF NOT EXISTS advertiser_email VARCHAR(180) DEFAULT ''`).catch(() => {});
+db.query(`ALTER TABLE offers ADD COLUMN IF NOT EXISTS daily_cap_inr NUMERIC(12, 2) DEFAULT 0`).catch(() => {});
+db.query(`ALTER TABLE offers ADD COLUMN IF NOT EXISTS spent_today_inr NUMERIC(12, 2) DEFAULT 0`).catch(() => {});
+db.query(`ALTER TABLE offers ADD COLUMN IF NOT EXISTS last_reset_date DATE DEFAULT CURRENT_DATE`).catch(() => {});
+db.query(`ALTER TABLE offers ADD COLUMN IF NOT EXISTS pause_reason VARCHAR(60) DEFAULT ''`).catch(() => {});
+
 // Public Offerwall offers (fetches live Neon DB offers with margin-adjusted publisher payout)
 app.get('/api/wall/offers', async (req, res) => {
   try {
+    // Auto-reset daily spend if date rolled over
+    await db.query(
+      `UPDATE offers SET spent_today_inr = 0, last_reset_date = CURRENT_DATE,
+       status = CASE WHEN pause_reason = 'daily_cap' THEN 'live' ELSE status END,
+       pause_reason = CASE WHEN pause_reason = 'daily_cap' THEN '' ELSE pause_reason END
+       WHERE last_reset_date < CURRENT_DATE`
+    ).catch(() => {});
+
     const { rows } = await db.query(
-      `SELECT id, title, description, category, step_type, image_url, tracking_url,
-              advertiser_bid_inr, payout_inr, est_minutes, milestones_json, status, created_at
-       FROM offers
-       WHERE status = 'live'
-       ORDER BY id DESC LIMIT 100`
+      `SELECT o.id, o.title, o.description, o.category, o.step_type, o.image_url, o.tracking_url,
+              o.advertiser_bid_inr, o.payout_inr, o.est_minutes, o.milestones_json, o.status, o.created_at,
+              o.daily_cap_inr, o.spent_today_inr, o.advertiser_email
+       FROM offers o
+       LEFT JOIN advertiser_wallets w ON LOWER(w.advertiser_email) = LOWER(o.advertiser_email)
+       WHERE o.status = 'live'
+         AND (o.daily_cap_inr <= 0 OR o.spent_today_inr + o.advertiser_bid_inr <= o.daily_cap_inr)
+         AND (o.advertiser_email = '' OR o.advertiser_email IS NULL OR COALESCE(w.balance_inr, 0) >= o.advertiser_bid_inr)
+       ORDER BY o.id DESC LIMIT 100`
     ).catch(() => ({ rows: [] }));
 
     const formatted = rows.map(r => ({
@@ -350,6 +370,51 @@ app.all('/api/partner/postback', async (req, res) => {
        VALUES ($1,$2,$3,$4,$5)`,
       [payload.provider || 'direct', payload.click_id || '', payload.event || 'conversion', true, 200]
     ).catch(() => {});
+
+    // Auto-deduct wallet & enforce daily cap if offer_id is passed
+    const offerId = Number(payload.offer_id || 0);
+    if (offerId > 0) {
+      const oRes = await db.query(`SELECT * FROM offers WHERE id = $1 LIMIT 1`, [offerId]).catch(() => ({ rows: [] }));
+      if (oRes.rows.length) {
+        const off = oRes.rows[0];
+        const bid = Number(off.advertiser_bid_inr || 0);
+        const cap = Number(off.daily_cap_inr || 0);
+        const advEm = String(off.advertiser_email || '').toLowerCase().trim();
+
+        // Update daily spend
+        const newSpent = Number(off.spent_today_inr || 0) + bid;
+        let newStatus = off.status;
+        let reason = off.pause_reason || '';
+
+        if (cap > 0 && newSpent >= cap) {
+          newStatus = 'paused';
+          reason = 'daily_cap';
+        }
+
+        if (advEm && bid > 0) {
+          const wRes = await db.query(
+            `UPDATE advertiser_wallets
+             SET balance_inr = GREATEST(0, balance_inr - $2),
+                 total_spent_inr = total_spent_inr + $2,
+                 updated_at = NOW()
+             WHERE advertiser_email = $1
+             RETURNING balance_inr`,
+            [advEm, bid]
+          ).catch(() => ({ rows: [] }));
+
+          if (wRes.rows.length && Number(wRes.rows[0].balance_inr) < bid) {
+            newStatus = 'paused';
+            reason = 'low_balance';
+          }
+        }
+
+        await db.query(
+          `UPDATE offers SET spent_today_inr = $1, status = $2, pause_reason = $3 WHERE id = $4`,
+          [newSpent, newStatus, reason, offerId]
+        ).catch(() => {});
+      }
+    }
+
     res.status(200).json({ ok: true, received: payload });
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message });
@@ -628,11 +693,14 @@ app.post('/api/admin/campaigns/:id/approve', async (req, res) => {
     await db.query(
       `INSERT INTO offers
         (title, description, category, step_type, image_url, tracking_url,
-         advertiser_bid_inr, payout_inr, admin_margin_pct, est_minutes, milestones_json, status)
-       VALUES ($1,$2,$3,$4,'',$5,$6,$7,$8,10,$9,'live')`,
+         advertiser_bid_inr, payout_inr, admin_margin_pct, est_minutes, milestones_json,
+         advertiser_email, daily_cap_inr, spent_today_inr, last_reset_date, status)
+       VALUES ($1,$2,$3,$4,'',$5,$6,$7,$8,10,$9,$10,$11,0,CURRENT_DATE,'live')`,
       [
         c.title, c.description || '', c.category || 'Games', c.step_type || 'single',
-        c.tracking_url, grossBid, payoutInr, marginPct, JSON.stringify(cleanMs)
+        c.tracking_url, grossBid, payoutInr, marginPct, JSON.stringify(cleanMs),
+        String(c.advertiser_email || '').toLowerCase().trim(),
+        Number(c.daily_cap_inr || 0)
       ]
     );
 
