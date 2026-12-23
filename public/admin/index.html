@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drexi 10 Admin Studio — India Master Platform Control</title>
+  <title>Drexi 10 Admin Master Studio — India Network</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #FBF9F2;
       --surface: #FFFFFF;
       --surface-soft: #F3F8F7;
+      --sidebar-bg: #0D3539;
+      --sidebar-hover: rgba(255, 255, 255, 0.08);
       --text: #0F172A;
       --muted: #64748B;
       --border: #E5EAE8;
@@ -20,14 +22,13 @@
       --accent-soft: #E6FAF7;
       --green: #10B981;
       --green-bg: #E6F8F1;
-      --red: #EF4444;
-      --red-bg: #FEECEC;
       --amber: #F59E0B;
       --amber-bg: #FEF7E0;
-      --blue: #0EA5E9;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
+      --red: #EF4444;
+      --red-bg: #FEECEC;
+      --shadow: 0 2px 14px rgba(15, 23, 42, 0.045);
       --radius: 14px;
-      --sidebar-w: 248px;
+      --sidebar-w: 252px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,13 +40,13 @@
       display: flex;
       font-size: 13.5px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Sidebar */
     .sidebar {
       width: var(--sidebar-w);
-      background: var(--surface);
-      border-right: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      color: #E2F1F0;
       display: flex;
       flex-direction: column;
       position: fixed;
@@ -55,80 +56,70 @@
       transition: transform 0.2s ease;
     }
     .sb-brand {
-      padding: 16px 16px 12px;
+      padding: 18px 16px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .sb-brand-left { display: flex; align-items: center; gap: 10px; }
     .sb-brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
-    .sb-brand strong { font-size: 15.5px; font-weight: 800; display: block; line-height: 1.1; }
-    .sb-brand strong span { color: var(--accent-dark); }
-    .sb-brand small { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.07em; }
-
-    .sb-cta { padding: 12px 14px 6px; }
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.14s ease;
-      white-space: nowrap;
-      font-family: inherit;
-    }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(0,210,184,0.22); }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-soft); }
-    .btn-ok { background: var(--green); color: #fff; }
-    .btn-danger { background: var(--red); color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
-    .btn-block { width: 100%; }
-
-    .sb-nav { padding: 6px 10px 16px; flex: 1; }
-    .sb-group-label {
-      font-size: 10px;
+    .sb-brand strong { font-size: 15px; font-weight: 800; color: #FFFFFF; display: block; line-height: 1.1; }
+    .sb-brand small { font-size: 8.5px; font-weight: 700; color: #7FB3B0; letter-spacing: 0.08em; }
+    .admin-badge {
+      font-size: 9px;
       font-weight: 800;
-      color: #94A3B8;
-      letter-spacing: 0.06em;
-      padding: 10px 8px 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 210, 184, 0.18);
+      color: #00EBD0;
+      border: 1px solid rgba(0, 210, 184, 0.35);
+    }
+
+    .sb-nav { padding: 12px 10px 20px; flex: 1; }
+    .sb-group-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #6CA3A0;
+      letter-spacing: 0.08em;
+      padding: 10px 10px 4px;
     }
     .sb-link {
       width: 100%;
       border: none;
       background: transparent;
-      color: #334155;
+      color: #C7DCDA;
       font-size: 12.8px;
       font-weight: 600;
-      padding: 8px 10px;
-      border-radius: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       cursor: pointer;
       text-align: left;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       font-family: inherit;
+      transition: 0.14s ease;
     }
-    .sb-link:hover { background: var(--surface-soft); }
-    .sb-link.active { background: var(--accent); color: #fff; box-shadow: 0 3px 9px rgba(0,210,184,0.24); }
+    .sb-link:hover { background: var(--sidebar-hover); color: #FFFFFF; }
+    .sb-link.active {
+      background: linear-gradient(90deg, #00C9B1 0%, #00E2C6 100%);
+      color: #062F33;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 210, 184, 0.28);
+    }
     .sb-count {
       font-size: 10px;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: var(--amber-bg);
-      color: #B45309;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
     }
-    .sb-link.active .sb-count { background: rgba(255,255,255,0.24); color: #fff; }
+    .sb-link.active .sb-count { background: #062F33; color: #00EBD0; }
 
-    /* Main */
     .main { margin-left: var(--sidebar-w); flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
       position: sticky;
@@ -157,28 +148,70 @@
       cursor: pointer;
       font-size: 16px;
     }
-    .status-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-bg); padding: 5px 10px; border-radius: 999px; }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
 
-    .content { padding: 20px 22px 44px; max-width: 1320px; width: 100%; }
+    .content { padding: 20px 22px 48px; max-width: 1320px; width: 100%; }
     .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .page-head h1 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .page-head p { font-size: 12.8px; color: var(--muted); }
+    .page-head p { font-size: 12.6px; color: var(--muted); }
 
-    /* KPI */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin-bottom: 16px; }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
-    .kpi-top { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 11.5px; color: var(--green); font-weight: 600; margin-top: 3px; }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-top { font-size: 11.8px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.2px; color: var(--green); font-weight: 700; margin-top: 4px; }
 
-    /* Cards & Grids */
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .card-head h3 { font-size: 14.8px; font-weight: 800; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-    /* Pills & Chart Filters */
-    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 12.2px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.14s ease;
+      white-space: nowrap;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn-primary { background: linear-gradient(90deg, #00C9B1 0%, #00E2C6 100%); color: #fff; box-shadow: 0 3px 10px rgba(0,210,184,0.22); }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: var(--red-bg); color: var(--red); }
+    .btn-ok { background: var(--green-bg); color: #059669; }
+    .btn-sm { padding: 5px 10px; font-size: 11.5px; border-radius: 7px; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .pill {
       padding: 6px 13px;
       border-radius: 999px;
@@ -190,53 +223,20 @@
       cursor: pointer;
     }
     .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .custom-date-row {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    .custom-date-row.open { display: flex; }
-    .custom-date-row input[type="date"] {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 12.5px;
-      font-family: inherit;
-      background: #fff;
-    }
-    .chart-legend {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 5px; }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    th { text-align: left; font-size: 11.2px; font-weight: 700; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); background: #FAFBF9; }
-    td { font-size: 12.5px; padding: 10px; border-bottom: 1px solid #F1F5F3; vertical-align: middle; }
-
-    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; display: inline-block; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th { text-align: left; font-size: 11px; font-weight: 700; color: var(--muted); padding: 10px; border-bottom: 1px solid var(--border); background: #FAFBF9; }
+    td { font-size: 12.4px; padding: 11px 10px; border-bottom: 1px solid #F1F5F3; vertical-align: middle; }
+    .badge { font-size: 10.8px; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-block; }
     .b-ok { background: var(--green-bg); color: #059669; }
     .b-warn { background: var(--amber-bg); color: #B45309; }
     .b-err { background: var(--red-bg); color: var(--red); }
     .b-live { background: var(--accent-soft); color: var(--accent-dark); }
 
-    /* Forms */
     .fg { margin-bottom: 12px; }
     label { display: block; font-size: 11.8px; font-weight: 700; color: #334155; margin-bottom: 5px; }
-    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select, textarea {
+    input[type="text"], input[type="email"], input[type="number"], input[type="url"], select, textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -247,428 +247,251 @@
       outline: none;
       background: #fff;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    /* Switch toggle */
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #F1F5F3; gap: 12px; }
-    .toggle-row:last-child { border-bottom: none; }
-    .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 999px; transition: 0.2s; }
-    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
-    input:checked + .slider { background: var(--accent); }
-    input:checked + .slider:before { transform: translateX(18px); }
-
-    .app-item {
+    .app-card {
+      background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
+      border-radius: 14px;
+      padding: 14px 16px;
       margin-bottom: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
       flex-wrap: wrap;
-      background: #FCFCFA;
     }
-    .state-row { margin-bottom: 13px; }
-    .state-top { display: flex; justify-content: space-between; font-size: 12.8px; font-weight: 700; margin-bottom: 5px; gap: 10px; }
-    .state-meta { font-size: 11.8px; color: var(--muted); font-weight: 600; }
-    .bar-track { height: 8px; background: #EDF2F0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
-
-    .code-box { background: #0F172A; color: #E2E8F0; border-radius: 9px; padding: 11px; font-family: ui-monospace, monospace; font-size: 12px; overflow-x: auto; }
     .pane { display: none; }
     .pane.active { display: block; }
     .toast { position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 120; display: none; }
 
-    @media (max-width: 1024px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 440px; padding: 20px; box-shadow: 0 18px 40px rgba(15,23,42,0.2); }
+
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 768px) {
       .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.18); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 30px rgba(0,0,0,0.25); }
       .main { margin-left: 0; }
       .mobile-menu { display: inline-flex; }
       .content { padding: 14px; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="sb-brand">
-      <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
-      <div>
-        <strong>DREXI <span>10</span></strong>
-        <small>ADMIN STUDIO</small>
+      <div class="sb-brand-left">
+        <img src="/assets/drexi-10-logo.webp" alt="Drexi 10" onerror="this.style.display='none'" />
+        <div>
+          <strong>DREXI 10</strong>
+          <small>ADMIN MASTER STUDIO</small>
+        </div>
       </div>
-    </div>
-
-    <div class="sb-cta">
-      <button class="btn btn-primary btn-block" onclick="go('add-task')">+ Quick Actions</button>
+      <span class="admin-badge">ADMIN</span>
     </div>
 
     <nav class="sb-nav">
-      <div class="sb-group-label">CORE</div>
-      <button class="sb-link active" data-pane="dashboard" onclick="go('dashboard', this)">Dashboard</button>
-      <button class="sb-link" data-pane="applications" onclick="go('applications', this)">
-        <span>Applications</span>
-        <span class="sb-count" id="sbPendingCount">0</span>
-      </button>
-      <button class="sb-link" data-pane="margins" onclick="go('margins', this)">Margin Controls</button>
-      <button class="sb-link" data-pane="add-task" onclick="go('add-task', this)">Add Tasks</button>
-
       <div class="sb-group-label">NETWORK</div>
-      <button class="sb-link" data-pane="advertisers" onclick="go('advertisers', this)">Advertisers & Offers</button>
-      <button class="sb-link" data-pane="add-adv" onclick="go('add-adv', this)">Add Direct Advertiser</button>
-      <button class="sb-link" data-pane="publishers" onclick="go('publishers', this)">Publishers & Apps</button>
-      <button class="sb-link" data-pane="payouts" onclick="go('payouts', this)">Payouts (UPI)</button>
+      <button class="sb-link active" data-pane="applications" onclick="go('applications', this)">
+        <span>Applications Hub</span>
+        <span class="sb-count" id="cntApps">0</span>
+      </button>
+      <button class="sb-link" data-pane="advertisers" onclick="go('advertisers', this)">
+        <span>Advertisers & Funds</span>
+        <span class="sb-count" id="cntAdvs">0</span>
+      </button>
+      <button class="sb-link" data-pane="pending_campaigns" onclick="go('pending_campaigns', this)">
+        <span>Pending Campaigns</span>
+        <span class="sb-count" id="cntPendingCamp">0</span>
+      </button>
 
-      <div class="sb-group-label">MONITORING</div>
-      <button class="sb-link" data-pane="analytics" onclick="go('analytics', this)">Analytics</button>
-      <button class="sb-link" data-pane="tracker" onclick="go('tracker', this)">S2S Tracker</button>
-      <button class="sb-link" data-pane="fraud" onclick="go('fraud', this)">Fraud & Security</button>
-      <button class="sb-link" data-pane="ledger" onclick="go('ledger', this)">User Ledger</button>
+      <div class="sb-group-label">OFFERWALL</div>
+      <button class="sb-link" data-pane="offers" onclick="go('offers', this)">
+        <span>Live Offers & Caps</span>
+      </button>
+      <button class="sb-link" data-pane="add_offer" onclick="go('add_offer', this)">
+        <span>+ Add Task Manually</span>
+      </button>
 
-      <div class="sb-group-label">SYSTEM</div>
-      <button class="sb-link" data-pane="tickets" onclick="go('tickets', this)">Support Tickets</button>
-      <button class="sb-link" data-pane="connectivity" onclick="go('connectivity', this)">SDK & Connectivity</button>
-      <button class="sb-link" data-pane="settings" onclick="go('settings', this)">Settings</button>
-      <button class="sb-link" data-pane="team" onclick="go('team', this)">Team & Audit</button>
+      <div class="sb-group-label">ANALYTICS</div>
+      <button class="sb-link" data-pane="postbacks" onclick="go('postbacks', this)">
+        <span>Postback Logs</span>
+      </button>
     </nav>
   </aside>
 
-  <!-- Main -->
   <div class="main">
     <header class="topbar">
       <div class="tb-left">
         <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
         <strong>Admin Master Studio • India Network</strong>
       </div>
-      <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <span class="status-dot">● Real-Time Live</span>
-        <a class="btn btn-outline btn-sm" href="/wall/" target="_blank">Open Wall ↗</a>
+        <a class="btn btn-outline btn-sm" href="/wall" target="_blank">Open Wall ↗</a>
+        <a class="btn btn-outline btn-sm" href="/advertiser" target="_blank">Advertiser Panel ↗</a>
       </div>
     </header>
 
     <div class="content">
-      <!-- 01. MASTER DASHBOARD -->
-      <section id="pane-dashboard" class="pane active">
-        <div class="page-head">
-          <div>
-            <h1>Admin Master Dashboard • India Network</h1>
-            <p id="dateRangeSubtitle">Real-time tracking • Ending today (20 Dec 2026)</p>
-          </div>
-          <button class="btn btn-primary" onclick="go('applications')">Review Applications</button>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-top">Gross Volume</div><div class="kpi-val" id="kpiGross">₹0.00</div><div class="kpi-sub">Approved conversions</div></div>
-          <div class="kpi-card"><div class="kpi-top">Admin Net Margin</div><div class="kpi-val" id="kpiMargin">₹0.00</div><div class="kpi-sub" id="kpiMarginAvg">35% Global Split</div></div>
-          <div class="kpi-card"><div class="kpi-top">Total Clicks</div><div class="kpi-val" id="kpiClicks">0</div><div class="kpi-sub">Selected period</div></div>
-          <div class="kpi-card"><div class="kpi-top">Total Completes</div><div class="kpi-val" id="kpiCompletes">0</div><div class="kpi-sub" id="kpiConvRate">0.0% Conv. Rate</div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h3 id="chartHeading">Daily Performance: Clicks, Completes & Revenue</h3>
-            <span class="badge b-live" id="chartLivePill">● Live Data</span>
-          </div>
-
-          <!-- Chart Time Filters -->
-          <div class="pill-row" id="chartFilterPills">
-            <button class="pill" data-range="today" onclick="setChartRange('today', this)">Today</button>
-            <button class="pill active" data-range="7d" onclick="setChartRange('7d', this)">7D</button>
-            <button class="pill" data-range="30d" onclick="setChartRange('30d', this)">30D</button>
-            <button class="pill" data-range="custom" onclick="setChartRange('custom', this)">Custom</button>
-            <button class="pill" data-range="all" onclick="setChartRange('all', this)">All Time</button>
-          </div>
-
-          <!-- Custom Date Picker -->
-          <div class="custom-date-row" id="customDateRow">
-            <input type="date" id="customStart" />
-            <span style="font-size:12px;color:var(--muted);font-weight:700">to</span>
-            <input type="date" id="customEnd" />
-            <button class="btn btn-primary btn-sm" onclick="applyCustomRange()">Apply</button>
-          </div>
-
-          <div class="chart-legend">
-            <span><i class="dot" style="background:#F59E0B"></i>Clicks (Left Axis)</span>
-            <span><i class="dot" style="background:#0EA5E9"></i>Completes (Right Axis)</span>
-            <span><i class="dot" style="background:#00D2B8"></i>Revenue ₹ (Live)</span>
-          </div>
-
-          <div id="adminChart" style="width:100%;height:260px"></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card" style="margin-bottom:0">
-            <div class="card-head"><h3>Pending Review</h3><button class="btn btn-outline btn-sm" onclick="go('applications')">Open Hub</button></div>
-            <p style="font-size:13px;color:var(--muted)" id="dashPendingTxt">0 Publisher • 0 Advertiser applications waiting for review.</p>
-          </div>
-          <div class="card" style="margin-bottom:0">
-            <div class="card-head"><h3>System Health</h3><span class="badge b-ok">Optimal</span></div>
-            <p style="font-size:13px;color:var(--muted)">Server: Render (Singapore) • Database: Neon PostgreSQL • Support: drexi10studio@gmail.com</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02. SUBMITTED APPLICATIONS REVIEW -->
-      <section id="pane-applications" class="pane">
+      <!-- 1. APPLICATIONS HUB -->
+      <section id="pane-applications" class="pane active">
         <div class="page-head">
           <div>
             <h1>Applications & Verification Hub</h1>
             <p>Approve or reject submitted Publisher & Advertiser requests</p>
           </div>
+          <button class="btn btn-outline btn-sm" onclick="loadAll()">↻ Refresh</button>
         </div>
+
         <div class="pill-row" id="appFilterPills">
-          <button class="pill active" data-f="all" onclick="filterApps('all', this)">All</button>
-          <button class="pill" data-f="publisher" onclick="filterApps('publisher', this)">Publishers</button>
-          <button class="pill" data-f="advertiser" onclick="filterApps('advertiser', this)">Advertisers</button>
-          <button class="pill" data-f="pending" onclick="filterApps('pending', this)">Pending</button>
-          <button class="pill" data-f="approved" onclick="filterApps('approved', this)">Approved</button>
+          <button class="pill active" onclick="filterApps('all', this)">All</button>
+          <button class="pill" onclick="filterApps('publisher', this)">Publishers</button>
+          <button class="pill" onclick="filterApps('advertiser', this)">Advertisers</button>
+          <button class="pill" onclick="filterApps('pending', this)">Pending</button>
+          <button class="pill" onclick="filterApps('approved', this)">Approved</button>
         </div>
-        <div class="card"><div id="applicationsList"></div></div>
+
+        <div id="appsList"></div>
       </section>
 
-      <!-- 03. MARGIN CONTROLS -->
-      <section id="pane-margins" class="pane">
+      <!-- 2. ADVERTISERS & FUNDS (PREPAID WALLET MANAGER) -->
+      <section id="pane-advertisers" class="pane">
         <div class="page-head">
           <div>
-            <h1>Network Margin & Revenue Split Controls</h1>
-            <p>Global Margin Configuration (Min 25% — Max 85% Admin Cut)</p>
+            <h1>Advertisers & Prepaid Funds</h1>
+            <p>Credit or adjust ₹ INR wallet balances directly in Neon PostgreSQL</p>
           </div>
+          <button class="btn btn-primary" onclick="openFundsModal('')">+ Add Funds to Any Email</button>
         </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px">
-            <span id="marginLabel">35% Admin / 65% Publisher</span>
-            <span style="color:var(--muted);font-size:12px">Min 25% • Max 85%</span>
-          </div>
-          <input type="range" id="marginRange" min="25" max="85" value="35" oninput="updateMarginUI(this.value)" />
-          <div class="pill-row" style="margin-top:12px">
-            <button class="pill" onclick="setMarginPreset(25)">25% Min</button>
-            <button class="pill active" onclick="setMarginPreset(35)">35%</button>
-            <button class="pill" onclick="setMarginPreset(50)">50%</button>
-            <button class="pill" onclick="setMarginPreset(65)">65%</button>
-            <button class="pill" onclick="setMarginPreset(85)">85% Max</button>
-          </div>
-          <button class="btn btn-primary" onclick="saveMargin()">Update Global Split</button>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-top">Total Advertisers</div><div class="kpi-val" id="kpiAdvCount">0</div><div class="kpi-sub">Registered</div></div>
+          <div class="kpi-card"><div class="kpi-top">Total Wallet Balance</div><div class="kpi-val" id="kpiTotalBal">₹0.00</div><div class="kpi-sub">Prepaid INR</div></div>
+          <div class="kpi-card"><div class="kpi-top">Total Spent</div><div class="kpi-val" id="kpiTotalSpent">₹0.00</div><div class="kpi-sub">Verified conversions</div></div>
+          <div class="kpi-card"><div class="kpi-top">Pending Campaigns</div><div class="kpi-val" id="kpiPendingC">0</div><div class="kpi-sub">Awaiting review</div></div>
         </div>
+
         <div class="card">
-          <div class="card-head"><h3>Real-Time Revenue Split Simulator</h3></div>
-          <p style="font-size:14px;font-weight:700" id="simTxt">Advertiser Payout: ₹100 → Admin Net Cut: ₹35 (35%) • Publisher Wallet: ₹65 (65%)</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Advertiser / Brand</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Wallet Balance (₹)</th>
+                  <th>Total Spent (₹)</th>
+                  <th>Campaigns</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="advTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- 04. ADD TASKS -->
-      <section id="pane-add-task" class="pane">
+      <!-- 3. PENDING CAMPAIGNS APPROVAL -->
+      <section id="pane-pending_campaigns" class="pane">
         <div class="page-head">
           <div>
-            <h1>Offer Creator & Task Onboarding</h1>
-            <p>Publish new rewarded tasks live to the Offerwall (Neon PostgreSQL)</p>
+            <h1>Pending Advertiser Campaigns</h1>
+            <p>Review submitted CPI/CPE campaigns and push them live to the Offerwall with your margin</p>
           </div>
+          <button class="btn btn-outline btn-sm" onclick="loadAll()">↻ Refresh</button>
+        </div>
+        <div id="pendingCampList"></div>
+      </section>
+
+      <!-- 4. LIVE OFFERS & CAPS -->
+      <section id="pane-offers" class="pane">
+        <div class="page-head">
+          <div>
+            <h1>Live Offers & Daily Caps</h1>
+            <p>Active campaigns currently served on the Drexi 10 Offerwall</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="go('add_offer')">+ Add Task</button>
         </div>
         <div class="card">
-          <form onsubmit="publishTask(event)">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Offer Title</th>
+                  <th>Category</th>
+                  <th>Bid (₹)</th>
+                  <th>Publisher Payout (₹)</th>
+                  <th>Margin</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="offersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ADD TASK MANUALLY -->
+      <section id="pane-add_offer" class="pane">
+        <div class="page-head">
+          <div><h1>Add Task Manually</h1><p>Publish a new CPI or Multi-Step CPE offer directly to Neon DB</p></div>
+        </div>
+        <div class="card">
+          <form onsubmit="publishManualOffer(event)">
+            <div class="grid-2">
+              <div class="fg"><label>Offer Title</label><input id="oTitle" type="text" required placeholder="e.g., Rope Game — Install & Play" /></div>
+              <div class="fg"><label>Tracking / Play Store URL</label><input id="oUrl" type="url" required placeholder="https://play.google.com/store/apps/details?id=..." /></div>
+            </div>
             <div class="grid-2">
               <div class="fg">
                 <label>Category</label>
-                <div class="pill-row" id="taskCatPills">
-                  <button type="button" class="pill active" data-v="Apps" onclick="pickPill('taskCatPills', this)">Apps</button>
-                  <button type="button" class="pill" data-v="Games" onclick="pickPill('taskCatPills', this)">Games</button>
-                  <button type="button" class="pill" data-v="Hot" onclick="pickPill('taskCatPills', this)">Hot Offers</button>
+                <div class="pill-row" style="margin-bottom:0">
+                  <button type="button" class="pill active" onclick="setPillVal('oCat','Games',this)">Games</button>
+                  <button type="button" class="pill" onclick="setPillVal('oCat','Apps',this)">Apps</button>
+                  <button type="button" class="pill" onclick="setPillVal('oCat','Hot',this)">Hot Offers</button>
                 </div>
+                <input type="hidden" id="oCat" value="Games" />
               </div>
               <div class="fg">
-                <label>Task Type</label>
-                <div class="pill-row" id="taskStepPills">
-                  <button type="button" class="pill active" data-v="single" onclick="pickPill('taskStepPills', this);toggleStepBuilder('single')">Single Step</button>
-                  <button type="button" class="pill" data-v="multi" onclick="pickPill('taskStepPills', this);toggleStepBuilder('multi')">Multi Step</button>
-                  <button type="button" class="pill" data-v="other" onclick="pickPill('taskStepPills', this);toggleStepBuilder('other')">Others</button>
+                <label>Advertiser Bid (₹) / Admin Margin (%)</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <input id="oBid" type="number" min="1" step="0.01" required value="30" placeholder="Bid ₹" />
+                  <input id="oMargin" type="number" min="0" max="85" required value="35" placeholder="Margin %" />
                 </div>
               </div>
             </div>
-            <div class="fg"><label>Task Title</label><input id="tTitle" type="text" required placeholder="e.g., Install Partner App & Register" /></div>
-            <div class="fg"><label>Short Description</label><input id="tDesc" type="text" required placeholder="e.g., Install, sign up and explore for 5 mins" /></div>
-            <div class="fg">
-              <label>App Icon / Task Image URL</label>
-              <div style="display:flex;gap:10px;align-items:center">
-                <input id="tImg" type="url" placeholder="https://... (Play Store icon or direct PNG/WebP URL)" oninput="previewTaskImg(this.value)" />
-                <img id="tImgPreview" src="" alt="" style="width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--border);display:none;flex-shrink:0" />
-              </div>
-            </div>
-            <div class="fg"><label>Tracking / Task URL</label><input id="tUrl" type="url" placeholder="https://play.google.com/store/apps/details?id=..." /></div>
-            <div class="grid-2">
-              <div class="fg"><label id="tBidLabel">Advertiser Bid (₹)</label><input id="tBid" type="number" min="0" step="0.01" required value="30" /></div>
-              <div class="fg"><label>Estimated Time (Minutes)</label><input id="tTime" type="number" min="1" required value="5" /></div>
-            </div>
-            <div id="multiStepBuilder" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-                <div>
-                  <strong style="font-size:13px">Multi-Step Rewards Builder</strong>
-                  <div style="font-size:11.5px;color:var(--muted)">Add each milestone and its advertiser bid (₹). Admin margin (<span id="msMarginLbl">35%</span>) is applied automatically.</div>
-                </div>
-                <button type="button" class="btn btn-outline btn-sm" onclick="addStepRow()">+ Add Step</button>
-              </div>
-              <div id="stepRowsContainer"></div>
-              <div style="font-size:12px;font-weight:700;color:var(--accent-dark);margin-top:8px" id="stepTotalSummary">Total Advertiser Bid: ₹0.00 • Publisher Payout: ₹0.00</div>
-            </div>
-            <button class="btn btn-primary btn-block" type="submit">Publish Task Live to Offerwall →</button>
+            <div class="fg"><label>Image / Icon URL (Optional)</label><input id="oImg" type="url" placeholder="https://..." /></div>
+            <div class="fg"><label>Short Description</label><textarea id="oDesc" rows="2" placeholder="Install as a new user and open the app once."></textarea></div>
+            <button type="submit" class="btn btn-primary">Publish Offer to Offerwall →</button>
           </form>
         </div>
       </section>
 
-      <!-- 05. ADVERTISERS & OFFERS -->
-      <section id="pane-advertisers" class="pane">
+      <!-- 6. POSTBACK LOGS -->
+      <section id="pane-postbacks" class="pane">
         <div class="page-head">
-          <div><h1>Advertisers & Offers Management</h1><p>Manage active brands, balances, and published offers</p></div>
-          <button class="btn btn-primary" onclick="go('add-adv')">+ Add Advertiser</button>
+          <div><h1>Postback Logs (S2S)</h1><p>Real-time conversion events received by /api/partner/postback</p></div>
+          <button class="btn btn-outline btn-sm" onclick="loadAll()">↻ Refresh</button>
         </div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Brand / Offer</th><th>Type</th><th>Payout (₹)</th><th>Status</th></tr></thead>
-              <tbody id="advOffersBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06. PUBLISHERS & APPS -->
-      <section id="pane-publishers" class="pane">
-        <div class="page-head"><div><h1>Publishers & Connected Apps</h1><p>Monitor approved developers and connected apps</p></div></div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Email</th><th>Apps</th><th>Status</th></tr></thead>
-              <tbody id="pubTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 07. PAYOUTS -->
-      <section id="pane-payouts" class="pane">
-        <div class="page-head"><div><h1>UPI Publisher Payouts & Disbursements</h1><p>India-only UPI settlements</p></div></div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-top">Total Disbursed (UPI)</div><div class="kpi-val">₹0.00</div></div>
-          <div class="kpi-card"><div class="kpi-top">Pending Queue</div><div class="kpi-val">₹0.00</div></div>
-          <div class="kpi-card"><div class="kpi-top">Mode</div><div class="kpi-val" style="font-size:17px">UPI Only</div></div>
-          <div class="kpi-card"><div class="kpi-top">Min Threshold</div><div class="kpi-val">₹500</div></div>
-        </div>
-        <div class="card"><p style="color:var(--muted);font-size:13px">No pending UPI payout requests right now. Requests submitted from Developer Portals will appear here.</p></div>
-      </section>
-
-      <!-- 08. ADD DIRECT ADVERTISER -->
-      <section id="pane-add-adv" class="pane">
-        <div class="page-head"><div><h1>Onboard Direct Advertiser Account</h1><p>Add a direct brand account manually</p></div></div>
-        <div class="card">
-          <form onsubmit="addDirectAdvertiser(event)">
-            <div class="grid-2">
-              <div class="fg"><label>Company / Brand Name</label><input id="daBrand" type="text" required placeholder="e.g., MyBrand India" /></div>
-              <div class="fg"><label>Work Email</label><input id="daEmail" type="email" required placeholder="e.g., ads@company.in" /></div>
-            </div>
-            <div class="grid-2">
-              <div class="fg"><label>GSTIN / Tax ID (Optional)</label><input id="daGst" type="text" placeholder="27AAAAA0000A1Z1" /></div>
-              <div class="fg"><label>Prepaid Deposit (₹)</label><input id="daDep" type="number" value="0" /></div>
-            </div>
-            <button class="btn btn-primary" type="submit">Create Advertiser Account & Generate API Key</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- 09. DEEP ANALYTICS -->
-      <section id="pane-analytics" class="pane">
-        <div class="page-head">
-          <div>
-            <h1>Deep Analytics & Reports</h1>
-            <p id="stateSubtitle">Real-time state-wise completion share (%) — States with 0 completes are hidden</p>
-          </div>
-          <span class="badge b-live" id="totalStateCompletes">Total Completes: 0</span>
-        </div>
-        <div class="card">
-          <div id="stateBarsWrap"></div>
-        </div>
-      </section>
-
-      <!-- 10. S2S TRACKER -->
-      <section id="pane-tracker" class="pane">
-        <div class="page-head"><div><h1>Real-Time S2S Tracker & Logs</h1><p>Monitor incoming partner postbacks and outbound webhooks</p></div></div>
         <div class="card">
           <div class="table-wrap">
             <table>
               <thead><tr><th>Time</th><th>Provider</th><th>Click ID</th><th>Event</th><th>Status</th></tr></thead>
-              <tbody id="trackerBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 11. FRAUD & SECURITY -->
-      <section id="pane-fraud" class="pane">
-        <div class="page-head"><div><h1>Fraud Prevention & Security</h1><p>Protect campaigns from VPNs, emulators, and duplicate installs</p></div></div>
-        <div class="card">
-          <div class="toggle-row"><div><strong>Block VPN & Proxy Access (India IPs Only)</strong><div style="font-size:12px;color:var(--muted)">Reject traffic coming from known VPN/proxy subnets</div></div><label class="switch"><input type="checkbox" checked onchange="showToast('VPN filter updated')" /><span class="slider"></span></label></div>
-          <div class="toggle-row"><div><strong>Device Emulator Detection</strong><div style="font-size:12px;color:var(--muted)">Block automated/emulator clicks</div></div><label class="switch"><input type="checkbox" checked onchange="showToast('Emulator shield updated')" /><span class="slider"></span></label></div>
-          <div class="toggle-row"><div><strong>Duplicate IP / Multi-Account Block</strong><div style="font-size:12px;color:var(--muted)">Allow only one install per device/offer</div></div><label class="switch"><input type="checkbox" checked onchange="showToast('Duplicate shield updated')" /><span class="slider"></span></label></div>
-        </div>
-      </section>
-
-      <!-- 12. USER LEDGER -->
-      <section id="pane-ledger" class="pane">
-        <div class="page-head"><div><h1>User Activity & Conversion Ledger</h1><p>Verified task completions from Neon PostgreSQL</p></div></div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Key</th><th>Type</th><th>Amount (₹)</th><th>Coins</th><th>Date</th></tr></thead>
-              <tbody id="adminLedgerBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 13. SUPPORT TICKETS -->
-      <section id="pane-tickets" class="pane">
-        <div class="page-head"><div><h1>Support Tickets & Disputes</h1><p>Direct email support channel: drexi10studio@gmail.com</p></div><a class="btn btn-primary" href="mailto:drexi10studio@gmail.com">Open Support Inbox</a></div>
-        <div class="card"><p style="font-size:13px;color:var(--muted)">All Offerwall user disputes redirect directly to <strong>drexi10studio@gmail.com</strong> with task name and screenshot instructions.</p></div>
-      </section>
-
-      <!-- 14. CONNECTIVITY -->
-      <section id="pane-connectivity" class="pane">
-        <div class="page-head"><div><h1>Connectivity & SDK Integration Hub</h1><p>Live endpoints and keys</p></div></div>
-        <div class="card">
-          <div class="fg"><label>Offerwall Live URL</label><div class="code-box">https://drexi-10-offerwall.onrender.com/wall/?app=leaf_earn&user_id={USER_ID}</div></div>
-          <div class="fg"><label>Postback Endpoint</label><div class="code-box">https://drexi-10-offerwall.onrender.com/api/partner/postback</div></div>
-          <div class="fg"><label>Connected Database</label><div class="code-box">Neon PostgreSQL (Singapore Region) • Connected via DATABASE_URL</div></div>
-        </div>
-      </section>
-
-      <!-- 15. SETTINGS -->
-      <section id="pane-settings" class="pane">
-        <div class="page-head"><div><h1>Global Platform Settings & Currency</h1><p>INR-only defaults and UPI payout rules</p></div></div>
-        <div class="card">
-          <div class="grid-2">
-            <div class="fg"><label>Currency Mode</label><select><option>INR ₹ Only</option></select></div>
-            <div class="fg"><label>Minimum UPI Payout Threshold (₹)</label><input type="number" value="500" /></div>
-          </div>
-          <div class="toggle-row"><div><strong>UPI Payouts Enabled</strong><div style="font-size:12px;color:var(--muted)">Toggle off to temporarily hide UPI redemption</div></div><label class="switch"><input type="checkbox" checked onchange="showToast('UPI toggle saved')" /><span class="slider"></span></label></div>
-          <button class="btn btn-primary" style="margin-top:12px" onclick="showToast('Platform settings saved')">Save Platform Settings</button>
-        </div>
-      </section>
-
-      <!-- 16. TEAM & AUDIT -->
-      <section id="pane-team" class="pane">
-        <div class="page-head"><div><h1>Team Roles, Audit Logs & System Health</h1></div></div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Member</th><th>Role</th><th>Access</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Deepak (Owner)</strong></td><td>Superadmin</td><td>All Access</td><td><span class="badge b-ok">Active</span></td></tr>
-              </tbody>
+              <tbody id="pbTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -676,23 +499,50 @@
     </div>
   </div>
 
+  <!-- Add / Adjust Funds Modal -->
+  <div id="fundsModal" class="modal-bg" onclick="if(event.target===this)closeFundsModal()">
+    <div class="modal">
+      <div class="card-head">
+        <h3>Add / Adjust Advertiser Funds (₹)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeFundsModal()">✕</button>
+      </div>
+      <div class="fg">
+        <label>Advertiser Email</label>
+        <input id="fmEmail" type="email" placeholder="contact@smartsort.in" />
+      </div>
+      <div class="fg">
+        <label>Amount (₹ INR) — Use negative (e.g. -200) to deduct</label>
+        <input id="fmAmount" type="number" step="0.01" value="1000" />
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button type="button" class="pill" onclick="document.getElementById('fmAmount').value=1000">+₹1,000</button>
+        <button type="button" class="pill" onclick="document.getElementById('fmAmount').value=2000">+₹2,000</button>
+        <button type="button" class="pill" onclick="document.getElementById('fmAmount').value=5000">+₹5,000</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="submitFunds()">Save Balance to Neon DB</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
+    let allApps = [];
     let appFilter = 'all';
-    let globalMargin = Number(localStorage.getItem('drexi_global_margin') || 35);
-    let chartRange = '7d';
-    let customStartStr = '';
-    let customEndStr = '';
-    let liveDevs = [], liveLedger = [], livePostbacks = [], liveStateStats = [];
-    let liveOffers = [];
-    let liveApplications = [];
+    let allAdvs = [];
+    let allCamps = [];
+    let allOffers = [];
+    let allPbs = [];
 
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2400);
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function setPillVal(id, val, btn) {
+      document.getElementById(id).value = val;
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
     }
 
     function go(pane, btn) {
@@ -702,487 +552,249 @@
       const target = btn || document.querySelector(`.sb-link[data-pane="${pane}"]`);
       if (target) target.classList.add('active');
       document.getElementById('sidebar').classList.remove('open');
-      if (pane === 'dashboard') drawChart();
-      if (pane === 'analytics') renderStateBars();
-    }
-
-    function pickPill(groupId, btn) {
-      document.querySelectorAll('#' + groupId + ' .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-    }
-
-    function previewTaskImg(url) {
-      const img = document.getElementById('tImgPreview');
-      const v = String(url || '').trim();
-      if (v && v.startsWith('http')) { img.src = v; img.style.display = 'block'; }
-      else { img.style.display = 'none'; }
-    }
-
-    function toggleStepBuilder(type) {
-      const box = document.getElementById('multiStepBuilder');
-      const isMulti = type === 'multi';
-      box.style.display = isMulti ? 'block' : 'none';
-      document.getElementById('msMarginLbl').textContent = globalMargin + '%';
-      document.getElementById('tBidLabel').textContent = isMulti ? 'Total Advertiser Bid (₹ — auto-summed from steps)' : 'Advertiser Bid (₹)';
-      if (isMulti && !document.querySelectorAll('#stepRowsContainer .step-row').length) {
-        addStepRow('Install & Open App', 6);
-        addStepRow('Complete Level 3', 8);
-      }
-      recalcStepTotals();
-    }
-
-    function addStepRow(title = '', bid = '') {
-      const wrap = document.getElementById('stepRowsContainer');
-      const row = document.createElement('div');
-      row.className = 'step-row';
-      row.style.cssText = 'display:grid;grid-template-columns:1fr 120px 36px;gap:8px;margin-bottom:8px;align-items:center';
-      row.innerHTML = `
-        <input type="text" class="step-title-inp" placeholder="e.g., Complete Level 3" value="${String(title).replace(/"/g,'&quot;')}" />
-        <input type="number" class="step-bid-inp" min="0" step="0.01" placeholder="Bid ₹" value="${bid}" oninput="recalcStepTotals()" />
-        <button type="button" class="btn btn-outline btn-sm" style="padding:8px 0;color:#DC2626" onclick="this.parentElement.remove();recalcStepTotals()">✕</button>
-      `;
-      wrap.appendChild(row);
-      recalcStepTotals();
-    }
-
-    function recalcStepTotals() {
-      const bids = Array.from(document.querySelectorAll('#stepRowsContainer .step-bid-inp')).map(i => Number(i.value || 0));
-      const sum = bids.reduce((a, b) => a + b, 0);
-      const pub = Math.round(sum * ((100 - globalMargin) / 100) * 100) / 100;
-      const el = document.getElementById('stepTotalSummary');
-      if (el) el.textContent = `Total Advertiser Bid: ₹${sum.toFixed(2)} • Publisher Payout (${100 - globalMargin}%): ₹${pub.toFixed(2)}`;
-      const isMulti = (document.querySelector('#taskStepPills .pill.active') || {}).dataset?.v === 'multi';
-      if (isMulti && sum > 0) document.getElementById('tBid').value = sum;
-    }
-
-    async function publishTask(e) {
-      e.preventDefault();
-      const title = document.getElementById('tTitle').value.trim();
-      const description = document.getElementById('tDesc').value.trim();
-      const image_url = document.getElementById('tImg').value.trim();
-      const tracking_url = document.getElementById('tUrl').value.trim();
-      const category = document.querySelector('#taskCatPills .pill.active').dataset.v;
-      const step_type = document.querySelector('#taskStepPills .pill.active').dataset.v;
-      const est_minutes = Number(document.getElementById('tTime').value || 5);
-      let advertiser_bid_inr = Number(document.getElementById('tBid').value || 0);
-      let milestones = [];
-
-      if (step_type === 'multi') {
-        milestones = Array.from(document.querySelectorAll('#stepRowsContainer .step-row')).map(r => ({
-          title: r.querySelector('.step-title-inp').value.trim(),
-          bid_inr: Number(r.querySelector('.step-bid-inp').value || 0)
-        })).filter(m => m.title);
-        if (!milestones.length) return showToast('Add at least one step for Multi Step task.');
-        advertiser_bid_inr = milestones.reduce((s, m) => s + m.bid_inr, 0);
-      }
-
-      try {
-        const res = await fetch('/api/admin/offers', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title, description, category, step_type, image_url, tracking_url,
-            advertiser_bid_inr, admin_margin_pct: globalMargin, est_minutes, milestones
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to publish');
-        e.target.reset();
-        document.getElementById('tImgPreview').style.display = 'none';
-        document.getElementById('stepRowsContainer').innerHTML = '';
-        toggleStepBuilder('single');
-        document.querySelectorAll('#taskStepPills .pill').forEach(p => p.classList.toggle('active', p.dataset.v === 'single'));
-        await renderAdvOffers(true);
-        showToast('Task published live to Neon DB & Offerwall!');
-      } catch (err) {
-        showToast('Error: ' + err.message);
-      }
-    }
-
-    async function deleteOffer(id) {
-      if (!confirm('Delete this offer from Neon DB?')) return;
-      try {
-        const res = await fetch('/api/admin/offers/' + id, { method: 'DELETE' });
-        if (!res.ok) throw new Error('Delete failed');
-        liveOffers = liveOffers.filter(o => String(o.id) !== String(id));
-        renderAdvOffers(false);
-        showToast('Offer deleted from database.');
-      } catch (e) {
-        showToast('Failed to delete offer.');
-      }
-    }
-
-    async function renderAdvOffers(refetch = true) {
-      if (refetch) {
-        try {
-          const res = await fetch('/api/admin/offers');
-          if (res.ok) {
-            const d = await res.json();
-            liveOffers = Array.isArray(d.offers) ? d.offers : [];
-          }
-        } catch (e) {}
-      }
-      const b = document.getElementById('advOffersBody');
-      if (!liveOffers.length) {
-        b.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">No live offers in Neon DB yet. Add one from Add Tasks!</td></tr>';
-        return;
-      }
-      b.innerHTML = liveOffers.map(t => `
-        <tr>
-          <td>
-            <div style="display:flex;align-items:center;gap:9px">
-              ${t.image_url ? `<img src="${t.image_url}" style="width:28px;height:28px;border-radius:7px;object-fit:cover" onerror="this.remove()" />` : ''}
-              <strong>${t.title}</strong>
-            </div>
-          </td>
-          <td>${t.category || 'Apps'} (${t.step_type || 'single'}${Array.isArray(t.milestones_json) && t.milestones_json.length ? ' • ' + t.milestones_json.length + ' steps' : ''})</td>
-          <td>₹${Number(t.advertiser_bid_inr || 0).toFixed(2)} <span style="font-size:11px;color:var(--muted)">(Pub: ₹${Number(t.payout_inr || 0).toFixed(2)})</span></td>
-          <td style="display:flex;gap:6px;align-items:center">
-            <span class="badge b-ok">Live</span>
-            <button class="btn btn-outline btn-sm" style="border-color:#FCA5A5;color:#DC2626" onclick="deleteOffer('${t.id}')">Delete</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function toISO(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-    function fmtShort(iso) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-      return `${d} ${months[m - 1]}`;
-    }
-    function getDateList(range) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const days = [];
-      if (range === 'today') {
-        days.push(toISO(today));
-      } else if (range === '7d') {
-        for (let i = 6; i >= 0; i--) {
-          const d = new Date(today);
-          d.setDate(today.getDate() - i);
-          days.push(toISO(d));
-        }
-      } else if (range === '30d') {
-        for (let i = 29; i >= 0; i--) {
-          const d = new Date(today);
-          d.setDate(today.getDate() - i);
-          days.push(toISO(d));
-        }
-      } else if (range === 'custom' && customStartStr && customEndStr) {
-        const cur = new Date(customStartStr + 'T00:00:00');
-        const end = new Date(customEndStr + 'T00:00:00');
-        let guard = 0;
-        while (cur <= end && guard < 180) {
-          days.push(toISO(cur));
-          cur.setDate(cur.getDate() + 1);
-          guard++;
-        }
-      } else if (range === 'all') {
-        const allDates = new Set();
-        livePostbacks.forEach(p => { if (p.created_at) allDates.add(String(p.created_at).slice(0, 10)); });
-        liveLedger.forEach(l => { if (l.created_at) allDates.add(String(l.created_at).slice(0, 10)); });
-        if (allDates.size) return Array.from(allDates).sort();
-        for (let i = 6; i >= 0; i--) {
-          const d = new Date(today);
-          d.setDate(today.getDate() - i);
-          days.push(toISO(d));
-        }
-      }
-      return days.length ? days : [toISO(today)];
-    }
-
-    function setChartRange(range, btn) {
-      chartRange = range;
-      document.querySelectorAll('#chartFilterPills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const customRow = document.getElementById('customDateRow');
-      if (range === 'custom') {
-        customRow.classList.add('open');
-        const todayIso = toISO(new Date());
-        if (!document.getElementById('customEnd').value) document.getElementById('customEnd').value = todayIso;
-        if (!document.getElementById('customStart').value) {
-          const d = new Date(); d.setDate(d.getDate() - 6);
-          document.getElementById('customStart').value = toISO(d);
-        }
-        return;
-      }
-      customRow.classList.remove('open');
-      drawChart();
-    }
-
-    function applyCustomRange() {
-      customStartStr = document.getElementById('customStart').value;
-      customEndStr = document.getElementById('customEnd').value;
-      if (!customStartStr || !customEndStr) return showToast('Select both start and end dates.');
-      if (customStartStr > customEndStr) return showToast('Start date must be before end date.');
-      drawChart();
-    }
-
-    function drawChart() {
-      const dates = getDateList(chartRange);
-      const clickMap = {}, compMap = {}, revMap = {};
-      dates.forEach(d => { clickMap[d] = 0; compMap[d] = 0; revMap[d] = 0; });
-
-      livePostbacks.forEach(p => {
-        const d = p.created_at ? String(p.created_at).slice(0, 10) : '';
-        if (d in clickMap) clickMap[d] += 1;
-      });
-      liveLedger.forEach(l => {
-        const d = l.created_at ? String(l.created_at).slice(0, 10) : '';
-        if (d in compMap) {
-          compMap[d] += 1;
-          revMap[d] += Number(l.amount_inr || 0);
-        }
-      });
-
-      const clicksArr = dates.map(d => clickMap[d]);
-      const compsArr = dates.map(d => compMap[d]);
-      const revArr = dates.map(d => revMap[d]);
-
-      const totalClicks = clicksArr.reduce((a, b) => a + b, 0);
-      const totalComps = compsArr.reduce((a, b) => a + b, 0);
-      const cr = totalClicks > 0 ? ((totalComps / totalClicks) * 100).toFixed(1) : '0.0';
-
-      document.getElementById('kpiClicks').textContent = totalClicks.toLocaleString('en-IN');
-      document.getElementById('kpiCompletes').textContent = totalComps.toLocaleString('en-IN');
-      document.getElementById('kpiConvRate').textContent = `${cr}% Conv. Rate`;
-      document.getElementById('dateRangeSubtitle').textContent = `Real-time tracking • ${fmtShort(dates[0])} to ${fmtShort(dates[dates.length - 1])}`;
-
-      const maxClick = Math.max(1, ...clicksArr);
-      const maxComp = Math.max(1, ...compsArr);
-      const maxRev = Math.max(1, ...revArr);
-
-      const W = 700, H = 250, pL = 44, pR = 44, pT = 22, pB = 34;
-      const plotW = W - pL - pR;
-      const plotH = H - pT - pB;
-
-      const xPos = (i) => dates.length === 1 ? pL + plotW / 2 : pL + (i * plotW) / (dates.length - 1);
-      const yClick = (v) => pT + plotH - (v / maxClick) * plotH;
-      const yComp = (v) => pT + plotH - (v / maxComp) * plotH;
-      const yRev = (v) => pT + plotH - (v / maxRev) * plotH;
-
-      const makePath = (arr, yFn) => arr.map((v, i) => `${xPos(i).toFixed(1)},${yFn(v).toFixed(1)}`).join(' ');
-      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(t => {
-        const y = (pT + plotH - t * plotH).toFixed(1);
-        return `
-          <line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#EDF2F0" stroke-width="1"/>
-          <text x="${pL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="10.5" fill="#64748B">${Math.round(maxClick * t)}</text>
-          <text x="${W - pR + 8}" y="${Number(y) + 4}" text-anchor="start" font-size="10.5" fill="#0EA5E9">${Math.round(maxComp * t)}</text>
-        `;
-      }).join('');
-
-      const step = Math.max(1, Math.ceil(dates.length / 7));
-      const xLabels = dates.map((d, i) => (i % step === 0 || i === dates.length - 1) ? `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#64748B">${fmtShort(d)}</text>` : '').join('');
-      const dots = (arr, yFn, color) => arr.map((v, i) => `<circle cx="${xPos(i).toFixed(1)}" cy="${yFn(v).toFixed(1)}" r="${dates.length <= 10 ? 3.5 : 2}" fill="${color}"/>`).join('');
-
-      document.getElementById('adminChart').innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block">
-          ${gridLines}
-          <text x="12" y="${pT + plotH / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#F59E0B" transform="rotate(-90 12 ${pT + plotH / 2})">Clicks</text>
-          <text x="${W - 10}" y="${pT + plotH / 2}" text-anchor="middle" font-size="10" font-weight="700" fill="#0EA5E9" transform="rotate(90 ${W - 10} ${pT + plotH / 2})">Completes</text>
-          <line x1="${pL}" y1="${pT + plotH}" x2="${W - pR}" y2="${pT + plotH}" stroke="#CBD5E1" stroke-width="1"/>
-          ${dates.length > 1 ? `<polyline fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${makePath(clicksArr, yClick)}"/>` : ''}
-          ${dates.length > 1 ? `<polyline fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${makePath(compsArr, yComp)}"/>` : ''}
-          ${dates.length > 1 ? `<polyline fill="none" stroke="#00D2B8" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round" points="${makePath(revArr, yRev)}"/>` : ''}
-          ${dots(clicksArr, yClick, '#F59E0B')}
-          ${dots(compsArr, yComp, '#0EA5E9')}
-          ${dots(revArr, yRev, '#00D2B8')}
-          ${xLabels}
-        </svg>
-      `;
-    }
-
-    function renderStateBars() {
-      const counts = {};
-      liveLedger.forEach(l => {
-        const st = (l.state || l.region || '').trim();
-        if (st) counts[st] = (counts[st] || 0) + 1;
-      });
-      if (Array.isArray(liveStateStats) && liveStateStats.length) {
-        liveStateStats.forEach(s => {
-          const st = (s.state || '').trim();
-          const c = Number(s.completes || s.count || 0);
-          if (st && c > 0) counts[st] = c;
-        });
-      }
-
-      const entries = Object.entries(counts).filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1]);
-      const total = entries.reduce((sum, [, c]) => sum + c, 0);
-      document.getElementById('totalStateCompletes').textContent = `Total Completes: ${total}`;
-
-      const wrap = document.getElementById('stateBarsWrap');
-      if (!entries.length || total === 0) {
-        wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:12px 0">No state-wise completions recorded yet.</p>';
-        return;
-      }
-
-      wrap.innerHTML = entries.map(([state, count]) => {
-        const pct = (count / total) * 100;
-        return `
-          <div class="state-row">
-            <div class="state-top">
-              <span>${state}</span>
-              <span>${count} / ${total} <span class="state-meta">(${pct.toFixed(1)}%)</span></span>
-            </div>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(2)}%"></div></div>
-          </div>
-        `;
-      }).join('');
     }
 
     function filterApps(f, btn) {
       appFilter = f;
       document.querySelectorAll('#appFilterPills .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      renderApplications(false);
+      renderApps();
     }
 
-    async function deleteApp(role, id) {
-      if (!confirm(`Permanently delete this ${role} application from database?`)) return;
-      try {
-        const res = await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
-        if (!res.ok) throw new Error('Delete failed');
-        liveApplications = liveApplications.filter(x => String(x.id) !== String(id));
-        renderApplications(false);
-        showToast(`${role} deleted`);
-      } catch (e) {
-        showToast('Failed to delete application.');
-      }
-    }
-
-    async function updateAppStatus(role, id, newStatus) {
-      try {
-        const res = await fetch(`/api/admin/applications/${id}/status`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
-        });
-        if (!res.ok) throw new Error('Update failed');
-        const idx = liveApplications.findIndex(x => String(x.id) === String(id));
-        if (idx !== -1) liveApplications[idx].status = newStatus;
-        renderApplications(false);
-        showToast(`${role} marked as ${newStatus}`);
-      } catch (e) {
-        showToast('Failed to update status.');
-      }
-    }
-
-    async function renderApplications(refetch = true) {
-      if (refetch) {
-        try {
-          const res = await fetch('/api/admin/applications');
-          if (res.ok) {
-            const d = await res.json();
-            liveApplications = Array.isArray(d.applications) ? d.applications : [];
-          }
-        } catch (e) {}
-      }
-
-      const all = liveApplications;
-      const pending = all.filter(x => x.status === 'pending');
-      document.getElementById('sbPendingCount').textContent = pending.length;
-      const pPub = pending.filter(x => x.role === 'publisher').length;
-      const pAdv = pending.filter(x => x.role === 'advertiser').length;
-      document.getElementById('dashPendingTxt').textContent = `${pPub} Publisher • ${pAdv} Advertiser applications waiting for review.`;
-
-      const filtered = all.filter(x => {
-        if (appFilter === 'publisher') return x.role === 'publisher';
-        if (appFilter === 'advertiser') return x.role === 'advertiser';
-        if (appFilter === 'pending') return x.status === 'pending';
-        if (appFilter === 'approved') return x.status === 'approved';
-        return true;
+    function renderApps() {
+      const box = document.getElementById('appsList');
+      const filtered = allApps.filter(a => {
+        if (appFilter === 'all') return true;
+        if (appFilter === 'publisher' || appFilter === 'advertiser') return a.role === appFilter;
+        return a.status === appFilter;
       });
-
-      const box = document.getElementById('applicationsList');
       if (!filtered.length) {
-        box.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:10px 0">No applications found in this filter.</p>';
+        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">No matching applications found.</div>';
         return;
       }
-
       box.innerHTML = filtered.map(a => `
-        <div class="app-item">
+        <div class="app-card">
           <div>
-            <strong>${a.name} • ${a.studio_or_brand || 'Partner'}</strong>
-            <span class="badge ${a.role === 'publisher' ? 'b-live' : 'b-warn'}" style="margin-left:6px">${a.role}</span>
-            <span class="badge ${a.status === 'approved' ? 'b-ok' : a.status === 'rejected' ? 'b-err' : 'b-warn'}" style="margin-left:4px">${a.status}</span>
-            <div style="font-size:12px;color:var(--muted);margin-top:3px">${a.email} • ${a.app_or_site_url || ''}</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+              <strong style="font-size:14.5px">${a.name} • ${a.studio_or_brand || 'Independent'}</strong>
+              <span class="badge b-live">${a.role}</span>
+              <span class="badge ${a.status === 'approved' ? 'b-ok' : a.status === 'rejected' ? 'b-err' : 'b-warn'}">${a.status}</span>
+            </div>
+            <div style="font-size:12.2px;color:var(--muted)">${a.email} ${a.app_or_site_url ? '• ' + a.app_or_site_url : ''}</div>
           </div>
-          <div style="display:flex;gap:6px">
-            ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','approved')">Approve</button>` : ''}
-            ${a.status !== 'rejected' ? `<button class="btn btn-danger btn-sm" onclick="updateAppStatus('${a.role}','${a.id}','rejected')">Reject</button>` : ''}
-            <button class="btn btn-outline btn-sm" style="border-color:#FCA5A5;color:#DC2626;" onclick="deleteApp('${a.role}','${a.id}')">Delete</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${a.status !== 'approved' ? `<button class="btn btn-ok btn-sm" onclick="setAppStatus(${a.id},'approved')">Approve</button>` : ''}
+            ${a.status !== 'rejected' ? `<button class="btn btn-danger btn-sm" onclick="setAppStatus(${a.id},'rejected')">Reject</button>` : ''}
+            <button class="btn btn-outline btn-sm" onclick="deleteApp(${a.id})">Delete</button>
           </div>
         </div>
       `).join('');
     }
 
-    function updateMarginUI(v) {
-      globalMargin = Number(v);
-      const pub = 100 - globalMargin;
-      document.getElementById('marginLabel').textContent = `${globalMargin}% Admin / ${pub}% Publisher`;
-      document.getElementById('simTxt').textContent = `Advertiser Payout: ₹100 → Admin Net Cut: ₹${globalMargin} (${globalMargin}%) • Publisher Wallet: ₹${pub} (${pub}%)`;
-      document.getElementById('kpiMarginAvg').textContent = `${globalMargin}% Global Split`;
-      if (document.getElementById('msMarginLbl')) document.getElementById('msMarginLbl').textContent = globalMargin + '%';
-      recalcStepTotals();
+    async function setAppStatus(id, status) {
+      const res = await fetch(`/api/admin/applications/${id}/status`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) { showToast(`Application ${status}!`); loadAll(); }
+      else showToast('Error updating status');
     }
-    function setMarginPreset(v) { document.getElementById('marginRange').value = v; updateMarginUI(v); }
-    function saveMargin() { localStorage.setItem('drexi_global_margin', String(globalMargin)); showToast(`Global margin saved: ${globalMargin}%`); }
 
-    function addDirectAdvertiser(e) {
+    async function deleteApp(id) {
+      if (!confirm('Permanently delete this application?')) return;
+      const res = await fetch(`/api/admin/applications/${id}`, { method: 'DELETE' });
+      if (res.ok) { showToast('Application deleted'); loadAll(); }
+    }
+
+    function openFundsModal(email) {
+      document.getElementById('fmEmail').value = email || '';
+      document.getElementById('fmAmount').value = 1000;
+      document.getElementById('fundsModal').classList.add('open');
+    }
+    function closeFundsModal() { document.getElementById('fundsModal').classList.remove('open'); }
+
+    async function submitFunds() {
+      const email = document.getElementById('fmEmail').value.trim();
+      const amount_inr = Number(document.getElementById('fmAmount').value || 0);
+      if (!email || !amount_inr) { showToast('Enter valid email and amount'); return; }
+      const res = await fetch('/api/admin/advertiser-funds', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, amount_inr })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast(`Wallet updated! New Balance: ₹${Number(data.wallet.balance_inr).toFixed(2)}`);
+        closeFundsModal();
+        loadAll();
+      } else {
+        showToast('Error: ' + (data.error || 'Failed'));
+      }
+    }
+
+    function renderAdvertisers() {
+      const tb = document.getElementById('advTableBody');
+      const totalBal = allAdvs.reduce((s, a) => s + Number(a.balance_inr || 0), 0);
+      const totalSpent = allAdvs.reduce((s, a) => s + Number(a.total_spent_inr || 0), 0);
+      const pendingC = allCamps.filter(c => c.status === 'pending').length;
+
+      document.getElementById('kpiAdvCount').textContent = allAdvs.length;
+      document.getElementById('kpiTotalBal').textContent = `₹${totalBal.toFixed(2)}`;
+      document.getElementById('kpiTotalSpent').textContent = `₹${totalSpent.toFixed(2)}`;
+      document.getElementById('kpiPendingC').textContent = pendingC;
+
+      if (!allAdvs.length) {
+        tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">No advertisers found yet.</td></tr>';
+        return;
+      }
+      tb.innerHTML = allAdvs.map(a => `
+        <tr>
+          <td><strong>${a.studio_or_brand || a.name}</strong><div style="font-size:11px;color:var(--muted)">${a.name}</div></td>
+          <td>${a.email}</td>
+          <td><span class="badge ${a.status === 'approved' ? 'b-ok' : 'b-warn'}">${a.status}</span></td>
+          <td><strong style="color:var(--accent-dark)">₹${Number(a.balance_inr || 0).toFixed(2)}</strong></td>
+          <td>₹${Number(a.total_spent_inr || 0).toFixed(2)}</td>
+          <td>${a.campaigns_count || 0} (${a.pending_count || 0} pending)</td>
+          <td><button class="btn btn-primary btn-sm" onclick="openFundsModal('${a.email}')">+ Add Funds</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPendingCampaigns() {
+      const box = document.getElementById('pendingCampList');
+      const pend = allCamps.filter(c => c.status === 'pending');
+      if (!pend.length) {
+        box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">No pending campaigns awaiting approval right now.</div>';
+        return;
+      }
+      box.innerHTML = pend.map(c => `
+        <div class="app-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+              <strong style="font-size:14.5px">${c.title}</strong>
+              <span class="badge b-live">${c.category}</span>
+              <span class="badge b-warn">${c.step_type === 'multi' ? 'CPE Multi-Step' : 'CPI Single'}</span>
+            </div>
+            <div style="font-size:12.2px;color:var(--muted)">
+              By: <strong>${c.advertiser_email}</strong> • Bid: <strong>₹${Number(c.bid_inr).toFixed(2)}</strong> • Daily Cap: <strong>₹${Number(c.daily_cap_inr).toFixed(2)}</strong>
+            </div>
+            <div style="font-size:11.5px;color:#475569;margin-top:4px">${c.tracking_url}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <input type="number" id="m_${c.id}" value="35" min="0" max="85" style="width:74px;padding:5px 8px;font-size:12px" title="Admin Margin %" />
+            <button class="btn btn-ok btn-sm" onclick="approveCamp(${c.id})">Approve & Go Live</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectCamp(${c.id})">Reject</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function approveCamp(id) {
+      const margin = Number(document.getElementById('m_' + id)?.value ?? 35);
+      const res = await fetch(`/api/admin/campaigns/${id}/approve`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ admin_margin_pct: margin })
+      });
+      if (res.ok) { showToast('Campaign approved & live on Offerwall!'); loadAll(); }
+      else showToast('Error approving campaign');
+    }
+
+    async function rejectCamp(id) {
+      const res = await fetch(`/api/admin/campaigns/${id}/reject`, { method: 'POST' });
+      if (res.ok) { showToast('Campaign rejected'); loadAll(); }
+    }
+
+    function renderOffers() {
+      const tb = document.getElementById('offersTableBody');
+      if (!allOffers.length) {
+        tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px">No live offers yet.</td></tr>';
+        return;
+      }
+      tb.innerHTML = allOffers.map(o => `
+        <tr>
+          <td><strong>${o.title}</strong></td>
+          <td>${o.category || 'Apps'}</td>
+          <td>₹${Number(o.advertiser_bid_inr || 0).toFixed(2)}</td>
+          <td>₹${Number(o.payout_inr || 0).toFixed(2)}</td>
+          <td>${o.admin_margin_pct || 35}%</td>
+          <td><span class="badge ${o.status === 'live' ? 'b-ok' : 'b-warn'}">${o.status}</span></td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteOffer(${o.id})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function deleteOffer(id) {
+      if (!confirm('Delete this offer from Offerwall?')) return;
+      const res = await fetch(`/api/admin/offers/${id}`, { method: 'DELETE' });
+      if (res.ok) { showToast('Offer deleted'); loadAll(); }
+    }
+
+    async function publishManualOffer(e) {
       e.preventDefault();
-      const brand = document.getElementById('daBrand').value.trim();
-      const email = document.getElementById('daEmail').value.trim();
-      const list = JSON.parse(localStorage.getItem('drexi_advertiser_applications') || '[]');
-      list.unshift({ id: 'ADV_' + Date.now(), name: brand, brand, email, status: 'approved', createdAt: new Date().toISOString() });
-      localStorage.setItem('drexi_advertiser_applications', JSON.stringify(list));
-      e.target.reset();
-      renderApplications();
-      showToast('Direct advertiser added & approved.');
+      const payload = {
+        title: document.getElementById('oTitle').value.trim(),
+        tracking_url: document.getElementById('oUrl').value.trim(),
+        category: document.getElementById('oCat').value,
+        advertiser_bid_inr: Number(document.getElementById('oBid').value || 0),
+        admin_margin_pct: Number(document.getElementById('oMargin').value || 35),
+        image_url: document.getElementById('oImg').value.trim(),
+        description: document.getElementById('oDesc').value.trim(),
+        step_type: 'single'
+      };
+      const res = await fetch('/api/admin/offers', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) { showToast('Offer published live!'); e.target.reset(); loadAll(); go('offers'); }
+      else showToast('Error publishing offer');
     }
 
-    async function loadAdminData() {
+    function renderPostbacks() {
+      const tb = document.getElementById('pbTableBody');
+      if (!allPbs.length) {
+        tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px">No postback events yet.</td></tr>';
+        return;
+      }
+      tb.innerHTML = allPbs.map(p => `
+        <tr>
+          <td>${p.created_at || '-'}</td>
+          <td>${p.provider || '-'}</td>
+          <td>${p.click_id || '-'}</td>
+          <td>${p.event_type || '-'}</td>
+          <td><span class="badge ${p.accepted ? 'b-ok' : 'b-warn'}">${p.accepted ? '200 OK' : 'ERR'}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadAll() {
       try {
-        const res = await fetch('/api/admin/overview');
-        if (res.ok) {
-          const d = await res.json();
-          if (d.kpis) {
-            document.getElementById('kpiGross').textContent = '₹' + Number(d.kpis.gross_advertiser_inr || 0).toFixed(2);
-            document.getElementById('kpiMargin').textContent = '₹' + Number(d.kpis.platform_margin_inr || 0).toFixed(2);
-          }
-          liveDevs = Array.isArray(d.developers) ? d.developers : [];
-          liveLedger = Array.isArray(d.ledger) ? d.ledger : [];
-          livePostbacks = Array.isArray(d.postbacks) ? d.postbacks : [];
-          liveStateStats = Array.isArray(d.states) ? d.states : [];
-        }
+        const r1 = await fetch('/api/admin/applications');
+        if (r1.ok) { const d = await r1.json(); allApps = d.applications || []; }
+      } catch {}
+      try {
+        const r2 = await fetch('/api/admin/advertisers');
+        if (r2.ok) { const d = await r2.json(); allAdvs = d.advertisers || []; allCamps = d.campaigns || []; }
+      } catch {}
+      try {
+        const r3 = await fetch('/api/admin/offers');
+        if (r3.ok) { const d = await r3.json(); allOffers = d.offers || []; }
+      } catch {}
+      try {
+        const r4 = await fetch('/api/admin/overview');
+        if (r4.ok) { const d = await r4.json(); allPbs = d.postbacks || []; }
       } catch {}
 
-      document.getElementById('pubTableBody').innerHTML = liveDevs.length
-        ? liveDevs.map(x => `<tr><td><strong>${x.name}</strong></td><td>${x.email}</td><td>${x.app_count || 0}</td><td><span class="badge b-ok">${x.status}</span></td></tr>`).join('')
-        : '<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:16px">No live publishers in DB yet.</td></tr>';
+      document.getElementById('cntApps').textContent = allApps.length;
+      document.getElementById('cntAdvs').textContent = allAdvs.length;
+      document.getElementById('cntPendingCamp').textContent = allCamps.filter(c => c.status === 'pending').length;
 
-      document.getElementById('adminLedgerBody').innerHTML = liveLedger.length
-        ? liveLedger.map(l => `<tr><td>${l.idempotency_key}</td><td>${l.entry_type}</td><td>₹${Number(l.amount_inr || 0).toFixed(2)}</td><td>${l.reward_coins || 0}</td><td>${l.created_at || '-'}</td></tr>`).join('')
-        : '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:16px">No conversions yet.</td></tr>';
-
-      document.getElementById('trackerBody').innerHTML = livePostbacks.length
-        ? livePostbacks.map(p => `<tr><td>${p.created_at || '-'}</td><td>${p.provider}</td><td>${p.click_id || '-'}</td><td>${p.event_type}</td><td><span class="badge ${p.accepted ? 'b-ok' : 'b-err'}">${p.http_status || (p.accepted ? '200' : 'ERR')}</span></td></tr>`).join('')
-        : '<tr><td colspan="5" style="color:var(--muted);text-align:center;padding:16px">No postback logs yet.</td></tr>';
-
-      document.getElementById('marginRange').value = globalMargin;
-      updateMarginUI(globalMargin);
-      renderApplications();
-      renderAdvOffers(true);
-      drawChart();
-      renderStateBars();
+      renderApps();
+      renderAdvertisers();
+      renderPendingCampaigns();
+      renderOffers();
+      renderPostbacks();
     }
 
-    loadAdminData();
+    loadAll();
   </script>
 </body>
 </html>
