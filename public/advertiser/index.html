@@ -745,8 +745,8 @@
   <div id="fundsModal" class="modal-bg" onclick="if(event.target===this)closeFundsModal()">
     <div class="modal">
       <div class="card-head"><h3>Add Prepaid Funds (UPI)</h3><button class="btn btn-outline btn-sm" onclick="closeFundsModal()">✕</button></div>
-      <div class="fg"><label>Amount (₹ INR)</label><input id="fundAmt" type="number" min="100" value="500" /></div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Send an email request with your preferred budget and we will share the official Drexi 10 UPI details for instant wallet credit.</p>
+      <div class="fg"><label>Amount (₹ INR)</label><input id="fundAmt" type="number" min="1000" value="1000" /></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Minimum prepaid top-up is <strong>₹1,000 INR</strong>. Submit your request and we will share the official Drexi 10 UPI details for wallet credit.</p>
       <button class="btn btn-primary btn-block" onclick="requestTopup()">Request UPI Payment Details</button>
     </div>
   </div>
@@ -782,7 +782,7 @@
     function openFundsModal() { document.getElementById('fundsModal').classList.add('open'); }
     function closeFundsModal() { document.getElementById('fundsModal').classList.remove('open'); }
     function requestTopup() {
-      const amt = document.getElementById('fundAmt').value || 500;
+      const amt = Number(document.getElementById('fundAmt').value || 0); if (amt < 1000) { showToast('Minimum top-up amount is ₹1,000 INR'); return; }
       closeFundsModal();
       window.location.href = `mailto:drexi10studio@gmail.com?subject=UPI%20Top-Up%20Request%20-%20Rs%20${amt}&body=Hi%20Drexi%2010%20Team,%20please%20share%20UPI%20details%20to%20add%20Rs%20${amt}%20to%20my%20advertiser%20wallet.`;
     }
@@ -813,17 +813,42 @@
       wrap.appendChild(d);
     }
 
-    function submitCampaignDraft(e) {
+    async function submitCampaignDraft(e) {
       e.preventDefault();
+      const u = JSON.parse(localStorage.getItem('drexi_adv_user') || 'null') || {};
+      const email = u.email || 'contact@smartsort.in';
       const title = document.getElementById('cTitle').value.trim();
-      const url = document.getElementById('cUrl').value.trim();
-      const bid = document.getElementById('cBid').value;
-      const cap = document.getElementById('cCap').value;
-      const type = document.getElementById('cType').value;
-      const desc = document.getElementById('cDesc').value.trim();
-      const body = `Campaign: ${title}%0AType: ${type}%0ABid: Rs ${bid}%0ADaily Cap: Rs ${cap}%0AURL: ${url}%0ANotes: ${desc}`;
-      showToast('Opening email to submit campaign for approval...');
-      window.location.href = `mailto:drexi10studio@gmail.com?subject=New%20Advertiser%20Campaign:%20${encodeURIComponent(title)}&body=${body}`;
+      const tracking_url = document.getElementById('cUrl').value.trim();
+      const category = document.getElementById('cCat').value;
+      const step_type = document.getElementById('cType').value;
+      const bid_inr = Number(document.getElementById('cBid').value || 0);
+      const daily_cap_inr = Number(document.getElementById('cCap').value || 500);
+      const description = document.getElementById('cDesc').value.trim();
+
+      let milestones = [];
+      if (step_type === 'multi') {
+        document.querySelectorAll('#advStepsWrap .adv-step-row').forEach(r => {
+          const t = r.querySelector('.st-t')?.value?.trim();
+          const b = Number(r.querySelector('.st-b')?.value || 0);
+          if (t && b > 0) milestones.push({ title: t, bid_inr: b });
+        });
+      }
+
+      try {
+        const res = await fetch('/api/advertiser/campaigns', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ advertiser_email: email, title, tracking_url, category, step_type, bid_inr, daily_cap_inr, description, milestones })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to save campaign');
+        showToast('Campaign submitted! Pending Admin approval.');
+        e.target.reset();
+        loadData();
+        go('campaigns');
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
     }
 
     async function sendTestS2S() {
@@ -911,6 +936,20 @@
     }
 
     async function loadData() {
+      try {
+        const u = JSON.parse(localStorage.getItem('drexi_adv_user') || 'null') || {};
+        const email = u.email || 'contact@smartsort.in';
+        const rw = await fetch('/api/advertiser/wallet?email=' + encodeURIComponent(email));
+        if (rw.ok) {
+          const dw = await rw.json();
+          const bal = Number(dw.balance_inr || 0);
+          const sp = Number(dw.total_spent_inr || 0);
+          document.getElementById('topBalance').textContent = `₹${bal.toFixed(2)} INR`;
+          document.getElementById('billBal').textContent = `₹${bal.toFixed(2)}`;
+          document.getElementById('billSpent').textContent = `₹${sp.toFixed(2)}`;
+          document.getElementById('kpiSpend').textContent = `₹${sp.toFixed(2)}`;
+        }
+      } catch {}
       try {
         const res = await fetch('/api/wall/offers');
         if (res.ok) {
